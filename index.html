@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#forum">К обсуждениям</a>
@@ -43,9 +43,15 @@
       </div>
 
       <div class="news-layout">
-        <article class="news-featured" id="newsFeatured" aria-busy="true">
-          <div class="loading">Подбираем актуальную новость…</div>
-        </article>
+        <div class="news-primary">
+          <article class="news-featured" id="newsFeatured" aria-busy="true">
+            <div class="loading">Подбираем актуальную новость…</div>
+          </article>
+          <aside class="hot-topics" aria-labelledby="hot-title">
+            <h3 id="hot-title">Сейчас обсуждают</h3>
+            <div id="hotTopics"></div>
+          </aside>
+        </div>
         <ul class="news-list" id="newsList" aria-busy="true"></ul>
       </div>
       <div class="news-error" id="newsError" hidden>
@@ -128,6 +134,6 @@
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

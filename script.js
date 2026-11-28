@@ -19,6 +19,7 @@ const newsFeatured = document.getElementById("newsFeatured");
 const newsList = document.getElementById("newsList");
 const newsError = document.getElementById("newsError");
 const newsTime = document.getElementById("newsTime");
+const hotTopics = document.getElementById("hotTopics");
 const categoriesEl = document.getElementById("categories");
 const threadList = document.getElementById("threadList");
 const threadView = document.getElementById("threadView");
@@ -217,9 +218,18 @@ function renderCategories(topics) {
   }).join("");
 }
 
+function renderHotTopics(topics) {
+  const top = [...topics].sort((a, b) => (b.replies.at(-1)?.createdAt || b.createdAt) - (a.replies.at(-1)?.createdAt || a.createdAt)).slice(0, 3);
+  hotTopics.innerHTML = top.map((topic) => `
+    <button class="hot-topic" type="button" data-id="${topic.id}">
+      ${clean(topic.title)}<span>${topic.replies.length}</span>
+    </button>`).join("");
+}
+
 function renderThreads() {
   const topics = getTopics();
   renderCategories(topics);
+  renderHotTopics(topics);
   const list = activeCategory === "all" ? topics : topics.filter((topic) => topic.category === activeCategory);
   const sorted = [...list].sort((a, b) => (b.replies.at(-1)?.createdAt || b.createdAt) - (a.replies.at(-1)?.createdAt || a.createdAt));
 
@@ -286,6 +296,11 @@ document.querySelectorAll(".chip[data-source]").forEach((button) => {
 });
 
 document.getElementById("newsRetry").addEventListener("click", () => loadNews(true));
+
+hotTopics.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-id]");
+  if (button) renderThread(Number(button.dataset.id));
+});
 
 categoriesEl.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
