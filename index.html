@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Gamedir — короткий каталог игр: поиск, фильтры по платформам и подборки.">
+  <meta name="description" content="Gamedir — личный каталог игр: поиск, фильтры по платформам и короткие рекомендации.">
   <title>Gamedir — каталог игр</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,7 +11,7 @@
   <a class="skip-link" href="#catalog">К каталогу</a>
 
   <header class="site-header">
-    <a class="brand" href="#top">GAMEDIR<span>.</span></a>
+    <a class="brand" href="#top">Gamedir<span>.</span></a>
     <nav class="site-nav" aria-label="Навигация">
       <a href="#catalog">Каталог</a>
       <a href="#picks">Подборки</a>
@@ -21,25 +21,43 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Каталог игр · обновлён 2026</p>
-      <h1 id="hero-title">Игры, которые<br>стоит открыть.</h1>
-      <p class="hero-intro">
-        Без бесконечных списков и рекламы. Выбери платформу, найди название —
-        и читай коротко, почему стоит попробовать.
-      </p>
+      <div class="hero-copy">
+        <p class="eyebrow">Каталог игр · 2026</p>
+        <h1 id="hero-title">Игры, которые<br>я выбрал сам</h1>
+        <p class="hero-intro">
+          Без бесконечных списков и рекламы. Выбери платформу, найди название —
+          и прочитай коротко, почему стоит попробовать.
+        </p>
 
-      <div class="tools">
-        <label class="search" for="search">
-          <span class="visually-hidden">Поиск по каталогу</span>
-          <input id="search" type="search" placeholder="Найти игру…" autocomplete="off">
-        </label>
-        <div class="filters" role="group" aria-label="Фильтр по платформе">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
-          <button class="filter" type="button" data-filter="pc" aria-pressed="false">PC</button>
-          <button class="filter" type="button" data-filter="switch" aria-pressed="false">Switch</button>
-          <button class="filter" type="button" data-filter="playstation" aria-pressed="false">PlayStation</button>
-          <button class="filter" type="button" data-filter="xbox" aria-pressed="false">Xbox</button>
+        <div class="tools">
+          <label class="search" for="search">
+            <span class="visually-hidden">Поиск по каталогу</span>
+            <input id="search" type="search" placeholder="Поиск" autocomplete="off">
+          </label>
+          <div class="filters" role="group" aria-label="Фильтр по платформе">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter" type="button" data-filter="pc" aria-pressed="false">PC</button>
+            <button class="filter" type="button" data-filter="switch" aria-pressed="false">Switch</button>
+            <button class="filter" type="button" data-filter="playstation" aria-pressed="false">PlayStation</button>
+            <button class="filter" type="button" data-filter="xbox" aria-pressed="false">Xbox</button>
+          </div>
         </div>
+      </div>
+
+      <div class="hero-visual">
+        <article class="featured" aria-label="Пример карточки из каталога">
+          <div class="featured-poster" aria-hidden="true"><span>HK</span></div>
+          <div class="featured-body">
+            <p class="card-label">Карточка 01</p>
+            <h2>Hollow Knight</h2>
+            <p class="featured-meta">Метроидвания · 2017</p>
+            <p class="featured-text">
+              Тихий мир подземного королевства, где каждый переход что-то меняет.
+              Одна из игр, после которой хочется пересмотреть все карты.
+            </p>
+            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -50,7 +68,7 @@
       </div>
 
       <ol class="games" id="games">
-        <li class="game" data-platforms="pc playstation xbox switch" style="--poster:#27403a;--mono:#c7f06a">
+        <li class="game" data-platforms="pc playstation xbox switch">
           <div class="poster" aria-hidden="true"><span>HK</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -63,7 +81,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc switch playstation xbox" style="--poster:#4a2a24;--mono:#ffd07a">
+        <li class="game" data-platforms="pc switch playstation xbox">
           <div class="poster" aria-hidden="true"><span>HD</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -76,7 +94,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc playstation xbox" style="--poster:#233049;--mono:#9fd0ff">
+        <li class="game" data-platforms="pc playstation xbox">
           <div class="poster" aria-hidden="true"><span>ER</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -89,7 +107,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc switch playstation xbox mobile" style="--poster:#3d3a20;--mono:#ffe08a">
+        <li class="game" data-platforms="pc switch playstation xbox mobile">
           <div class="poster" aria-hidden="true"><span>SV</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -102,7 +120,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc playstation xbox" style="--poster:#2b2438;--mono:#d6b7ff">
+        <li class="game" data-platforms="pc playstation xbox">
           <div class="poster" aria-hidden="true"><span>BG</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -115,7 +133,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc playstation xbox" style="--poster:#1f3339;--mono:#7ce6dc">
+        <li class="game" data-platforms="pc playstation xbox">
           <div class="poster" aria-hidden="true"><span>CP</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -128,7 +146,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc switch playstation xbox" style="--poster:#183029;--mono:#a8f0b0">
+        <li class="game" data-platforms="pc switch playstation xbox">
           <div class="poster" aria-hidden="true"><span>CE</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -141,7 +159,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc playstation xbox switch" style="--poster:#3b201f;--mono:#ff9b7a">
+        <li class="game" data-platforms="pc playstation xbox switch">
           <div class="poster" aria-hidden="true"><span>DE</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -154,7 +172,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc playstation xbox switch mobile" style="--poster:#263a26;--mono:#b6e86a">
+        <li class="game" data-platforms="pc playstation xbox switch mobile">
           <div class="poster" aria-hidden="true"><span>MC</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -167,7 +185,7 @@
           </div>
         </li>
 
-        <li class="game" data-platforms="pc playstation xbox" style="--poster:#402f1e;--mono:#ffcd6b">
+        <li class="game" data-platforms="pc playstation xbox">
           <div class="poster" aria-hidden="true"><span>W3</span></div>
           <div class="game-body">
             <div class="game-head">
@@ -205,15 +223,14 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">О проекте</h2>
       <p>
-        Gamedir — маленький личный каталог. Он не пытается заменить огромные базы игр:
-        здесь собрано то, что стоит рекомендовать самому. Если хочешь добавить игру —
-        напиши, включу.
+        Gamedir — маленький личный каталог. Он не пытается заменить огромные базы:
+        здесь собрано то, что я сам рекомендую. Хочешь добавить игру — напиши.
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>GAMEDIR. Сделано для игроков.</span>
+    <span>Gamedir. Сделано для игроков.</span>
     <span>© <span id="year">2026</span></span>
   </footer>
 

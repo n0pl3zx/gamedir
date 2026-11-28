@@ -24,4 +24,4 @@ git push
 
 Скопируй блок `<li class="game">…</li>` в `index.html`, поменяй название, год, описание
 и `data-platforms` (через пробел: `pc switch playstation xbox mobile`).
-Цвет афиши задаётся в `style="--poster:…;--mono:…"`.
+В афише поменяй двухбуквенную монограмму в `<span>`.
