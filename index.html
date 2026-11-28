@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gamedir — короткий каталог игр: поиск, фильтры по платформам и подборки.">
+  <title>Gamedir — каталог игр</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">К каталогу</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">GAMEDIR<span>.</span></a>
+    <nav class="site-nav" aria-label="Навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#picks">Подборки</a>
+      <a href="#about">О проекте</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Каталог игр · обновлён 2026</p>
+      <h1 id="hero-title">Игры, которые<br>стоит открыть.</h1>
+      <p class="hero-intro">
+        Без бесконечных списков и рекламы. Выбери платформу, найди название —
+        и читай коротко, почему стоит попробовать.
+      </p>
+
+      <div class="tools">
+        <label class="search" for="search">
+          <span class="visually-hidden">Поиск по каталогу</span>
+          <input id="search" type="search" placeholder="Найти игру…" autocomplete="off">
+        </label>
+        <div class="filters" role="group" aria-label="Фильтр по платформе">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="filter" type="button" data-filter="pc" aria-pressed="false">PC</button>
+          <button class="filter" type="button" data-filter="switch" aria-pressed="false">Switch</button>
+          <button class="filter" type="button" data-filter="playstation" aria-pressed="false">PlayStation</button>
+          <button class="filter" type="button" data-filter="xbox" aria-pressed="false">Xbox</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Каталог</h2>
+        <p class="count" id="count" role="status" aria-live="polite">10 игр</p>
+      </div>
+
+      <ol class="games" id="games">
+        <li class="game" data-platforms="pc playstation xbox switch" style="--poster:#27403a;--mono:#c7f06a">
+          <div class="poster" aria-hidden="true"><span>HK</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Hollow Knight</h3>
+              <span class="year">2017</span>
+            </div>
+            <p class="genre">Метроидвания · Team Cherry</p>
+            <p>Тихий, но упрямый мир подземного королевства. Боевая система простая, а каждый переход что-то меняет. Одна из игр, после которой хочется пересмотреть все карты.</p>
+            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc switch playstation xbox" style="--poster:#4a2a24;--mono:#ffd07a">
+          <div class="poster" aria-hidden="true"><span>HD</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Hades</h3>
+              <span class="year">2020</span>
+            </div>
+            <p class="genre">Рогалик · Supergiant Games</p>
+            <p>Каждый забег новый, но ни один не кажется повторением. Диалоги живые, ритм держит с первой минуты, а музыка остаётся в голове ещё долго.</p>
+            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc playstation xbox" style="--poster:#233049;--mono:#9fd0ff">
+          <div class="poster" aria-hidden="true"><span>ER</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Elden Ring</h3>
+              <span class="year">2022</span>
+            </div>
+            <p class="genre">Экшен-RPG · FromSoftware</p>
+            <p>Огромный мир, в котором можно заблудиться и не пожалеть. Сложность честная: проигрыш почти всегда означает, что нужно найти другой путь.</p>
+            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc switch playstation xbox mobile" style="--poster:#3d3a20;--mono:#ffe08a">
+          <div class="poster" aria-hidden="true"><span>SV</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Stardew Valley</h3>
+              <span class="year">2016</span>
+            </div>
+            <p class="genre">Симулятор · ConcernedApe</p>
+            <p>Ферма, рыбалка и соседи, у которых у каждого своя история. Игра, которая не торопит и при этом удивительно затягивает.</p>
+            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span><span>Мобильные</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc playstation xbox" style="--poster:#2b2438;--mono:#d6b7ff">
+          <div class="poster" aria-hidden="true"><span>BG</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Baldur's Gate 3</h3>
+              <span class="year">2023</span>
+            </div>
+            <p class="genre">RPG · Larian Studios</p>
+            <p>История, в которой решения действительно имеют последствия. Можно часами спорить с собственными спутниками — и это лучшая часть игры.</p>
+            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc playstation xbox" style="--poster:#1f3339;--mono:#7ce6dc">
+          <div class="poster" aria-hidden="true"><span>CP</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Cyberpunk 2077</h3>
+              <span class="year">2020</span>
+            </div>
+            <p class="genre">RPG · CD PROJEKT RED</p>
+            <p>Город, который хочется исследовать даже без цели. После обновлений стал заметно устойчивее, а история и подача остались одними из самых ярких.</p>
+            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc switch playstation xbox" style="--poster:#183029;--mono:#a8f0b0">
+          <div class="poster" aria-hidden="true"><span>CE</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Celeste</h3>
+              <span class="year">2018</span>
+            </div>
+            <p class="genre">Платформер · Maddy Makes Games</p>
+            <p>Короткая, точная и очень честная игра о том, что падать — нормально. Смерти здесь быстрые, а каждая новая попытка чему-то учит.</p>
+            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc playstation xbox switch" style="--poster:#3b201f;--mono:#ff9b7a">
+          <div class="poster" aria-hidden="true"><span>DE</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>DOOM Eternal</h3>
+              <span class="year">2020</span>
+            </div>
+            <p class="genre">Шутер · id Software</p>
+            <p>Максимально быстрый экшен, где довольствоваться одним оружием нельзя. Держит темп от начала до финальных титров.</p>
+            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span><span>Switch</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc playstation xbox switch mobile" style="--poster:#263a26;--mono:#b6e86a">
+          <div class="poster" aria-hidden="true"><span>MC</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>Minecraft</h3>
+              <span class="year">2011</span>
+            </div>
+            <p class="genre">Песочница · Mojang Studios</p>
+            <p>Игра-конструктор, в которой нет единственно правильного пути. Строишь, исследуешь, выживаешь — или просто гуляешь по бескрайнему миру.</p>
+            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span><span>Switch</span><span>Мобильные</span></p>
+          </div>
+        </li>
+
+        <li class="game" data-platforms="pc playstation xbox" style="--poster:#402f1e;--mono:#ffcd6b">
+          <div class="poster" aria-hidden="true"><span>W3</span></div>
+          <div class="game-body">
+            <div class="game-head">
+              <h3>The Witcher 3: Wild Hunt</h3>
+              <span class="year">2015</span>
+            </div>
+            <p class="genre">RPG · CD PROJEKT RED</p>
+            <p>Большая история с персонажами, которых помнят даже через годы. Квесты здесь важнее главного сюжета.</p>
+            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуй другое название или платформу.</p>
+    </section>
+
+    <section class="picks" id="picks" aria-labelledby="picks-title">
+      <h2 id="picks-title">Подборки</h2>
+      <div class="pick-grid">
+        <article class="pick">
+          <h3>На один вечер</h3>
+          <p>Celeste, Hades и Little Nightmares — короткие, но плотные игры, которые успеваешь пройти за выходные.</p>
+        </article>
+        <article class="pick">
+          <h3>На долгий вечер</h3>
+          <p>Elden Ring, Baldur's Gate 3 и The Witcher 3 — миры, в которых легко пропасть на десятки часов.</p>
+        </article>
+        <article class="pick">
+          <h3>Чтобы успокоиться</h3>
+          <p>Stardew Valley и Minecraft. Никакого давления, просто размеренный ритм и приятные мелочи.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">О проекте</h2>
+      <p>
+        Gamedir — маленький личный каталог. Он не пытается заменить огромные базы игр:
+        здесь собрано то, что стоит рекомендовать самому. Если хочешь добавить игру —
+        напиши, включу.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>GAMEDIR. Сделано для игроков.</span>
+    <span>© <span id="year">2026</span></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
