@@ -24,7 +24,7 @@ function update() {
     if (show) visible += 1;
   });
 
-  count.textContent = `${visible} ${plural(visible)}`;
+  count.textContent = `${visible}\u00a0${plural(visible)}`;
   empty.hidden = visible !== 0;
 }
 
