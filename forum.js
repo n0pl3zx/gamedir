@@ -20,7 +20,7 @@ function renderStats(topics) {
     [replies, pluralForm(replies, "ответ", "ответа", "ответов")],
     [CATEGORIES.length - 1, pluralForm(CATEGORIES.length - 1, "раздел", "раздела", "разделов")]
   ];
-  stats.innerHTML = items.map(([label, value]) => `
+  stats.innerHTML = items.map(([value, label]) => `
     <span class="stat"><span class="stat-value">${value}</span><span class="stat-label">${label}</span></span>`).join("");
 }
 
