@@ -41,6 +41,16 @@ function esc(value) {
   })[ch]);
 }
 
+function decode(value) {
+  const node = document.createElement("textarea");
+  node.innerHTML = String(value ?? "");
+  return node.value;
+}
+
+function clean(value) {
+  return esc(decode(value));
+}
+
 function formatDate(value) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "" : dateFmt.format(date);
@@ -84,8 +94,8 @@ function renderNews() {
   newsFeatured.innerHTML = `
     <div class="featured-media">${imageOrEmpty(first, "cover-empty")}</div>
     <div class="featured-body">
-      <p class="meta">${esc(first.source)} · ${esc(formatDate(first.pubDate))}</p>
-      <h2>${esc(first.title)}</h2>
+      <p class="meta">${clean(first.source)} · ${esc(formatDate(first.pubDate))}</p>
+      <h2>${clean(first.title)}</h2>
       <a class="cta" href="${esc(first.link)}" target="_blank" rel="noopener noreferrer">Читать новость</a>
     </div>`;
 
@@ -94,8 +104,8 @@ function renderNews() {
       <a class="news-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">
         ${imageOrEmpty(item, "thumb-empty")}
         <div>
-          <h3>${esc(item.title)}</h3>
-          <p class="meta">${esc(item.source)} · ${esc(formatDate(item.pubDate))}</p>
+          <h3>${clean(item.title)}</h3>
+          <p class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</p>
         </div>
       </a>
     </li>`).join("");
