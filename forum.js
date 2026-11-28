@@ -60,7 +60,7 @@ function renderThreads() {
         <p class="thread-meta">${clean(topic.author)} · ${esc(categoryName(topic.category))} · ${esc(formatDate(lastActivity(topic)))}</p>
       </button>
       <span class="thread-replies">${topic.replies.length} ${topic.replies.length === 1 ? "ответ" : "ответов"}</span>
-    </li>`).join("") : '<li class="loading">Ничего не найдено. Измените запрос или категорию</li>';
+    </li>`).join("") : `<li class="empty-forum">${topics.length === 0 ? "Тем пока нет. Нажмите «Новая тема» и начните первое обсуждение." : "Ничего не найдено. Измените запрос или категорию."}</li>`;
 
   threadList.hidden = false;
   threadView.hidden = true;

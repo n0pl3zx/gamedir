@@ -56,10 +56,12 @@ function renderNews() {
 
 function renderHotTopics() {
   const top = [...getTopics()].sort((a, b) => lastActivity(b) - lastActivity(a)).slice(0, 3);
-  hotTopics.innerHTML = top.map((topic) => `
-    <a class="hot-topic" href="forum.html?thread=${topic.id}">
-      ${clean(topic.title)}<span>${topic.replies.length}</span>
-    </a>`).join("");
+  hotTopics.innerHTML = top.length
+    ? top.map((topic) => `
+      <a class="hot-topic" href="forum.html?thread=${topic.id}">
+        ${clean(topic.title)}<span>${topic.replies.length}</span>
+      </a>`).join("")
+    : '<p class="hot-empty">Тем пока нет — станьте первым.</p>';
 }
 
 async function fetchFeed(feed) {

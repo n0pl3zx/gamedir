@@ -1,4 +1,4 @@
-const FORUM_KEY = "gamedir.forum.v1";
+const FORUM_KEY = "gamedir.forum.v2";
 const AUTHOR_KEY = "gamedir.author";
 
 const CATEGORIES = [
@@ -57,33 +57,9 @@ function writeJSON(key, value) {
   }
 }
 
-function seedTopics() {
-  const now = Date.now();
-  return [
-    {
-      id: 1, title: "Какая игра зацепила вас на этих выходных?", category: "general",
-      author: "Артур", body: "Ищу что-то новое после долгого перерыва. Расскажите, во что играли последнее время и почему не смогли оторваться.",
-      createdAt: now - 86400000, replies: [{ author: "Мила", body: "Celeste — короткая, но очень плотная. Прошла за два вечера и сразу захотелось начать заново.", createdAt: now - 7200000 }]
-    },
-    {
-      id: 2, title: "Обсуждаем инди-хиты: что стоит попробовать?", category: "games",
-      author: "Никита", body: "Хочу собрать список инди-игр, в которых есть что открыть. Пишите названия и пару слов о том, чем они цепляют.",
-      createdAt: now - 172800000, replies: []
-    },
-    {
-      id: 3, title: "Настройки графики: как добиться плавности?", category: "guides",
-      author: "Олег", body: "Поделитесь рабочими настройками для слабого ПК. Интересно, что реально помогает, а что только ухудшает картинку.",
-      createdAt: now - 259200000, replies: []
-    }
-  ];
-}
-
 function getTopics() {
   const stored = readJSON(FORUM_KEY);
-  if (Array.isArray(stored)) return stored;
-  const seeded = seedTopics();
-  writeJSON(FORUM_KEY, seeded);
-  return seeded;
+  return Array.isArray(stored) ? stored : [];
 }
 
 function saveTopics(topics) {
