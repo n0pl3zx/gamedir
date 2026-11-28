@@ -3,238 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Gamedir — личный каталог игр: поиск, фильтры по платформам и короткие рекомендации.">
-  <meta name="theme-color" content="#f7f4ee">
-  <title>Gamedir — каталог игр</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <meta name="description" content="Gamedir — игровой форум с обсуждениями и лентой свежих новостей из интернета.">
+  <meta name="theme-color" content="#14111f">
+  <title>Gamedir — форум и новости игр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
-  <a class="skip-link" href="#catalog">К каталогу</a>
+  <a class="skip-link" href="#forum">К обсуждениям</a>
 
   <header class="site-header">
-    <a class="brand" href="#top" translate="no">Gamedir<span>.</span></a>
+    <a class="brand" href="#top" translate="no">gamedir<span>/</span>forum</a>
     <nav class="site-nav" aria-label="Навигация">
-      <a href="#catalog">Каталог</a>
-      <a href="#picks">Подборки</a>
+      <a href="#news">Новости</a>
+      <a href="#forum">Обсуждения</a>
       <a href="#about">О проекте</a>
     </nav>
+    <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="newsTime">Новости загружаются</span></p>
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Каталог игр · 2026</p>
-        <h1 id="hero-title">Игры, которые<br>я выбрал сам</h1>
-        <p class="hero-intro">
-          Без бесконечных списков и рекламы. Выбери платформу, найди название —
-          и прочитай коротко, почему стоит попробовать.
+    <section class="news" id="news" aria-labelledby="page-title">
+      <div class="news-intro">
+        <p class="eyebrow">Игровой клуб · лента онлайн</p>
+        <h1 id="page-title">Новости и обсуждения</h1>
+        <p class="lead">
+          Свежие материалы с игровых сайтов и место, где их можно обсудить.
+          Новости приходят из интернета, темы сохраняются в вашем браузере.
         </p>
-
-        <div class="tools">
-          <label class="search" for="search">
-            <span class="visually-hidden">Поиск по каталогу</span>
-            <input id="search" name="q" type="search" placeholder="Поиск…" autocomplete="off">
-          </label>
-          <div class="filters" role="group" aria-label="Фильтр по платформе">
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
-            <button class="filter" type="button" data-filter="pc" aria-pressed="false">PC</button>
-            <button class="filter" type="button" data-filter="switch" aria-pressed="false">Switch</button>
-            <button class="filter" type="button" data-filter="playstation" aria-pressed="false">PlayStation</button>
-            <button class="filter" type="button" data-filter="xbox" aria-pressed="false">Xbox</button>
-          </div>
-        </div>
       </div>
 
-      <div class="hero-visual">
-        <article class="featured" aria-label="Пример карточки из каталога">
-          <div class="featured-poster" aria-hidden="true"><span>HK</span></div>
-          <div class="featured-body">
-            <p class="card-label">Карточка 01</p>
-            <h2>Hollow Knight</h2>
-            <p class="featured-meta">Метроидвания · 2017</p>
-            <p class="featured-text">
-              Тихий мир подземного королевства, где каждый переход что-то меняет.
-              Одна из игр, после которой хочется пересмотреть все карты.
-            </p>
-            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
+      <div class="news-filters" role="group" aria-label="Источник новостей">
+        <button class="chip is-active" type="button" data-source="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-source="Eurogamer" aria-pressed="false">Eurogamer</button>
+        <button class="chip" type="button" data-source="Rock Paper Shotgun" aria-pressed="false">Rock Paper Shotgun</button>
+        <button class="chip" type="button" data-source="Reddit" aria-pressed="false">Reddit</button>
+      </div>
+
+      <div class="news-layout">
+        <article class="news-featured" id="newsFeatured" aria-busy="true">
+          <div class="loading">Подбираем актуальную новость…</div>
         </article>
+        <ul class="news-list" id="newsList" aria-busy="true"></ul>
+      </div>
+      <div class="news-error" id="newsError" hidden>
+        <p>Ленту не удалось загрузить. Проверьте соединение и попробуйте ещё раз.</p>
+        <button class="retry" id="newsRetry" type="button">Повторить</button>
       </div>
     </section>
 
-    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <section class="forum" id="forum" aria-labelledby="forum-title">
       <div class="section-head">
-        <h2 id="catalog-title">Каталог</h2>
-        <p class="count" id="count" role="status" aria-live="polite">10&nbsp;игр</p>
+        <div>
+          <h2 id="forum-title">Обсуждения</h2>
+          <p class="section-note">Темы и ответы хранятся локально, в этом браузере</p>
+        </div>
+        <button class="primary" id="newTopicBtn" type="button">Новая тема</button>
       </div>
 
-      <ol class="games" id="games">
-        <li class="game" data-platforms="pc playstation xbox switch">
-          <div class="poster" aria-hidden="true"><span>HK</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Hollow Knight</h3>
-              <span class="year">2017</span>
+      <div class="forum-layout">
+        <aside class="categories" id="categories" aria-label="Категории форума"></aside>
+
+        <div class="forum-content">
+          <form class="new-topic" id="newTopicForm" hidden>
+            <h3>Новая тема</h3>
+            <label>
+              <span>Заголовок</span>
+              <input id="topicTitle" name="title" type="text" maxlength="120" required placeholder="О чём хотите поговорить?">
+            </label>
+            <label>
+              <span>Категория</span>
+              <select id="topicCategory" name="category"></select>
+            </label>
+            <label>
+              <span>Ваше имя</span>
+              <input id="topicAuthor" name="author" type="text" maxlength="30" required placeholder="Как к вам обращаться?">
+            </label>
+            <label>
+              <span>Сообщение</span>
+              <textarea id="topicBody" name="body" rows="5" maxlength="2000" required placeholder="Напишите пару абзацев"></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="primary" type="submit">Опубликовать</button>
+              <button class="quiet" id="cancelTopic" type="button">Отмена</button>
             </div>
-            <p class="genre">Метроидвания · Team Cherry</p>
-            <p>Тихий, но упрямый мир подземного королевства. Боевая система простая, а каждый переход что-то меняет. Одна из игр, после которой хочется пересмотреть все карты.</p>
-            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
+          </form>
 
-        <li class="game" data-platforms="pc switch playstation xbox">
-          <div class="poster" aria-hidden="true"><span>HD</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Hades</h3>
-              <span class="year">2020</span>
-            </div>
-            <p class="genre">Рогалик · Supergiant Games</p>
-            <p>Каждый забег новый, но ни один не кажется повторением. Диалоги живые, ритм держит с первой минуты, а музыка остаётся в голове ещё долго.</p>
-            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
+          <ul class="thread-list" id="threadList"></ul>
 
-        <li class="game" data-platforms="pc playstation xbox">
-          <div class="poster" aria-hidden="true"><span>ER</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Elden Ring</h3>
-              <span class="year">2022</span>
-            </div>
-            <p class="genre">Экшен-RPG · FromSoftware</p>
-            <p>Огромный мир, в котором можно заблудиться и не пожалеть. Сложность честная: проигрыш почти всегда означает, что нужно найти другой путь.</p>
-            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc switch playstation xbox mobile">
-          <div class="poster" aria-hidden="true"><span>SV</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Stardew Valley</h3>
-              <span class="year">2016</span>
-            </div>
-            <p class="genre">Симулятор · ConcernedApe</p>
-            <p>Ферма, рыбалка и соседи, у которых у каждого своя история. Игра, которая не торопит и при этом удивительно затягивает.</p>
-            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span><span>Мобильные</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc playstation xbox">
-          <div class="poster" aria-hidden="true"><span>BG</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Baldur's Gate 3</h3>
-              <span class="year">2023</span>
-            </div>
-            <p class="genre">RPG · Larian Studios</p>
-            <p>История, в которой решения действительно имеют последствия. Можно часами спорить с собственными спутниками — и это лучшая часть игры.</p>
-            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc playstation xbox">
-          <div class="poster" aria-hidden="true"><span>CP</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Cyberpunk 2077</h3>
-              <span class="year">2020</span>
-            </div>
-            <p class="genre">RPG · CD PROJEKT RED</p>
-            <p>Город, который хочется исследовать даже без цели. После обновлений стал заметно устойчивее, а история и подача остались одними из самых ярких.</p>
-            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc switch playstation xbox">
-          <div class="poster" aria-hidden="true"><span>CE</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Celeste</h3>
-              <span class="year">2018</span>
-            </div>
-            <p class="genre">Платформер · Maddy Makes Games</p>
-            <p>Короткая, точная и очень честная игра о том, что падать — нормально. Смерти здесь быстрые, а каждая новая попытка чему-то учит.</p>
-            <p class="platforms"><span>PC</span><span>Switch</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc playstation xbox switch">
-          <div class="poster" aria-hidden="true"><span>DE</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>DOOM Eternal</h3>
-              <span class="year">2020</span>
-            </div>
-            <p class="genre">Шутер · id Software</p>
-            <p>Максимально быстрый экшен, где довольствоваться одним оружием нельзя. Держит темп от начала до финальных титров.</p>
-            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span><span>Switch</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc playstation xbox switch mobile">
-          <div class="poster" aria-hidden="true"><span>MC</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>Minecraft</h3>
-              <span class="year">2011</span>
-            </div>
-            <p class="genre">Песочница · Mojang Studios</p>
-            <p>Игра-конструктор, в которой нет единственно правильного пути. Строишь, исследуешь, выживаешь — или просто гуляешь по бескрайнему миру.</p>
-            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span><span>Switch</span><span>Мобильные</span></p>
-          </div>
-        </li>
-
-        <li class="game" data-platforms="pc playstation xbox">
-          <div class="poster" aria-hidden="true"><span>W3</span></div>
-          <div class="game-body">
-            <div class="game-head">
-              <h3>The Witcher 3: Wild Hunt</h3>
-              <span class="year">2015</span>
-            </div>
-            <p class="genre">RPG · CD PROJEKT RED</p>
-            <p>Большая история с персонажами, которых помнят даже через годы. Квесты здесь важнее главного сюжета.</p>
-            <p class="platforms"><span>PC</span><span>PlayStation</span><span>Xbox</span></p>
-          </div>
-        </li>
-      </ol>
-
-      <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуй другое название или платформу.</p>
-    </section>
-
-    <section class="picks" id="picks" aria-labelledby="picks-title">
-      <h2 id="picks-title">Подборки</h2>
-      <div class="pick-grid">
-        <article class="pick">
-          <h3>На один вечер</h3>
-          <p>Celeste, Hades и Little Nightmares — короткие, но плотные игры, которые успеваешь пройти за выходные.</p>
-        </article>
-        <article class="pick">
-          <h3>На долгий вечер</h3>
-          <p>Elden Ring, Baldur's Gate 3 и The Witcher 3 — миры, в которых легко пропасть на десятки часов.</p>
-        </article>
-        <article class="pick">
-          <h3>Чтобы успокоиться</h3>
-          <p>Stardew Valley и Minecraft. Никакого давления, просто размеренный ритм и приятные мелочи.</p>
-        </article>
+          <article class="thread-view" id="threadView" hidden>
+            <button class="back" id="backBtn" type="button">← Все темы</button>
+            <div id="threadContent"></div>
+            <form class="reply-form" id="replyForm">
+              <label>
+                <span>Ваше имя</span>
+                <input id="replyAuthor" name="author" type="text" maxlength="30" required placeholder="Как к вам обращаться?">
+              </label>
+              <label>
+                <span>Ответ</span>
+                <textarea id="replyBody" name="body" rows="4" maxlength="2000" required placeholder="Ваш ответ"></textarea>
+              </label>
+              <button class="primary" type="submit">Ответить</button>
+            </form>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">О проекте</h2>
       <p>
-        Gamedir — маленький личный каталог. Он не пытается заменить огромные базы:
-        здесь собрано то, что я сам рекомендую. Хочешь добавить игру — напиши.
+        Gamedir объединяет ленту игровых новостей и небольшой форум. Новости берутся
+        из открытых RSS-лент через rss2json и обновляются при открытии страницы. Форум
+        работает на вашем устройстве: темы и ответы сохраняются в localStorage и видны
+        только вам. Общий форум с серверной частью можно добавить позже.
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Gamedir. Сделано для игроков.</span>
+    <span>Новости: Eurogamer, Rock Paper Shotgun, Reddit · через rss2json</span>
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
