@@ -228,6 +228,7 @@ h1 {
 }
 
 .news-featured {
+  align-self: start;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
