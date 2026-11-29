@@ -75,10 +75,7 @@ function buildFilters() {
     return `<button class="chip${active ? " is-active" : ""}" type="button" data-source="${esc(value)}" aria-pressed="${active}">${esc(label)}</button>`;
   };
   const names = ["Все", ...sources];
-  const visible = names.slice(0, 6);
-  const rest = names.slice(6);
-  newsFilters.innerHTML = visible.map((name) => chip(name === "Все" ? "all" : name, name)).join("")
-    + (rest.length ? `<details class="sources-more"><summary>Ещё ${rest.length} источников</summary><div class="sources-grid">${rest.map((name) => chip(name, name)).join("")}</div></details>` : "");
+  newsFilters.innerHTML = `<details class="sources-more"><summary>Источники · ${sources.length}</summary><div class="sources-grid">${names.map((name) => chip(name === "Все" ? "all" : name, name)).join("")}</div></details>`;
 }
 
 function renderNews() {

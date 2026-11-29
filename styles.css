@@ -8,8 +8,30 @@
   --muted: #9a9ea3;
   --accent: #ff7a66;
   --accent-ink: #25100c;
-  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --width: 1120px;
+}
+
+.coded {
+  --bg: #0e1418;
+  --surface: #151e24;
+  --raised: #1d2930;
+  --line: rgba(237, 243, 247, 0.1);
+  --text: #edf3f7;
+  --secondary: #bcc8d0;
+  --muted: #94a2ac;
+  --accent: #6ea8ff;
+  --accent-ink: #071120;
+}
+
+.coded .eyebrow,
+.coded .brand span,
+.coded .region-note {
+  color: var(--accent);
+}
+
+.coded .news-featured {
+  border-left: 2px solid var(--accent);
 }
 
 *,

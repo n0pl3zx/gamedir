@@ -9,31 +9,31 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
-<body>
+<body class="coded">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#security-news">К новостям</a>
 
   <header class="site-header">
-    <a class="brand" href="index.html" translate="no">gamedir<span>/</span>security</a>
+    <a class="brand" href="index.html" translate="no">gamedir<span>/</span>coded</a>
     <nav class="site-nav" aria-label="Навигация">
       <a href="index.html">Новости игр</a>
       <a href="forum.html">Форум</a>
-      <a href="security.html" aria-current="page">Пентест</a>
+      <a href="security.html" aria-current="page">Coded</a>
     </nav>
-    <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="newsTime">Новости загружаются</span></p>
+    <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="newsTime">coded: загрузка</span></p>
   </header>
 
   <main id="top">
     <section class="news" id="security-news" aria-labelledby="page-title">
       <div class="news-intro enter">
-        <p class="eyebrow">Игровой клуб · безопасность</p>
-        <h1 id="page-title">Пентест и хакинг</h1>
+        <p class="eyebrow">coded: безопасность</p>
+        <h1 id="page-title">Coded</h1>
         <p class="lead">
-          Новости о взломе, уязвимостях и защите. Источники выбираются автоматически
-          по стране, но их можно заменить вручную.
+          Pentest и хакинг. Источники выбираются автоматически по стране —
+          при необходимости их можно заменить вручную.
         </p>
       </div>
 
@@ -61,9 +61,9 @@
             <div class="loading">Подбираем актуальную новость…</div>
           </article>
           <aside class="hot-topics" aria-labelledby="also-title">
-            <h3 id="also-title">Другие разделы</h3>
-            <a class="hot-topic" href="index.html">Игровые новости<span>→</span></a>
-            <a class="hot-topic" href="forum.html">Форум<span>→</span></a>
+            <h3 id="also-title">coded: разделы</h3>
+            <a class="hot-topic" href="index.html">coded: игровые новости<span>→</span></a>
+            <a class="hot-topic" href="forum.html">coded: форум<span>→</span></a>
           </aside>
         </div>
         <ul class="news-list" id="newsList" aria-busy="true"></ul>
@@ -81,11 +81,11 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footerSources">Новости из RSS-лент вашего региона</span>
+    <span id="footerSources">coded: ленты вашего региона</span>
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="common.js?v=22"></script>
-  <script src="security.js?v=22"></script>
+  <script src="common.js?v=23"></script>
+  <script src="security.js?v=23"></script>
 </body>
 </html>

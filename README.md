@@ -4,12 +4,12 @@
 
 - `index.html` — игровые новости (`https://n0pl3zx.github.io/gamedir/`)
 - `forum.html` — форум (`https://n0pl3zx.github.io/gamedir/forum.html`)
-- `security.html` — пентест и хакинг (`https://n0pl3zx.github.io/gamedir/security.html`)
+- `security.html` — **Coded**, пентест и хакинг (`https://n0pl3zx.github.io/gamedir/security.html`)
 - `favicon.svg` — иконка во вкладке браузера
 - `common.js` — общие функции и хранилище
 - `news.js` — лента новостей
 - `forum.js` — темы, категории, поиск и ответы
-- `styles.css` — оформление и анимации
+- `styles.css` — оформление и анимации; у Coded своя палитра через класс `.coded`
 
 ## Новости
 
@@ -24,7 +24,7 @@
 - Франция — JeuxVideo.com, Eurogamer
 - Италия — Everyeye, Spaziogames
 - остальные — Eurogamer, Rock Paper Shotgun, Reddit r/gaming, GamesIndustry.biz, VGC
-- пентест и хакинг (`security.html`) — Хакер и OpenNet для RU, BleepingComputer
+- Coded (`security.html`) — Хакер и OpenNet для RU, BleepingComputer
   и Schneier on Security для остальных
 
 Регион определяется автоматически по IP (`ipwho.is`, fallback — язык браузера),
@@ -44,9 +44,12 @@ rss2json), пишет `feeds.json` по регионам и вытаскивае
 `workflow_dispatch`. Для статей за логином или с заблокированной загрузкой
 остаётся выдержка из RSS.
 
-Оформление: нейтральный тёплый графит и один коралловый акцент, без сезонных
-мотивов. Никаких свечений, градиентов и эмодзи. Движение ограничено короткими
-появлениями блоков и уважает `prefers-reduced-motion`.
+Оформление: один шрифт **Geist** на всех страницах. Игровые новости и форум —
+тёплый графит с коралловым акцентом. Coded — отдельная палитра: холодный графит
+и синий акцент, подписи с префиксом `coded:`. Список источников свёрнут в
+`Источники · N`, чтобы не загромождать экран. Никаких свечений, градиентов и
+эмодзи. Движение ограничено короткими появлениями блоков и уважает
+`prefers-reduced-motion`.
 
 ## Форум
 

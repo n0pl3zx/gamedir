@@ -162,8 +162,8 @@ async function loadNews(force = false) {
   }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
   const sources = new Set(items.map((item) => item.source));
-  regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${sources.size} ${pluralForm(sources.size, "источник", "источника", "источников")}`;
-  footerSources.textContent = `Ленты: ${sources.size} ${pluralForm(sources.size, "источник", "источника", "источников")} · обновляются скриптом`;
+  regionNote.textContent = `coded: ${REGION_LABELS[region]} · ${sources.size} ${pluralForm(sources.size, "источник", "источника", "источников")}`;
+  footerSources.textContent = `coded: ${sources.size} ${pluralForm(sources.size, "источник", "источника", "источников")} · обновляются скриптом`;
   newsError.hidden = true;
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
@@ -198,7 +198,7 @@ document.getElementById("newsRetry").addEventListener("click", () => loadNews(tr
 regionSelect.addEventListener("change", async () => {
   const choice = regionSelect.value;
   region = choice === "auto" ? await detectRegion() : choice;
-  regionNote.textContent = choice === "auto" ? "Определяем регион…" : `Источники: ${REGION_LABELS[region]}`;
+  regionNote.textContent = choice === "auto" ? "coded: определяем регион…" : `coded: ${REGION_LABELS[region]}`;
   category = "all";
   items = [];
   closeReader();
