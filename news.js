@@ -34,6 +34,14 @@ const REGION_LABELS = {
   kr: "Корея (англоязычные ленты)", in: "Индия (англоязычные ленты)",
   xx: "Другие страны"
 };
+const GAME_SOURCES = new Set([
+  "Игромания", "Игромания: статьи", "3DNews: игры", "DTF", "DTF: всё",
+  "StopGame", "StopGame: всё", "Playground", "Playground: статьи",
+  "GameDev", "GameDev: новости", "GameDev: статьи",
+  "Eurogamer", "Rock Paper Shotgun", "Reddit", "GamesIndustry.biz", "VGC",
+  "JeuxVideo.com", "Everyeye", "Spaziogames"
+]);
+
 const COUNTRY_REGION = {
   RU: "ru", BY: "ru", KZ: "ru", UA: "ru", AM: "ru", KG: "ru",
   DE: "de", AT: "de", CH: "de", LI: "de",
@@ -54,6 +62,7 @@ const regionNote = document.getElementById("regionNote");
 const reader = document.getElementById("reader");
 const readerContent = document.getElementById("readerContent");
 const newsLayout = document.querySelector(".news-layout");
+const footerSources = document.getElementById("footerSources");
 
 const ALLOWED_TAGS = new Set([
   "P", "BR", "H2", "H3", "H4", "UL", "OL", "LI", "STRONG", "B", "EM", "I",
@@ -319,9 +328,11 @@ async function loadNews(force = false) {
     seen.add(key);
     return true;
   }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+  news.sort((a, b) => Number(GAME_SOURCES.has(b.source)) - Number(GAME_SOURCES.has(a.source)));
 
   const count = new Set(news.map((item) => item.source)).size;
   regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${count} ${pluralForm(count, "источник", "источника", "источников")}`;
+  footerSources.textContent = `Ленты: ${count} ${pluralForm(count, "источник", "источника", "источников")} · обновляются скриптом`;
   newsError.hidden = true;
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
