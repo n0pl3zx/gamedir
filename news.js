@@ -68,6 +68,8 @@ let detected = false;
 let fullTexts = {};
 let articlesPromise = null;
 let openArticle = null;
+let feedRegions = null;
+let feedDataPromise = null;
 
 function sanitize(html) {
   const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
@@ -116,7 +118,8 @@ function imageOrEmpty(item, className) {
 }
 
 function buildFilters() {
-  const sources = FEED_SETS[region].map((feed) => feed.name);
+  const fromNews = [...new Set(news.map((item) => item.source))];
+  const sources = fromNews.length ? fromNews : FEED_SETS[region].map((feed) => feed.name);
   if (!sources.includes(newsSource)) newsSource = "all";
   newsFilters.innerHTML = ["Все", ...sources].map((name, index) => {
     const value = index === 0 ? "all" : name;
@@ -155,6 +158,19 @@ function renderNews() {
         </span>
       </button>
     </li>`).join("");
+}
+
+function loadFeedData() {
+  if (!feedDataPromise) {
+    feedDataPromise = fetch("feeds.json?v=2", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : { regions: {} })
+      .then((data) => {
+        feedRegions = data.regions || {};
+        return feedRegions;
+      })
+      .catch(() => ({}));
+  }
+  return feedDataPromise;
 }
 
 function loadFullTexts() {
@@ -279,7 +295,8 @@ async function loadNews(force = false) {
   } else {
     newsFeatured.innerHTML = '<div class="loading">Подбираем актуальную новость…</div>';
     try {
-      news = await fetchNews();
+      const regions = await loadFeedData();
+      news = regions[region]?.length ? regions[region] : await fetchNews();
       writeJSON(key, { savedAt: Date.now(), items: news });
     } catch {
       newsError.hidden = false;
@@ -298,8 +315,8 @@ async function loadNews(force = false) {
     return true;
   }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0, 12);
 
-  const count = FEED_SETS[region].length;
-  regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${count} ${pluralForm(count, "лента", "ленты", "лент")}`;
+  const count = new Set(news.map((item) => item.source)).size;
+  regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${count} ${pluralForm(count, "источник", "источника", "источников")}`;
   newsError.hidden = true;
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
@@ -337,17 +354,19 @@ regionSelect.addEventListener("change", async () => {
   detected = choice !== "auto";
   regionNote.textContent = detected ? `Источники: ${REGION_LABELS[region]}` : "Определяем регион…";
   newsSource = "all";
+  news = [];
   closeReader();
-  buildFilters();
   await loadNews(true);
+  buildFilters();
 });
 
 setupCommon();
+loadFeedData();
 loadFullTexts();
 
 (async () => {
   region = await detectRegion();
   detected = true;
-  buildFilters();
   await loadNews();
+  buildFilters();
 })();
