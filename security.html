@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gamedir — новости пентеста и хакинга с автоматическим выбором источников по региону.">
+  <meta name="theme-color" content="#14161a">
+  <title>Gamedir — пентест и хакинг</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=22">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#security-news">К новостям</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" translate="no">gamedir<span>/</span>security</a>
+    <nav class="site-nav" aria-label="Навигация">
+      <a href="index.html">Новости игр</a>
+      <a href="forum.html">Форум</a>
+      <a href="security.html" aria-current="page">Пентест</a>
+    </nav>
+    <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="newsTime">Новости загружаются</span></p>
+  </header>
+
+  <main id="top">
+    <section class="news" id="security-news" aria-labelledby="page-title">
+      <div class="news-intro enter">
+        <p class="eyebrow">Игровой клуб · безопасность</p>
+        <h1 id="page-title">Пентест и хакинг</h1>
+        <p class="lead">
+          Новости о взломе, уязвимостях и защите. Источники выбираются автоматически
+          по стране, но их можно заменить вручную.
+        </p>
+      </div>
+
+      <div class="news-region">
+        <label class="select-wrap">
+          <span class="visually-hidden">Регион источников</span>
+          <select id="regionSelect">
+            <option value="auto">Авто (по IP)</option>
+            <option value="ru">Россия</option>
+            <option value="en">США и Великобритания</option>
+            <option value="de">Германия</option>
+            <option value="fr">Франция</option>
+            <option value="it">Италия</option>
+            <option value="xx">Другие страны</option>
+          </select>
+        </label>
+        <span class="region-note" id="regionNote">Определяем регион…</span>
+      </div>
+
+      <div class="news-filters" id="newsFilters" role="group" aria-label="Тема новостей"></div>
+
+      <div class="news-layout">
+        <div class="news-primary">
+          <article class="news-featured" id="newsFeatured" aria-busy="true">
+            <div class="loading">Подбираем актуальную новость…</div>
+          </article>
+          <aside class="hot-topics" aria-labelledby="also-title">
+            <h3 id="also-title">Другие разделы</h3>
+            <a class="hot-topic" href="index.html">Игровые новости<span>→</span></a>
+            <a class="hot-topic" href="forum.html">Форум<span>→</span></a>
+          </aside>
+        </div>
+        <ul class="news-list" id="newsList" aria-busy="true"></ul>
+      </div>
+
+      <article class="reader" id="reader" hidden>
+        <button class="back" id="readerBack" type="button">← Все новости</button>
+        <div id="readerContent"></div>
+      </article>
+      <div class="news-error" id="newsError" hidden>
+        <p>Ленту не удалось загрузить. Проверьте соединение и попробуйте ещё раз.</p>
+        <button class="retry" id="newsRetry" type="button">Повторить</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footerSources">Новости из RSS-лент вашего региона</span>
+    <span>© <span id="year">2026</span></span>
+  </footer>
+
+  <script src="common.js?v=22"></script>
+  <script src="security.js?v=22"></script>
+</body>
+</html>

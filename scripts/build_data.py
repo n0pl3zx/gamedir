@@ -58,6 +58,20 @@ FEEDS = {
 for region in ["es", "pl", "pt", "tr", "jp", "kr", "in", "xx"]:
     FEEDS[region] = EN_FEEDS
 
+SEC_EN = [
+    ("BleepingComputer", "https://www.bleepingcomputer.com/feed/", "pentest"),
+    ("The Hacker News", "https://thehackernews.com/feeds/posts/default?alt=rss", "hacking"),
+    ("Dark Reading", "https://www.darkreading.com/rss.xml", "pentest"),
+    ("Schneier on Security", "https://www.schneier.com/feed/", "hacking"),
+]
+FEEDS["sec:ru"] = [
+    ("Хакер", "https://www.xakep.ru/rss/", "hacking"),
+    ("OpenNet", "https://www.opennet.ru/opennews/opennews_all_utf.rss", "pentest"),
+]
+FEEDS["sec:en"] = SEC_EN
+for region in ["de", "fr", "it", "es", "pl", "pt", "tr", "jp", "kr", "in", "xx"]:
+    FEEDS[f"sec:{region}"] = SEC_EN
+
 CONTENT_TAGS = (
     "{http://purl.org/rss/1.0/modules/content/}encoded",
     "{http://contentnamespace.org/}content",
@@ -74,7 +88,7 @@ def node_text(node):
     return "".join(node.itertext()).strip()
 
 
-def parse_feed(xml_bytes, source):
+def parse_feed(xml_bytes, source, category="games"):
     root = ET.fromstring(xml_bytes)
     entries = root.findall(".//item") or root.findall(".//entry")
     items = []
@@ -104,6 +118,7 @@ def parse_feed(xml_bytes, source):
         content = fields.get("content", "") or fields.get("description", "")
         items.append({
             "source": source,
+            "category": category,
             "title": fields.get("title", "")[:300],
             "link": link,
             "pubDate": fields.get("pubdate") or fields.get("published") or fields.get("updated") or fields.get("date", ""),
@@ -115,11 +130,12 @@ def parse_feed(xml_bytes, source):
 
 
 def fetch_feed(pair):
-    source, url = pair
+    source, url = pair[0], pair[1]
+    category = pair[2] if len(pair) > 2 else "games"
     try:
         response = requests.get(url, headers=HEADERS, timeout=15)
         if response.status_code == 200:
-            items = parse_feed(response.content, source)
+            items = parse_feed(response.content, source, category)
             if items:
                 return items
     except Exception:
@@ -135,6 +151,7 @@ def fetch_feed(pair):
             return []
         return [{
             "source": source,
+            "category": category,
             "title": str(item.get("title", ""))[:300],
             "link": item.get("link", ""),
             "pubDate": item.get("pubDate", ""),
@@ -176,7 +193,7 @@ def fetch_article(url):
 
 
 def main():
-    pairs = [(name, url) for feeds in FEEDS.values() for name, url in feeds]
+    pairs = [tuple(feed) for feeds in FEEDS.values() for feed in feeds]
     seen_pairs = set()
     unique_pairs = []
     for pair in pairs:
@@ -191,10 +208,9 @@ def main():
 
     by_region = {region: [] for region in FEEDS}
     source_region = {}
-    source_region = {}
     for region, feeds in FEEDS.items():
-        for name, _ in feeds:
-            source_region.setdefault(name, region)
+        for feed in feeds:
+            source_region.setdefault(feed[0], region)
     for item in all_items:
         region = source_region.get(item["source"])
         if region:

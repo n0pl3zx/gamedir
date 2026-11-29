@@ -1,18 +1,30 @@
 {
- "generatedAt": "2026-11-29T09:26:12.883630+00:00",
+ "generatedAt": "2026-11-29T10:11:30.060748+00:00",
  "regions": {
   "ru": [
    {
     "source": "Игромания",
+    "category": "games",
+    "title": "В Lords of the Fallen 2 появится журнал заданий",
+    "link": "https://www.igromania.ru/news/170299/v-lords-of-the-fallen-2-poyavitsya-zhurnal-zadanij/",
+    "pubDate": "Sun, 29 Nov 2026 12:47:00 +0300",
+    "content": "Для удобства геймеров в Lords of the Fallen 2 появится журнал заданий, рассказал глава CI Games Марек Тыминский.",
+    "description": "Для удобства геймеров в Lords of the Fallen 2 появится журнал заданий, рассказал глава CI Games Марек Тыминский.",
+    "thumbnail": "https://newcdn.igromania.ru//r/eda10197150c7c9a65ffad70e9309a7f/510x-/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/29/ccdb9587-9522-4947-a5f8-0eaaee7d7702.jpg"
+   },
+   {
+    "source": "Игромания",
+    "category": "games",
     "title": "Subnautica 2 получила трейлер обновления Tar Trek — релиз 1 декабря",
     "link": "https://www.igromania.ru/news/170298/subnautica-2-poluchila-trejler-obnovleniya-tar-trek-reliz-1-dekabrya/",
-    "pubDate": "Sun, 29 Nov 2026 12:08:51 +0300",
+    "pubDate": "Sun, 29 Nov 2026 12:08:00 +0300",
     "content": "Разработчики Subnautica 2 показали трейлер большого обновления Tar Trek, которое выйдет 1 декабря. Главной новинкой станет мрачнейший регион из всех, что существуют в игре.",
     "description": "Разработчики Subnautica 2 показали трейлер большого обновления Tar Trek, которое выйдет 1 декабря. Главной новинкой станет мрачнейший регион из всех, что существуют в игре.",
     "thumbnail": "https://newcdn.igromania.ru//r/911eb909f4b56d6ae60596aabc224fd7/510x-/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/29/8f33d921-5f22-4494-a0d1-5174158edfe1.jpg"
    },
    {
     "source": "Игромания",
+    "category": "games",
     "title": "Фанаты GTA 6 создали сайт для модников с подборками нарядов и способами их получения",
     "link": "https://www.igromania.ru/news/170297/fanatyi-gta-6-sozdali-sajt-dlya-modnikov-s-podborkami-naryadov-i-sposobami-ih-polucheniya/",
     "pubDate": "Sun, 29 Nov 2026 11:20:46 +0300",
@@ -22,6 +34,7 @@
    },
    {
     "source": "Игромания",
+    "category": "games",
     "title": "Критик MindsEye может потерять дом из-за судебных разбирательств с разработчиками",
     "link": "https://www.igromania.ru/news/170296/kritik-mindseye-mozhet-poteryat-dom-iz-za-sudebnyih-razbiratelstv-s-razrabotchikami/",
     "pubDate": "Sun, 29 Nov 2026 10:55:36 +0300",
@@ -30,16 +43,8 @@
     "thumbnail": "https://newcdn.igromania.ru//r/abbaacdd73c5eefb4008c1ecf91beb97/510x-/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/29/46d71334-fc9a-4c82-8026-8db3a9ee354c.jpg"
    },
    {
-    "source": "Игромания",
-    "title": "Режиссёр сериала по Assassinʼs Creed заявил, что он следует духу игры",
-    "link": "https://www.igromania.ru/news/170295/rezhissyor-seriala-po-assassins-creed-zayavil-chto-on-sleduet-duhu-igryi/",
-    "pubDate": "Sun, 29 Nov 2026 10:20:45 +0300",
-    "content": "Режиссёр Стефан Шварц рассказал о работе над сериалом по Assassinʼs Creed для Netflix. По его словам, съёмки завершились в ноябре, они проходили в Риме и Болгарии. Сейчас Шварц занимается монтажом.",
-    "description": "Режиссёр Стефан Шварц рассказал о работе над сериалом по Assassinʼs Creed для Netflix. По его словам, съёмки завершились в ноябре, они проходили в Риме и Болгарии. Сейчас Шварц занимается монтажом.",
-    "thumbnail": "https://newcdn.igromania.ru//r/cfab1ce13986ecc56800cd95576037d2/510x-/newcdn.igromania.ru/articles/pics/tmp/images/2026/11/29/59e41b97-08f6-4056-943c-c45f0fa24cdb.jpg"
-   },
-   {
     "source": "Игромания: статьи",
+    "category": "games",
     "title": "Зачем перевыпускать игру — где граница между портом, ремастером и ремейком",
     "link": "https://www.igromania.ru/article/34429/zachem-perevyipuskat-igru-gde-granitsa-mezhdu-portom-remasterom-i-remejkom/",
     "pubDate": "Sun, 29 Nov 2026 12:00:00 +0300",
@@ -49,6 +54,7 @@
    },
    {
     "source": "Игромания: статьи",
+    "category": "games",
     "title": "Saints Row: The Third — 15 лет. За что мы полюбили самый безумный «клон GTA»",
     "link": "https://www.igromania.ru/article/34428/saints-row-the-third-15-let-za-chto-myi-polyubili-samyij-bezumnyij-klon-gta/",
     "pubDate": "Sat, 28 Nov 2026 12:00:00 +0300",
@@ -58,6 +64,7 @@
    },
    {
     "source": "Игромания: статьи",
+    "category": "games",
     "title": "Как прошла G-Star для российских компаний и Московского кластера видеоигр",
     "link": "https://www.igromania.ru/article/34430/kak-proshla-g-star-dlya-rossijskih-kompanij-i-moskovskogo-klastera-videoigr/",
     "pubDate": "Sat, 28 Nov 2026 09:49:55 +0300",
@@ -67,6 +74,7 @@
    },
    {
     "source": "Игромания: статьи",
+    "category": "games",
     "title": "Какие российские игры привезли в Шанхай: 18 проектов от московских студий",
     "link": "https://www.igromania.ru/article/34427/kakie-rossijskie-igryi-privezli-v-shanhaj-18-proektov-ot-moskovskih-studij/",
     "pubDate": "Thu, 26 Nov 2026 17:13:18 +0300",
@@ -76,6 +84,7 @@
    },
    {
     "source": "3DNews: игры",
+    "category": "games",
     "title": "В Беларуси временно заблокировали игровую платформу Faceit из-за мошенников — доступ обещают вернуть после проверки",
     "link": "https://3dnews.ru/1151932/v-belarusi-vremenno-zablokirovali-igrovuyu-platformu-faceit-izza-moshennikov-dostup-obeshchayut-vernut-posle-proverki",
     "pubDate": "Sat, 28 Nov 2026 20:47:00 +0300",
@@ -85,6 +94,7 @@
    },
    {
     "source": "3DNews: игры",
+    "category": "games",
     "title": "Sony едва справляется со спросом на PS5 на фоне ажиотажа вокруг GTA 6",
     "link": "https://3dnews.ru/1151920/sony-edva-spravlyaetsya-so-sprosom-na-ps5-na-fone-agiotaga-vokrug-gta-6",
     "pubDate": "Sat, 28 Nov 2026 01:54:00 +0300",
@@ -94,6 +104,7 @@
    },
    {
     "source": "3DNews: игры",
+    "category": "games",
     "title": "Grand Theft Auto VI — одна из лучших игр в истории. Рецензия",
     "link": "https://3dnews.ru/1151838/grand-theft-auto-vi",
     "pubDate": "Sat, 28 Nov 2026 00:00:00 +0300",
@@ -103,6 +114,7 @@
    },
    {
     "source": "3DNews: игры",
+    "category": "games",
     "title": "Эксперт Digital Foundry показал, как GTA VI изменилась по сравнению с трейлерами — апгрейд или даунгрейд?",
     "link": "https://3dnews.ru/1151913/ekspert-digital-foundry-pokazal-kak-gta-vi-izmenilas-po-sravneniyu-s-treylerami-apgreyd-ili-daungreyd",
     "pubDate": "Fri, 27 Nov 2026 23:00:00 +0300",
@@ -112,7 +124,8 @@
    },
    {
     "source": "DTF",
-    "title": "Утечка: ранний геймплей отменённой Star Wars: Orca — игры EA с открытым миром по наработкам Project Ragtag",
+    "category": "games",
+    "title": "Утечка: концепт геймплея отменённой Star Wars: Orca — игры EA с открытым миром по наработкам Project Ragtag",
     "link": "https://dtf.ru/games/5442728-ranij-gejmplej-otmenennoy-star-wars-orca?from=rss",
     "pubDate": "Sun, 29 Nov 2026 12:00:41 +0300",
     "content": "Издатель переключился на другой проект, который тоже закрыли.\n                                                    <img src=\"https://leonardo.osnova.io/fec26641-76ca-58d3-be97-a047d288694a/-/resize/1300/\" width=\"739\" height=\"415\" alt />",
@@ -121,6 +134,17 @@
    },
    {
     "source": "DTF",
+    "category": "games",
+    "title": "Дэвид Финчер допустил, что «Новые похождения Клиффа Бута» могут стать его последней режиссёрской работой",
+    "link": "https://dtf.ru/cinema/5442797-david-fincher-novye-pohozhdeniya-kliffa-buta?from=rss",
+    "pubDate": "Sun, 29 Nov 2026 12:45:26 +0300",
+    "content": "Постановщик признал, что ему сложнее работать в прежнем темпе.\n                                                    <img src=\"https://leonardo.osnova.io/90f2a8dc-308c-5093-a562-7378d8867966/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
+    "description": "Постановщик признал, что ему сложнее работать в прежнем темпе.\n                                                    <img src=\"https://leonardo.osnova.io/90f2a8dc-308c-5093-a562-7378d8867966/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
+    "thumbnail": "https://leonardo.osnova.io/90f2a8dc-308c-5093-a562-7378d8867966/"
+   },
+   {
+    "source": "DTF",
+    "category": "games",
     "title": "«Я ценю традиции»: Дени Вильнёв не собирается менять «ДНК» франшизы о Джеймсе Бонде",
     "link": "https://dtf.ru/cinema/5441025-deni-vilnev-o-franshize-dzheymsa-bonda-traditsii-vazhnee-izmeneniy?from=rss",
     "pubDate": "Sat, 28 Nov 2026 12:20:46 +0300",
@@ -130,6 +154,7 @@
    },
    {
     "source": "DTF",
+    "category": "games",
     "title": "EA обновила страницу Motive перед The Game Awards 2026 — студия занимается Marvel&#039;s Iron Man",
     "link": "https://dtf.ru/gameindustry/5441179-ea-obnovila-stranitsu-motive-marvel-iron-man?from=rss",
     "pubDate": "Sat, 28 Nov 2026 14:54:32 +0300",
@@ -138,17 +163,9 @@
     "thumbnail": "https://leonardo.osnova.io/66b98fe0-3ebc-52cc-b8c0-4bba02f582bb/"
    },
    {
-    "source": "DTF",
-    "title": "Cyberpunk: Edgerunners 2 стал самым просматриваемым аниме-сериалом на Netflix в октябре",
-    "link": "https://dtf.ru/anime/5440999-cyberpunk-edgerunners-2-top-netflix?from=rss",
-    "pubDate": "Sat, 28 Nov 2026 11:49:19 +0300",
-    "content": "Онлайн-кинотеатр начинает вести месячный топ.\n                                                    <img src=\"https://leonardo.osnova.io/f2066f26-3128-5a06-bebf-9848a9180d1e/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
-    "description": "Онлайн-кинотеатр начинает вести месячный топ.\n                                                    <img src=\"https://leonardo.osnova.io/f2066f26-3128-5a06-bebf-9848a9180d1e/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
-    "thumbnail": "https://leonardo.osnova.io/f2066f26-3128-5a06-bebf-9848a9180d1e/"
-   },
-   {
     "source": "DTF: всё",
-    "title": "Утечка: ранний геймплей отменённой Star Wars: Orca — игры EA с открытым миром по наработкам Project Ragtag",
+    "category": "games",
+    "title": "Утечка: концепт геймплея отменённой Star Wars: Orca — игры EA с открытым миром по наработкам Project Ragtag",
     "link": "https://dtf.ru/games/5442728-ranij-gejmplej-otmenennoy-star-wars-orca?from=rss",
     "pubDate": "Sun, 29 Nov 2026 12:00:41 +0300",
     "content": "Издатель переключился на другой проект, который тоже закрыли.\n                                                    <img src=\"https://leonardo.osnova.io/fec26641-76ca-58d3-be97-a047d288694a/-/resize/1300/\" width=\"739\" height=\"415\" alt />",
@@ -157,6 +174,17 @@
    },
    {
     "source": "DTF: всё",
+    "category": "games",
+    "title": "Дэвид Финчер допустил, что «Новые похождения Клиффа Бута» могут стать его последней режиссёрской работой",
+    "link": "https://dtf.ru/cinema/5442797-david-fincher-novye-pohozhdeniya-kliffa-buta?from=rss",
+    "pubDate": "Sun, 29 Nov 2026 12:45:26 +0300",
+    "content": "Постановщик признал, что ему сложнее работать в прежнем темпе.\n                                                    <img src=\"https://leonardo.osnova.io/90f2a8dc-308c-5093-a562-7378d8867966/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
+    "description": "Постановщик признал, что ему сложнее работать в прежнем темпе.\n                                                    <img src=\"https://leonardo.osnova.io/90f2a8dc-308c-5093-a562-7378d8867966/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
+    "thumbnail": "https://leonardo.osnova.io/90f2a8dc-308c-5093-a562-7378d8867966/"
+   },
+   {
+    "source": "DTF: всё",
+    "category": "games",
     "title": "«Я ценю традиции»: Дени Вильнёв не собирается менять «ДНК» франшизы о Джеймсе Бонде",
     "link": "https://dtf.ru/cinema/5441025-deni-vilnev-o-franshize-dzheymsa-bonda-traditsii-vazhnee-izmeneniy?from=rss",
     "pubDate": "Sat, 28 Nov 2026 12:20:46 +0300",
@@ -166,6 +194,7 @@
    },
    {
     "source": "DTF: всё",
+    "category": "games",
     "title": "EA обновила страницу Motive перед The Game Awards 2026 — студия занимается Marvel&#039;s Iron Man",
     "link": "https://dtf.ru/gameindustry/5441179-ea-obnovila-stranitsu-motive-marvel-iron-man?from=rss",
     "pubDate": "Sat, 28 Nov 2026 14:54:32 +0300",
@@ -174,16 +203,8 @@
     "thumbnail": "https://leonardo.osnova.io/66b98fe0-3ebc-52cc-b8c0-4bba02f582bb/"
    },
    {
-    "source": "DTF: всё",
-    "title": "Cyberpunk: Edgerunners 2 стал самым просматриваемым аниме-сериалом на Netflix в октябре",
-    "link": "https://dtf.ru/anime/5440999-cyberpunk-edgerunners-2-top-netflix?from=rss",
-    "pubDate": "Sat, 28 Nov 2026 11:49:19 +0300",
-    "content": "Онлайн-кинотеатр начинает вести месячный топ.\n                                                    <img src=\"https://leonardo.osnova.io/f2066f26-3128-5a06-bebf-9848a9180d1e/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
-    "description": "Онлайн-кинотеатр начинает вести месячный топ.\n                                                    <img src=\"https://leonardo.osnova.io/f2066f26-3128-5a06-bebf-9848a9180d1e/-/resize/1300/\" width=\"1280\" height=\"900\" alt />",
-    "thumbnail": "https://leonardo.osnova.io/f2066f26-3128-5a06-bebf-9848a9180d1e/"
-   },
-   {
     "source": "StopGame",
+    "category": "games",
     "title": "Ubisoft назвала слова о AAAA-статусе Skull and Bones рекламным преувеличением",
     "link": "https://stopgame.ru/newsdata/73663/ubisoft_nazvala_slova_o_aaaa_statuse_skull_and_bones_reklamnym_preuvelicheniem",
     "pubDate": "Sat, 28 Nov 2026 14:16:21 +0300",
@@ -193,6 +214,7 @@
    },
    {
     "source": "StopGame",
+    "category": "games",
     "title": "Queen&#039;s Domain вошла в десятку самых высокооценённых игр года на Metacritic",
     "link": "https://stopgame.ru/newsdata/73662/queens_domain_voshla_v_desyatku_samyh_vysokoocenennyh_igr_goda_na_metacritic",
     "pubDate": "Fri, 27 Nov 2026 23:33:14 +0300",
@@ -202,6 +224,7 @@
    },
    {
     "source": "StopGame",
+    "category": "games",
     "title": "Расширение Sea of Sorrow для Silksong прибудет 11 декабря — и другие анонсы от Team Cherry",
     "link": "https://stopgame.ru/newsdata/73661/rasshirenie_sea_of_sorrow_dlya_silksong_pribudet_11_dekabrya_i_drugie_anonsy_ot_team_cherry",
     "pubDate": "Fri, 27 Nov 2026 18:45:35 +0300",
@@ -211,6 +234,7 @@
    },
    {
     "source": "StopGame",
+    "category": "games",
     "title": "СМИ: New Radical Games отменила неанонсированную игру. Возможно, ремейк The Simpsons: Hit &amp; Run",
     "link": "https://stopgame.ru/newsdata/73660/smi_new_radical_games_otmenila_neanonsirovannuyu_igru_vozmozhno_remeyk_the_simpsons_hit_and_run",
     "pubDate": "Fri, 27 Nov 2026 18:10:45 +0300",
@@ -220,6 +244,7 @@
    },
    {
     "source": "StopGame: всё",
+    "category": "games",
     "title": "Карновал квестов + | Пророк и убийца (эфир третий)",
     "link": "https://stopgame.ru/show/169471/karnoval_kvestov_prorok_i_ubiyca_efir_tretiy",
     "pubDate": "Sat, 28 Nov 2026 21:24:25 +0300",
@@ -229,6 +254,7 @@
    },
    {
     "source": "StopGame: всё",
+    "category": "games",
     "title": "Вся суть GTA VI",
     "link": "https://stopgame.ru/show/161622/vsya_sut_gta_vi",
     "pubDate": "Sat, 28 Nov 2026 17:41:07 +0300",
@@ -238,6 +264,7 @@
    },
    {
     "source": "StopGame: всё",
+    "category": "games",
     "title": "Grand Theft Auto VI: Прохождение всех миссий и концовки — Глава 5 «Я на вершине мира, мам»",
     "link": "https://stopgame.ru/show/169131/grand_theft_auto_vi_prohozhdenie_vseh_missiy_i_koncovki_glava_5_ya_na_vershine_mira_mam",
     "pubDate": "Fri, 27 Nov 2026 20:29:58 +0300",
@@ -247,6 +274,7 @@
    },
    {
     "source": "StopGame: всё",
+    "category": "games",
     "title": "Ищем хорошие игры",
     "link": "https://stopgame.ru/show/166180/ischem_horoshie_igry",
     "pubDate": "Fri, 27 Nov 2026 17:17:50 +0300",
@@ -256,6 +284,7 @@
    },
    {
     "source": "StopGame: лента",
+    "category": "games",
     "title": "Карновал квестов + | Пророк и убийца (эфир третий)",
     "link": "https://stopgame.ru/show/169471/karnoval_kvestov_prorok_i_ubiyca_efir_tretiy",
     "pubDate": "Sat, 28 Nov 2026 21:24:25 +0300",
@@ -265,6 +294,7 @@
    },
    {
     "source": "StopGame: лента",
+    "category": "games",
     "title": "Вся суть GTA VI",
     "link": "https://stopgame.ru/show/161622/vsya_sut_gta_vi",
     "pubDate": "Sat, 28 Nov 2026 17:41:07 +0300",
@@ -274,6 +304,7 @@
    },
    {
     "source": "StopGame: лента",
+    "category": "games",
     "title": "Grand Theft Auto VI: Прохождение всех миссий и концовки — Глава 5 «Я на вершине мира, мам»",
     "link": "https://stopgame.ru/show/169131/grand_theft_auto_vi_prohozhdenie_vseh_missiy_i_koncovki_glava_5_ya_na_vershine_mira_mam",
     "pubDate": "Fri, 27 Nov 2026 20:29:58 +0300",
@@ -283,6 +314,7 @@
    },
    {
     "source": "StopGame: лента",
+    "category": "games",
     "title": "Ищем хорошие игры",
     "link": "https://stopgame.ru/show/166180/ischem_horoshie_igry",
     "pubDate": "Fri, 27 Nov 2026 17:17:50 +0300",
@@ -292,6 +324,7 @@
    },
    {
     "source": "StopGame: новости",
+    "category": "games",
     "title": "Ubisoft назвала слова о AAAA-статусе Skull and Bones рекламным преувеличением",
     "link": "https://stopgame.ru/newsdata/73663/ubisoft_nazvala_slova_o_aaaa_statuse_skull_and_bones_reklamnym_preuvelicheniem",
     "pubDate": "Sat, 28 Nov 2026 14:16:21 +0300",
@@ -301,6 +334,7 @@
    },
    {
     "source": "StopGame: новости",
+    "category": "games",
     "title": "Queen&#039;s Domain вошла в десятку самых высокооценённых игр года на Metacritic",
     "link": "https://stopgame.ru/newsdata/73662/queens_domain_voshla_v_desyatku_samyh_vysokoocenennyh_igr_goda_na_metacritic",
     "pubDate": "Fri, 27 Nov 2026 23:33:14 +0300",
@@ -310,6 +344,7 @@
    },
    {
     "source": "StopGame: новости",
+    "category": "games",
     "title": "Расширение Sea of Sorrow для Silksong прибудет 11 декабря — и другие анонсы от Team Cherry",
     "link": "https://stopgame.ru/newsdata/73661/rasshirenie_sea_of_sorrow_dlya_silksong_pribudet_11_dekabrya_i_drugie_anonsy_ot_team_cherry",
     "pubDate": "Fri, 27 Nov 2026 18:45:35 +0300",
@@ -319,6 +354,7 @@
    },
    {
     "source": "StopGame: новости",
+    "category": "games",
     "title": "СМИ: New Radical Games отменила неанонсированную игру. Возможно, ремейк The Simpsons: Hit &amp; Run",
     "link": "https://stopgame.ru/newsdata/73660/smi_new_radical_games_otmenila_neanonsirovannuyu_igru_vozmozhno_remeyk_the_simpsons_hit_and_run",
     "pubDate": "Fri, 27 Nov 2026 18:10:45 +0300",
@@ -328,42 +364,47 @@
    },
    {
     "source": "Playground",
-    "title": "Закрытая сборка GTA 6 от GTAC якобы выдает около 66 FPS на RTX 2070",
-    "link": "https://www.playground.ru/gta_6/news/zakrytaya_sborka_gta_6_ot_gtac_yakoby_vydaet_okolo_66_fps_na_rtx_2070-1894769#utm_source=rss&utm_medium=referral&utm_campaign=news",
-    "pubDate": "Sun, 29 Nov 2026 11:14:22 +0300",
-    "content": "В Discord-канале команды GTAC сообщили, что закрытая сборка GTA 6 выдает в среднем около 66 FPS на видеокарте RTX 2070. Запись велась с ограничением FPS на уровне 120 FPS и включенным DLSS Upscaling в разрешении...",
-    "description": "В Discord-канале команды GTAC сообщили, что закрытая сборка GTA 6 выдает в среднем около 66 FPS на видеокарте RTX 2070. Запись велась с ограничением FPS на уровне 120 FPS и включенным DLSS Upscaling в разрешении...",
-    "thumbnail": "https://i.playground.ru/e/Hk9DnwwuSsYNg3JJ0uTSuA.png"
+    "category": "games",
+    "title": "AMD Radeon RX 7650 GRE: слухи о снятии с производства опровергнуты, но новые заказы не принимаются",
+    "link": "https://www.playground.ru/misc/news/amd_radeon_rx_7650_gre_sluhi_o_snyatii_s_proizvodstva_oprovergnuty_no_novye_zakazy_ne_prinimayutsya-1894792#utm_source=rss&utm_medium=referral&utm_campaign=news",
+    "pubDate": "Sun, 29 Nov 2026 13:02:00 +0300",
+    "content": "В сети появились противоречивые сообщения о судьбе видеокарты AMD Radeon RX 7650 GRE. Недавно AMD прекратила принимать дополнительные заказы на эту модель от партнеров по производству плат. Тем не менее, согласно источникам Board Channels, у...",
+    "description": "В сети появились противоречивые сообщения о судьбе видеокарты AMD Radeon RX 7650 GRE. Недавно AMD прекратила принимать дополнительные заказы на эту модель от партнеров по производству плат. Тем не менее, согласно источникам Board Channels, у...",
+    "thumbnail": "https://i.playground.ru/e/fb67iAuBxKFEdygnIXrgPg.png"
    },
    {
     "source": "Playground",
-    "title": "Экс-продюсер BioWare заявил, что EA купила студию ради создания \"убийцы WoW\", а не ради Mass Effect",
-    "link": "https://www.playground.ru/mass_effect_5/news/eks_prodyuser_bioware_zayavil_chto_ea_kupila_studiyu_radi_sozdaniya_ubijtsy_wow_a_ne_radi_mass_effect-1894767#utm_source=rss&utm_medium=referral&utm_campaign=news",
-    "pubDate": "Sun, 29 Nov 2026 11:02:47 +0300",
-    "content": "Бывший исполнительный продюсер BioWare Марк Дарра рассказал, зачем на самом деле Electronic Arts купила студию в 2007 году. По его словам, основное подразделение в Эдмонтоне, создавшее одиночные хиты вроде Mass Effect и Dragon Age, годами...",
-    "description": "Бывший исполнительный продюсер BioWare Марк Дарра рассказал, зачем на самом деле Electronic Arts купила студию в 2007 году. По его словам, основное подразделение в Эдмонтоне, создавшее одиночные хиты вроде Mass Effect и Dragon Age, годами...",
-    "thumbnail": "https://i.playground.ru/e/Jduaji33uxkOd_w3G8GtsQ.webp"
+    "category": "games",
+    "title": "В сеть утекли кадры отмененной игры EA по Star Wars под кодовым названием Orca",
+    "link": "https://www.playground.ru/misc/news/v_set_utekli_kadry_otmenennoj_igry_ea_po_star_wars_pod_kodovym_nazvaniem_orca-1894791#utm_source=rss&utm_medium=referral&utm_campaign=news",
+    "pubDate": "Sun, 29 Nov 2026 13:00:59 +0300",
+    "content": "В интернете появился трехминутный концепт-ролик игрового процесса Star Wars: Orca. Это проект, над которым работала студия EA Vancouver, используя ассеты от другой отмененной игры по \"Звездным войнам\" под кодовым названием Ragtag. Последнюю разрабатывала студия Visceral...",
+    "description": "В интернете появился трехминутный концепт-ролик игрового процесса Star Wars: Orca. Это проект, над которым работала студия EA Vancouver, используя ассеты от другой отмененной игры по \"Звездным войнам\" под кодовым названием Ragtag. Последнюю разрабатывала студия Visceral...",
+    "thumbnail": "https://i.playground.ru/e/XsOqSl00o9u_AxPdfayTog.jpeg"
    },
    {
     "source": "Playground",
-    "title": "Ведущая художница Undertale и Deltarune выпустила бесплатную игру Of The World в духе классической Zelda",
-    "link": "https://www.playground.ru/misc/news/veduschaya_hudozhnitsa_undertale_i_deltarune_vypustila_besplatnuyu_igru_of_the_world_v_duhe_klassicheskoj_zelda-1894766#utm_source=rss&utm_medium=referral&utm_campaign=news",
-    "pubDate": "Sun, 29 Nov 2026 10:53:04 +0300",
-    "content": "Пока фанаты ждут выхода следующей главы Deltarune, ведущая художница обеих культовых игр Тоби Фокса Темми Чанг выпустила собственный бесплатный проект под названием Of The World. Сам Тоби Фокс также принял участие в создании новинки.",
-    "description": "Пока фанаты ждут выхода следующей главы Deltarune, ведущая художница обеих культовых игр Тоби Фокса Темми Чанг выпустила собственный бесплатный проект под названием Of The World. Сам Тоби Фокс также принял участие в создании новинки.",
-    "thumbnail": "https://i.playground.ru/e/guB4zxsHPkcdObIbsvabfA.webp"
+    "category": "games",
+    "title": "Ранний доступ Sweetheart, We're Infested в Steam запланирован на 12 декабря",
+    "link": "https://www.playground.ru/misc/news/rannij_dostup_sweetheart_were_infested_v_steam_zaplanirovan_na_12_dekabrya-1894785#utm_source=rss&utm_medium=referral&utm_campaign=news",
+    "pubDate": "Sun, 29 Nov 2026 12:35:11 +0300",
+    "content": "Мы в Tidal Teacup готовим Sweetheart, We're Infested к выходу в ранний доступ Steam 12 декабря. Это одиночный космический рогалик для Windows и macOS. У игры есть русская озвучка, интерфейс и субтитры.",
+    "description": "Мы в Tidal Teacup готовим Sweetheart, We're Infested к выходу в ранний доступ Steam 12 декабря. Это одиночный космический рогалик для Windows и macOS. У игры есть русская озвучка, интерфейс и субтитры.",
+    "thumbnail": "https://i.playground.ru/e/7sHXxbeWhO5HAlZmIXW9Hg.png"
    },
    {
     "source": "Playground",
-    "title": "Певец Ginuwine выпустил ИИ-игру, в которой он штурмует штаб-квартиру Sony Music",
-    "link": "https://www.playground.ru/misc/news/pevets_ginuwine_vypustil_ii_igru_v_kotoroj_on_shturmuet_shtab_kvartiru_sony_music-1894764#utm_source=rss&utm_medium=referral&utm_campaign=news",
-    "pubDate": "Sun, 29 Nov 2026 10:48:27 +0300",
-    "content": "Популярный американский R&B-исполнитель 90-х Ginuwine представил собственную браузерную видеоигру My Ride: The Ginuwine Story Game. Проект выполнен в жанре аркадного битемапа и полностью сгенерирован с помощью нейросетей разработчиком Андерсоном Уэстфилдом.",
-    "description": "Популярный американский R&B-исполнитель 90-х Ginuwine представил собственную браузерную видеоигру My Ride: The Ginuwine Story Game. Проект выполнен в жанре аркадного битемапа и полностью сгенерирован с помощью нейросетей разработчиком Андерсоном Уэстфилдом.",
-    "thumbnail": "https://i.playground.ru/e/9FAkYm9bIELQWj8ZgyXwbg.webp"
+    "category": "games",
+    "title": "Android 17 на процессорах Intel и AMD - независимый разработчик приспособил мобильную ОС для ПК",
+    "link": "https://www.playground.ru/misc/news/android_17_na_protsessorah_intel_i_amd_nezavisimyj_razrabotchik_prisposobil_mobilnuyu_os_dlya_pk-1894780#utm_source=rss&utm_medium=referral&utm_campaign=news",
+    "pubDate": "Sun, 29 Nov 2026 12:28:18 +0300",
+    "content": "CapivaOS - экспериментальная версия LineageOS 24 от независимого разработчика Матеуса Сейбота - позволяет запустить Android 17 на обычных ПК с процессорами Intel и AMD. Это шанс дать вторую жизнь старому ноутбуку, который едва справляется с...",
+    "description": "CapivaOS - экспериментальная версия LineageOS 24 от независимого разработчика Матеуса Сейбота - позволяет запустить Android 17 на обычных ПК с процессорами Intel и AMD. Это шанс дать вторую жизнь старому ноутбуку, который едва справляется с...",
+    "thumbnail": "https://i.playground.ru/e/AXDZXQXblNRGfQVCKcdyxw.jpeg"
    },
    {
     "source": "Playground: статьи",
+    "category": "games",
     "title": "Геймплей Cyberpunk 2077 и Dying Light 2 и новая The Witcher: дайджест #413",
     "link": "https://www.playground.ru/articles/gejmplej_cyberpunk_2077_i_dying_light_2_i_novaya_the_witcher_dajdzhest_413-61777/#utm_source=rss&utm_medium=referral&utm_campaign=articles",
     "pubDate": "Mon, 02 Sep 2019 11:50:34 +0300",
@@ -373,6 +414,7 @@
    },
    {
     "source": "Playground: статьи",
+    "category": "games",
     "title": "Комфорт дома и комфорт в пути - обзор свежих девайсов от Razer",
     "link": "https://www.playground.ru/articles/komfort_doma_i_komfort_v_puti_obzor_svezhih_devajsov_ot_razer-61748/#utm_source=rss&utm_medium=referral&utm_campaign=articles",
     "pubDate": "Fri, 30 Aug 2019 17:40:59 +0300",
@@ -382,6 +424,7 @@
    },
    {
     "source": "Playground: статьи",
+    "category": "games",
     "title": "Обзор The Dark Pictures Anthology: Man of Medan - Кессонная болезнь",
     "link": "https://www.playground.ru/articles/obzor_the_dark_pictures_anthology_man_of_medan_kessonnaya_bolezn-61735/#utm_source=rss&utm_medium=referral&utm_campaign=articles",
     "pubDate": "Thu, 29 Aug 2019 16:46:38 +0300",
@@ -391,6 +434,7 @@
    },
    {
     "source": "Playground: статьи",
+    "category": "games",
     "title": "Лучшие книги жанра ЛитРПГ: играть и читать",
     "link": "https://www.playground.ru/articles/luchshie_knigi_zhanra_litrpg_igrat_i_chitat-61709/#utm_source=rss&utm_medium=referral&utm_campaign=articles",
     "pubDate": "Wed, 28 Aug 2019 17:06:30 +0300",
@@ -400,6 +444,7 @@
    },
    {
     "source": "GameDev",
+    "category": "games",
     "title": "Есть на что посмотреть! Интервью с авторами игр, представленных на Gamedev Cityfest '26",
     "link": "https://gamedev.ru/projects/news/dev163",
     "pubDate": "Fri, 20 Mar 2026 14:50:37 GMT",
@@ -409,6 +454,7 @@
    },
    {
     "source": "GameDev",
+    "category": "games",
     "title": "НАШИ свежие и независимые ИГРЫ! Март'26 + НОВЫЙ КАВЕР ВНУТРИ",
     "link": "https://gamedev.ru/projects/news/dev162",
     "pubDate": "Tue, 10 Mar 2026 15:44:03 GMT",
@@ -418,6 +464,7 @@
    },
    {
     "source": "GameDev",
+    "category": "games",
     "title": "ВСЖ GHOST IN THE SHELL / Felix remake / Карточная стратегия / Фритуплей в стиме / НАШИ ИГРЫ 161",
     "link": "https://gamedev.ru/projects/news/dev161",
     "pubDate": "Wed, 04 Mar 2026 16:31:04 GMT",
@@ -427,6 +474,7 @@
    },
    {
     "source": "GameDev",
+    "category": "games",
     "title": "РАДИОАКТИВНАЯ РЫБАЛКА / Земля Санникова / САМОЛЕЧЕНИЕ / Mechwarrior Рогалик / НАШИ ИГРЫ 160",
     "link": "https://gamedev.ru/projects/news/dev160",
     "pubDate": "Thu, 26 Feb 2026 20:12:14 GMT",
@@ -436,6 +484,7 @@
    },
    {
     "source": "GameDev: новости",
+    "category": "games",
     "title": "Есть на что посмотреть! Интервью с авторами игр, представленных на Gamedev Cityfest '26",
     "link": "https://gamedev.ru/projects/news/dev163",
     "pubDate": "Fri, 20 Mar 2026 14:50:37 GMT",
@@ -445,6 +494,7 @@
    },
    {
     "source": "GameDev: новости",
+    "category": "games",
     "title": "НАШИ свежие и независимые ИГРЫ! Март'26 + НОВЫЙ КАВЕР ВНУТРИ",
     "link": "https://gamedev.ru/projects/news/dev162",
     "pubDate": "Tue, 10 Mar 2026 15:44:03 GMT",
@@ -454,6 +504,7 @@
    },
    {
     "source": "GameDev: новости",
+    "category": "games",
     "title": "ВСЖ GHOST IN THE SHELL / Felix remake / Карточная стратегия / Фритуплей в стиме / НАШИ ИГРЫ 161",
     "link": "https://gamedev.ru/projects/news/dev161",
     "pubDate": "Wed, 04 Mar 2026 16:31:04 GMT",
@@ -463,6 +514,7 @@
    },
    {
     "source": "GameDev: новости",
+    "category": "games",
     "title": "РАДИОАКТИВНАЯ РЫБАЛКА / Земля Санникова / САМОЛЕЧЕНИЕ / Mechwarrior Рогалик / НАШИ ИГРЫ 160",
     "link": "https://gamedev.ru/projects/news/dev160",
     "pubDate": "Thu, 26 Feb 2026 20:12:14 GMT",
@@ -472,6 +524,7 @@
    },
    {
     "source": "GameDev: статьи",
+    "category": "games",
     "title": "Есть на что посмотреть! Интервью с авторами игр, представленных на Gamedev Cityfest '26",
     "link": "https://gamedev.ru/projects/news/dev163",
     "pubDate": "Fri, 20 Mar 2026 14:50:37 GMT",
@@ -481,6 +534,7 @@
    },
    {
     "source": "GameDev: статьи",
+    "category": "games",
     "title": "НАШИ свежие и независимые ИГРЫ! Март'26 + НОВЫЙ КАВЕР ВНУТРИ",
     "link": "https://gamedev.ru/projects/news/dev162",
     "pubDate": "Tue, 10 Mar 2026 15:44:03 GMT",
@@ -490,6 +544,7 @@
    },
    {
     "source": "GameDev: статьи",
+    "category": "games",
     "title": "ВСЖ GHOST IN THE SHELL / Felix remake / Карточная стратегия / Фритуплей в стиме / НАШИ ИГРЫ 161",
     "link": "https://gamedev.ru/projects/news/dev161",
     "pubDate": "Wed, 04 Mar 2026 16:31:04 GMT",
@@ -499,6 +554,7 @@
    },
    {
     "source": "GameDev: статьи",
+    "category": "games",
     "title": "РАДИОАКТИВНАЯ РЫБАЛКА / Земля Санникова / САМОЛЕЧЕНИЕ / Mechwarrior Рогалик / НАШИ ИГРЫ 160",
     "link": "https://gamedev.ru/projects/news/dev160",
     "pubDate": "Thu, 26 Feb 2026 20:12:14 GMT",
@@ -508,44 +564,49 @@
    },
    {
     "source": "Esports.ru",
+    "category": "games",
+    "title": "G2 первыми прошли на PGL Major Singapore 2026 Stage 3",
+    "link": "https://esports.ru/counter-strike-2/news/rezultat-matcha-the-one-g2-na-pgl-major-singapore-2026-s2/",
+    "pubDate": "",
+    "content": "The One уступили G2 Esports со счетом 0:2 (Dust 2 6:13, Inferno 9:13). Встреча проходила 29 ноября в формате best-of-3, в рамках третьего раунда на PGL Major Singapore 2026 Stage 2. Таким образом, G2 проходят в Stage 3, а The One имеют еще две попытки, чтобы обеспечить себе проход дальше. G2 13:6 The One G2 13:9",
+    "description": "The One уступили G2 Esports со счетом 0:2 (Dust 2 6:13, Inferno 9:13). Встреча проходила 29 ноября в формате best-of-3, в рамках третьего раунда на PGL Major Singapore 2026 Stage 2. Таким образом, G2 проходят в Stage 3, а The One имеют еще две попытки, чтобы обеспечить себе проход дальше. G2 13:6 The One G2 13:9",
+    "thumbnail": ""
+   },
+   {
+    "source": "Esports.ru",
+    "category": "games",
+    "title": "Power Rangers объявили о дизбанде состава по Dota 2",
+    "link": "https://esports.ru/dota-2/news/power-rangers-raspalis/",
+    "pubDate": "",
+    "content": "Оффлейнер Альберт \"alberkaaa\" Черноиванов объявил о роспуске состава Power Rangers по Dota 2. Пост киберспортсмен опубликовал в личном Telegram-канале — в день, когда команда стала чемпионом European Pro League Season 41. Официальных комментариев от других участников состава или представителей клуба пока не поступало. Публикуется с сохранением орфографии и пунктуации источника Микс был собран в январе 2026",
+    "description": "Оффлейнер Альберт \"alberkaaa\" Черноиванов объявил о роспуске состава Power Rangers по Dota 2. Пост киберспортсмен опубликовал в личном Telegram-канале — в день, когда команда стала чемпионом European Pro League Season 41. Официальных комментариев от других участников состава или представителей клуба пока не поступало. Публикуется с сохранением орфографии и пунктуации источника Микс был собран в январе 2026",
+    "thumbnail": ""
+   },
+   {
+    "source": "Esports.ru",
+    "category": "games",
+    "title": "Lynn Vision покинули PGL Major Singapore 2026 Stage 2",
+    "link": "https://esports.ru/counter-strike-2/news/rezultat-matcha-lynn-vision-eternal-fire-na-pgl-major-singapore-2026-s2/",
+    "pubDate": "",
+    "content": "Lynn Vision проиграли Eternal Fire со счетом 0:2 (Ancient 3:13, Dust 2 2:13). Встреча проходила 29 ноября в формате best-of-3, в рамках третьего раунда на PGL Major Singapore 2026 Stage 2. Соответственно, LV завершают свое выступление на турнире, а EF продолжают свое выступление по нижней сетке. EF 13:3 LVG EF — : — LVG EF —",
+    "description": "Lynn Vision проиграли Eternal Fire со счетом 0:2 (Ancient 3:13, Dust 2 2:13). Встреча проходила 29 ноября в формате best-of-3, в рамках третьего раунда на PGL Major Singapore 2026 Stage 2. Соответственно, LV завершают свое выступление на турнире, а EF продолжают свое выступление по нижней сетке. EF 13:3 LVG EF — : — LVG EF —",
+    "thumbnail": ""
+   },
+   {
+    "source": "Esports.ru",
+    "category": "games",
     "title": "Tar Trek для Subnautica 2 выйдет 1 декабря 2026 года — трейлер",
     "link": "https://esports.ru/igrovaya-industriya/news/tar-trek-dlya-subnautica-2-vyjdet-1-dekabrya/",
     "pubDate": "",
     "content": "Студия Unknown Worlds анонсировала первое масштабное контентное обновление для Subnautica 2 под названием Tar Trek. Апдейт станет доступен игрокам на ПК и консолях Xbox Series X/S уже 1 декабря 2026 года в 19:00 по московскому времени. Обновление добавит в игру новую обширную область — регион Tar Delta, разделенный на несколько взаимосвязанных биомов с озерами из",
     "description": "Студия Unknown Worlds анонсировала первое масштабное контентное обновление для Subnautica 2 под названием Tar Trek. Апдейт станет доступен игрокам на ПК и консолях Xbox Series X/S уже 1 декабря 2026 года в 19:00 по московскому времени. Обновление добавит в игру новую обширную область — регион Tar Delta, разделенный на несколько взаимосвязанных биомов с озерами из",
     "thumbnail": ""
-   },
-   {
-    "source": "Esports.ru",
-    "title": "Хелин вернется на Twitch в начале 2027 года",
-    "link": "https://esports.ru/striming/news/khelin-soobshhil-o-vozvrashhenii-na-twitch/",
-    "pubDate": "",
-    "content": "Стример Кирилл \"heliN139\" Курсанов заявил, что его канал на Twitch будет разблокирован в начале 2027 года. Об этом он сообщил во время одной из трансляций, отрывок которой опубликовал Telegram-канал KISHKI FAMILY, объединяющий участников сквада \"Кишки\". Первый перманентный бан Курсанов получил в марте 2024 года за недостаточную модерацию эфира, канал тогда восстановили, но в мае 2024-го",
-    "description": "Стример Кирилл \"heliN139\" Курсанов заявил, что его канал на Twitch будет разблокирован в начале 2027 года. Об этом он сообщил во время одной из трансляций, отрывок которой опубликовал Telegram-канал KISHKI FAMILY, объединяющий участников сквада \"Кишки\". Первый перманентный бан Курсанов получил в марте 2024 года за недостаточную модерацию эфира, канал тогда восстановили, но в мае 2024-го",
-    "thumbnail": ""
-   },
-   {
-    "source": "Esports.ru",
-    "title": "Аниме по Free Fire выйдет в апреле 2027 года — опубликован новый трейлер",
-    "link": "https://esports.ru/anime/news/anime-po-free-fire-poluchilo-vtoroj-trejler/",
-    "pubDate": "",
-    "content": "Аниме \"Free Fire: Daybreak\" по мотивам мобильной королевской битвы Garena Free Fire выйдет в апреле 2027 года — это подтвердил второй трейлер, опубликованный в конце ноября. Производством занимается японская студия CANDYBOX, а сопродюсерами выступают издатель игры Garena и компания Kadokawa. Действие сериала разворачивается в футуристическом городе Нью-Дон, которым управляет могущественная корпорация Horizon. В центре сюжета",
-    "description": "Аниме \"Free Fire: Daybreak\" по мотивам мобильной королевской битвы Garena Free Fire выйдет в апреле 2027 года — это подтвердил второй трейлер, опубликованный в конце ноября. Производством занимается японская студия CANDYBOX, а сопродюсерами выступают издатель игры Garena и компания Kadokawa. Действие сериала разворачивается в футуристическом городе Нью-Дон, которым управляет могущественная корпорация Horizon. В центре сюжета",
-    "thumbnail": ""
-   },
-   {
-    "source": "Esports.ru",
-    "title": "Sh1seido снова будет играть за DEPO",
-    "link": "https://esports.ru/counter-strike-2/news/depo-vernuli-sh1seido/",
-    "pubDate": "",
-    "content": "Киберспортивная организация DEPO объявила о возвращении Ахмаджона \"sh1seido\" Саттарова в основной состав по CS2. Игрок, находившийся в запасе с середины сентября, вновь будет выступать за команду. Соответствующий пост появился на странице клуба в социальной сети X. Состав DEPO: Саттаров присоединился к DEPO в марте 2026 года, а 18 сентября был переведен на скамейку запасных его",
-    "description": "Киберспортивная организация DEPO объявила о возвращении Ахмаджона \"sh1seido\" Саттарова в основной состав по CS2. Игрок, находившийся в запасе с середины сентября, вновь будет выступать за команду. Соответствующий пост появился на странице клуба в социальной сети X. Состав DEPO: Саттаров присоединился к DEPO в марте 2026 года, а 18 сентября был переведен на скамейку запасных его",
-    "thumbnail": ""
    }
   ],
   "en": [
    {
     "source": "Eurogamer",
+    "category": "games",
     "title": "No Man's Sky's QSSR upgrade on PS5 is \"night and day\", says Hello Games developer",
     "link": "https://www.eurogamer.net/no-mans-sky-qssr-ps5-upscaling-hello-games",
     "pubDate": "Sat, 28 Nov 2026 18:02:30 +0000",
@@ -555,6 +616,7 @@
    },
    {
     "source": "Eurogamer",
+    "category": "games",
     "title": "Call of Duty movie will \"probably\" feature Captain Price",
     "link": "https://www.eurogamer.net/call-of-duty-movie-captain-price-peter-berg",
     "pubDate": "Sat, 28 Nov 2026 16:33:40 +0000",
@@ -564,6 +626,7 @@
    },
    {
     "source": "Eurogamer",
+    "category": "games",
     "title": "An easy-to-miss GTA 6 scene sheds new light on Mandy and Jason",
     "link": "https://www.eurogamer.net/gta-6-jason-mandy-history-lucia-meditation-dialogue",
     "pubDate": "Sat, 28 Nov 2026 13:05:00 +0000",
@@ -573,6 +636,7 @@
    },
    {
     "source": "Eurogamer",
+    "category": "games",
     "title": "ArcheAge Chronicles developer XL Games faces major layoffs and possible closure after disappointing sales",
     "link": "https://www.eurogamer.net/archeage-chronicles-xl-games-restructuring-layoffs-closure",
     "pubDate": "Sat, 28 Nov 2026 10:44:50 +0000",
@@ -582,6 +646,7 @@
    },
    {
     "source": "Rock Paper Shotgun",
+    "category": "games",
     "title": "Subnautica 2 will be getting its first big update next week, introducing a leviathan that's too big for comfort, an amphibious mech suit and more",
     "link": "https://www.rockpapershotgun.com/subnautica-2-will-be-getting-its-first-big-update-next-week-introducing-a-leviathan-thats-too-big-for-comfort-an-amphibious-mech-suit-and-more",
     "pubDate": "Sat, 28 Nov 2026 22:52:00 +0000",
@@ -591,6 +656,7 @@
    },
    {
     "source": "Rock Paper Shotgun",
+    "category": "games",
     "title": "While you wait for the next Deltarune chapter, check out Of The World, an otherworldly and dreamy Zelda-ish romp from lead Undertale artist Temmie Chang",
     "link": "https://www.rockpapershotgun.com/while-you-wait-for-the-next-deltarune-chapter-check-out-of-the-world-an-otherworldly-and-dreamy-zelda-ish-romp-from-lead-undertale-artist-temmie-chang",
     "pubDate": "Sat, 28 Nov 2026 21:26:40 +0000",
@@ -600,6 +666,7 @@
    },
    {
     "source": "Rock Paper Shotgun",
+    "category": "games",
     "title": "\"EA's always wanted everything to be a live service\": BioWare vet Mark Darrah on EA treating the Mass Effect dev as \"just an afterthought\"",
     "link": "https://www.rockpapershotgun.com/eas-always-wanted-everything-to-be-a-live-service-bioware-vet-mark-darrah-on-ea-treating-the-mass-effect-dev-as-just-an-afterthought",
     "pubDate": "Sat, 28 Nov 2026 18:53:00 +0000",
@@ -609,6 +676,7 @@
    },
    {
     "source": "Rock Paper Shotgun",
+    "category": "games",
     "title": "Warframe is ready to welcome you to its second solar system, as its big free Tau update gets an early December release date",
     "link": "https://www.rockpapershotgun.com/warframe-is-ready-to-welcome-you-to-its-second-solar-system-as-its-big-free-tau-update-gets-an-early-december-release-date",
     "pubDate": "Sat, 28 Nov 2026 17:47:50 +0000",
@@ -618,6 +686,7 @@
    },
    {
     "source": "Reddit",
+    "category": "games",
     "title": "Self Promotion Saturday! Small streamer? Just getting started? Tell us about it here!",
     "link": "https://www.reddit.com/r/gaming/comments/1xvvvu9/self_promotion_saturday_small_streamer_just/",
     "pubDate": "2026-11-14 07:00:02",
@@ -627,6 +696,7 @@
    },
    {
     "source": "Reddit",
+    "category": "games",
     "title": "[MEGATHREAD] Gamescom 2026",
     "link": "https://www.reddit.com/r/gaming/comments/1vy3pwv/megathread_gamescom_2026/",
     "pubDate": "2026-08-25 15:53:34",
@@ -636,6 +706,7 @@
    },
    {
     "source": "Reddit",
+    "category": "games",
     "title": "Ocarina of Time has been one of the best gaming experiences I've had in the past 2 or 3 years",
     "link": "https://www.reddit.com/r/gaming/comments/1xw772m/ocarina_of_time_has_been_one_of_the_best_gaming/",
     "pubDate": "2026-11-14 16:54:43",
@@ -645,6 +716,7 @@
    },
    {
     "source": "Reddit",
+    "category": "games",
     "title": "I don't need them, but being immediately taken to a screen with a plethora of accessibility options on first start up is really commendable (Stellar Blade).",
     "link": "https://www.reddit.com/r/gaming/comments/1xwc088/i_dont_need_them_but_being_immediately_taken_to_a/",
     "pubDate": "2026-11-14 20:09:46",
@@ -654,6 +726,7 @@
    },
    {
     "source": "GamesIndustry.biz",
+    "category": "games",
     "title": "One week on, here's the impact GTA 6's launch had on the industry so far",
     "link": "https://www.gamesindustry.biz/one-week-on-heres-the-impact-gta-6s-launch-had-on-the-industry-so-far",
     "pubDate": "Fri, 27 Nov 2026 16:38:10 +0000",
@@ -663,6 +736,7 @@
    },
    {
     "source": "GamesIndustry.biz",
+    "category": "games",
     "title": "GTA 6's pirate PC ports: new tools, old problem | Opinion",
     "link": "https://www.gamesindustry.biz/gta-6s-pirate-pc-ports-new-tools-old-problem-opinion",
     "pubDate": "Fri, 27 Nov 2026 14:43:20 +0000",
@@ -672,6 +746,7 @@
    },
    {
     "source": "GamesIndustry.biz",
+    "category": "games",
     "title": "Story of Seasons studio Marvelous offering voluntary resignations to reduce headcount by 65 roles",
     "link": "https://www.gamesindustry.biz/story-of-seasons-studio-marvelous-offering-voluntary-resignations-to-reduce-headcount-by-65-roles",
     "pubDate": "Fri, 27 Nov 2026 14:39:00 +0000",
@@ -681,6 +756,7 @@
    },
    {
     "source": "GamesIndustry.biz",
+    "category": "games",
     "title": "Indie puzzle adventure Rhell beats GTA 6 to win Best Game Made in The North at the Game Republic Awards",
     "link": "https://www.gamesindustry.biz/indie-puzzle-adventure-rhell-beats-gta-6-to-win-best-game-made-in-the-north-at-the-game-republic-awards",
     "pubDate": "Fri, 27 Nov 2026 12:55:20 +0000",
@@ -690,6 +766,7 @@
    },
    {
     "source": "VGC",
+    "category": "games",
     "title": "GTA 6 Another Life walkthrough",
     "link": "https://www.videogameschronicle.com/guide/gta-6-another-life-walkthrough/",
     "pubDate": "Sat, 28 Nov 2026 23:14:55 +0000",
@@ -699,6 +776,7 @@
    },
    {
     "source": "VGC",
+    "category": "games",
     "title": "GTA 6 Ocean Beach walkthrough",
     "link": "https://www.videogameschronicle.com/guide/gta-6-ocean-beach-walkthrough/",
     "pubDate": "Sat, 28 Nov 2026 23:14:52 +0000",
@@ -708,6 +786,7 @@
    },
    {
     "source": "VGC",
+    "category": "games",
     "title": "GTA 6 The Cartel Heist walkthrough: How to get the Perfect Heist ending and save Nicole",
     "link": "https://www.videogameschronicle.com/guide/gta-6-the-cartel-heist-walkthrough-save-nicole-perfect-ending/",
     "pubDate": "Sat, 28 Nov 2026 19:20:51 +0000",
@@ -717,6 +796,7 @@
    },
    {
     "source": "VGC",
+    "category": "games",
     "title": "All Paranormal and Creepy missions in GTA 6",
     "link": "https://www.videogameschronicle.com/guide/all-paranormal-and-creepy-missions-in-gta-6/",
     "pubDate": "Sat, 28 Nov 2026 16:10:06 +0000",
@@ -728,6 +808,7 @@
   "de": [
    {
     "source": "ComputerBase",
+    "category": "games",
     "title": "OLED Engine 2.0: Windows-Tool dimmt Lebensbalken und Minimap",
     "link": "https://www.computerbase.de/news/apps/oled-engine-2-0-kostenloses-windows-tool-soll-burn-in-vorbeugen.100579/",
     "pubDate": "2026-11-28 20:22:00",
@@ -737,6 +818,7 @@
    },
    {
     "source": "ComputerBase",
+    "category": "games",
     "title": "Phantom Blade Zero: Patch senkt RAM- und VRAM-Verbrauch (Update)",
     "link": "https://www.computerbase.de/news/gaming/phantom-blade-zero-patch-senkt-ram-und-vram-verbrauch.100546/",
     "pubDate": "2026-11-26 17:15:00",
@@ -746,6 +828,7 @@
    },
    {
     "source": "ComputerBase",
+    "category": "games",
     "title": "Hardware-Bäckerei: Bei Thermal Grizzly kommen CPUs in den Ofen",
     "link": "https://www.computerbase.de/news/prozessoren/delid-heat-mate-thermal-grizzly-bringt-cpus-in-den-backofen.100577/",
     "pubDate": "2026-11-28 14:00:00",
@@ -755,6 +838,7 @@
    },
    {
     "source": "ComputerBase",
+    "category": "games",
     "title": "PS3-Bumerang: Bastler baut Sonys verworfenen Controller nach",
     "link": "https://www.computerbase.de/news/gaming/ps3-bumerang-bastler-baut-sonys-verworfenen-controller-nach.100574/",
     "pubDate": "2026-11-28 13:00:00",
@@ -766,6 +850,7 @@
   "fr": [
    {
     "source": "JeuxVideo.com",
+    "category": "games",
     "title": "En 30 ans, seuls 3 jeux vidéo ont eu 20/20 sur jeuxvideo.com : pourquoi il y en a si peu ?",
     "link": "https://www.jeuxvideo.com/news/2117519/en-30-ans-seuls-3-jeux-video-ont-eu-20-20-sur-jeuxvideo-com-pourquoi-il-y-en-a-si-peu.htm",
     "pubDate": "Sun, 29 Nov 2026 08:40:08 +0100",
@@ -775,6 +860,7 @@
    },
    {
     "source": "JeuxVideo.com",
+    "category": "games",
     "title": "Thé à l'hibiscus Lumineux DLC Disney Dreamlight Valley : comment préparer cette recette 1 étoile ?",
     "link": "https://www.jeuxvideo.com/news/2117520/the-a-l-hibiscus-lumineux-dlc-disney-dreamlight-valley-comment-preparer-cette-recette-1-etoile.htm",
     "pubDate": "Sun, 29 Nov 2026 07:00:13 +0100",
@@ -784,6 +870,7 @@
    },
    {
     "source": "JeuxVideo.com",
+    "category": "games",
     "title": "Panne de PS5 en jouant à GTA 6 : comment les identifier et s'en prémunir ?",
     "link": "https://www.jeuxvideo.com/news/2117456/panne-de-ps5-en-jouant-a-gta-6-comment-les-identifier-et-s-en-premunir.htm",
     "pubDate": "Sat, 28 Nov 2026 22:20:08 +0100",
@@ -793,6 +880,7 @@
    },
    {
     "source": "JeuxVideo.com",
+    "category": "games",
     "title": "Chambre forte GTA 6 : Comment les ouvrir et les braquer ?",
     "link": "https://www.jeuxvideo.com/news/2117611/chambre-forte-gta-6-comment-les-ouvrir-et-les-braquer.htm",
     "pubDate": "Sat, 28 Nov 2026 20:14:07 +0100",
@@ -804,6 +892,7 @@
   "it": [
    {
     "source": "Everyeye",
+    "category": "games",
     "title": "GTA 6 in streaming: la guida definitiva per giocare su iPhone, iPad e Mac",
     "link": "https://www.everyeye.it/notizie/gta-6-streaming-guida-definitiva-giocare-iphone-ipad-mac-912902.html",
     "pubDate": "2026-11-29 07:32:00",
@@ -813,6 +902,7 @@
    },
    {
     "source": "Everyeye",
+    "category": "games",
     "title": "I vecchi manuali di PS1 e PS2 possono avere valore anche senza il gioco?",
     "link": "https://www.everyeye.it/notizie/vecchi-manuali-ps1-ps2-possono-valore-gioco-912083.html",
     "pubDate": "2026-11-29 07:30:00",
@@ -822,6 +912,7 @@
    },
    {
     "source": "Everyeye",
+    "category": "games",
     "title": "GTA 6: GTA+ è un investimento o solo un modo per sprecare soldi?",
     "link": "https://www.everyeye.it/notizie/gta-6-gta-investimento-sprecare-soldi-912911.html",
     "pubDate": "2026-11-29 06:42:00",
@@ -831,6 +922,7 @@
    },
    {
     "source": "Everyeye",
+    "category": "games",
     "title": "GTA 7: le prime indiscrezioni e tutto ciò che sappiamo finora",
     "link": "https://www.everyeye.it/notizie/gta-7-prime-indiscrezionisappiamo-finora-912872.html",
     "pubDate": "2026-11-29 05:22:00",
@@ -840,6 +932,7 @@
    },
    {
     "source": "Spaziogames",
+    "category": "games",
     "title": "LEGO ONE PIECE Dori contro Brogi a 63€ per ricreare il duello dei giganti",
     "link": "https://www.spaziogames.it/articoli/lego-one-piece-dori-contro-brogi-a-63eur-per-ricreare-il-duello-dei-giganti",
     "pubDate": "2026-11-29 07:32:00",
@@ -849,6 +942,7 @@
    },
    {
     "source": "Spaziogames",
+    "category": "games",
     "title": "Heat Pioggia Battente al -44%: due nuovi circuiti per correre anche in sette",
     "link": "https://www.spaziogames.it/articoli/heat-pioggia-battente-al-44-due-nuovi-circuiti-per-correre-anche-in-sette",
     "pubDate": "2026-11-28 21:32:00",
@@ -858,6 +952,7 @@
    },
    {
     "source": "Spaziogames",
+    "category": "games",
     "title": "Turtle Beach Stealth 700, un tasto per passare da PC a Xbox: 139,99€",
     "link": "https://www.spaziogames.it/articoli/turtle-beach-stealth-700-un-tasto-per-passare-da-pc-a-xbox-13999eur",
     "pubDate": "2026-11-28 21:02:00",
@@ -867,6 +962,7 @@
    },
    {
     "source": "Spaziogames",
+    "category": "games",
     "title": "NBA 2K27 al 65% in meno, a soli 25€ il basket si gioca anche in compagnia",
     "link": "https://www.spaziogames.it/offerte/nba-2k27-al-65-in-meno-a-soli-25eur-il-basket-si-gioca-anche-in-compagnia",
     "pubDate": "2026-11-28 20:36:00",
@@ -882,6 +978,181 @@
   "jp": [],
   "kr": [],
   "in": [],
-  "xx": []
+  "xx": [],
+  "sec:ru": [
+   {
+    "source": "Хакер",
+    "category": "hacking",
+    "title": "Четвертый ежеквартальный номер «Хакера» уже в типографии",
+    "link": "https://xakep.ru/2026/11/27/quarterly-xakep/",
+    "pubDate": "Fri, 27 Nov 2026 18:00:50 +0000",
+    "content": "Четвертый ежеквартальный выпуск «Хакера» уже передан в типографию. Пока тираж заключительного номера года печатается, мы продолжаем принимать предварительные заказы. Также в нашем магазине по-прежнему доступны предыдущие ежеквартальные выпуски, поэтому не упусти момент: сейчас можно заказать свежий журнал и собрать полную подшивку с лучшими материалами «Хакера» за весь 2026 год.",
+    "description": "Четвертый ежеквартальный выпуск «Хакера» уже передан в типографию. Пока тираж заключительного номера года печатается, мы продолжаем принимать предварительные заказы. Также в нашем магазине по-прежнему доступны предыдущие ежеквартальные выпуски, поэтому не упусти момент: сейчас можно заказать свежий журнал и собрать полную подшивку с лучшими материалами «Хакера» за весь 2026 год.",
+    "thumbnail": "https://xakep.ru/wp-content/uploads/2026/11/587195/Number4Cover.jpg"
+   },
+   {
+    "source": "Хакер",
+    "category": "hacking",
+    "title": "Куб наизнанку. Пробиваем внешний периметр и захватываем Kubernetes",
+    "link": "https://xakep.ru/2026/11/27/kubernetes-exploitation/",
+    "pubDate": "Fri, 27 Nov 2026 17:45:00 +0000",
+    "content": "<a href=\"/tag/vybor-redaktora/\">Для подписчиков</a><br/>Сегодня расскажу, как цепочка уязвимостей позволила пробить внешний периметр и скомпрометировать продовое окружение Kubernetes двумя разными векторами.",
+    "description": "<a href=\"/tag/vybor-redaktora/\">Для подписчиков</a><br/>Сегодня расскажу, как цепочка уязвимостей позволила пробить внешний периметр и скомпрометировать продовое окружение Kubernetes двумя разными векторами.",
+    "thumbnail": "https://xakep.ru/wp-content/uploads/2026/11/kubernetes-exploitation.jpg"
+   },
+   {
+    "source": "Хакер",
+    "category": "hacking",
+    "title": "Ноябрьские обновления Windows вызвали проблемы с NTLM-аутентификацией",
+    "link": "https://xakep.ru/2026/11/27/ntlm-problems/",
+    "pubDate": "Fri, 27 Nov 2026 17:30:00 +0000",
+    "content": "В Microsoft предупредили, что после установки ноябрьских обновлений пользователи Windows могут столкнуться с проблемами в работе NTLM-аутентификации. Разработчики объясняют, что эти сбои, затронувшие ряд сторонних приложений и устройств, связаны с исправлением RCE-уязвимости и изменениями в механизме подписи сообщений NTLM.",
+    "description": "В Microsoft предупредили, что после установки ноябрьских обновлений пользователи Windows могут столкнуться с проблемами в работе NTLM-аутентификации. Разработчики объясняют, что эти сбои, затронувшие ряд сторонних приложений и устройств, связаны с исправлением RCE-уязвимости и изменениями в механизме подписи сообщений NTLM.",
+    "thumbnail": "https://xakep.ru/wp-content/uploads/2026/11/587365/Windows_NTLM.jpg"
+   },
+   {
+    "source": "Хакер",
+    "category": "hacking",
+    "title": "Взлом ИБ-компании Radware поставил под угрозу облачные хранилища клиентов",
+    "link": "https://xakep.ru/2026/11/27/radware-attack/",
+    "pubDate": "Fri, 27 Nov 2026 15:30:38 +0000",
+    "content": "По данным СМИ, ИБ-компания Radware подверглась хакерской атаке, в результате которой могли быть скомпрометированы контактные данные клиентов и ключи доступа к их облачным хранилищам. Хакеры атаковали компанию через внутренний API управления Cloud WAF, который оказался доступен через интернет и не требовал аутентификации.",
+    "description": "По данным СМИ, ИБ-компания Radware подверглась хакерской атаке, в результате которой могли быть скомпрометированы контактные данные клиентов и ключи доступа к их облачным хранилищам. Хакеры атаковали компанию через внутренний API управления Cloud WAF, который оказался доступен через интернет и не требовал аутентификации.",
+    "thumbnail": "https://xakep.ru/wp-content/uploads/2026/11/587362/Radware.jpg"
+   },
+   {
+    "source": "OpenNet",
+    "category": "pentest",
+    "title": "NFS2ROOT - удалённо эксплуатируемая уязвимость в NFS-сервере, встроенном в ядро Linux",
+    "link": "https://www.opennet.ru/opennews/art.shtml?num=66791",
+    "pubDate": "Sun, 29 Nov 2026 10:18:30 +0300",
+    "content": "В сервере NFS (nfsd), входящем в состав ядра Linux, выявлена уязвимость (CVE-2026-99362), позволяющая без прохождения аутентификации удалённо добиться выполнения своего кода с правами ядра. Уязвимости присвоено кодовое имя NFS2ROOT и уровень опасности 9.8 из 10 (CVSS). Атака возможна на серверы, использующие.",
+    "description": "В сервере NFS (nfsd), входящем в состав ядра Linux, выявлена уязвимость (CVE-2026-99362), позволяющая без прохождения аутентификации удалённо добиться выполнения своего кода с правами ядра. Уязвимости присвоено кодовое имя NFS2ROOT и уровень опасности 9.8 из 10 (CVSS). Атака возможна на серверы, использующие.",
+    "thumbnail": ""
+   },
+   {
+    "source": "OpenNet",
+    "category": "pentest",
+    "title": "Доступен дистрибутив NixOS 26.11, использующий пакетный менеджер Nix",
+    "link": "https://www.opennet.ru/opennews/art.shtml?num=66790",
+    "pubDate": "Sun, 29 Nov 2026 09:22:42 +0300",
+    "content": "Опубликован релиз дистрибутива NixOS 26.11, основанного на пакетном менеджере Nix и предоставляющего собственные разработки для упрощения настройки и сопровождения системы. В NixOS вся настройка системы осуществляется через единый файл системной конфигурации configuration.nix. Предоставляются возможности для быстрого отката системы на предыдущую версию конфигурации и переключения между различными состояниями системы. Поддерживается установка индивидуальных пакетов отдельными пользователями и возможность одновременного использования нескольких версий одной программы. Обеспечены воспроизводимые сборки. Для архитектур x86_64 и ARM64 подготовлены установочный образы с графическим окружением (4 ГБ) и сокращённым консольным вариантом (1.7 ГБ).",
+    "description": "Опубликован релиз дистрибутива NixOS 26.11, основанного на пакетном менеджере Nix и предоставляющего собственные разработки для упрощения настройки и сопровождения системы. В NixOS вся настройка системы осуществляется через единый файл системной конфигурации configuration.nix. Предоставляются возможности для быстрого отката системы на предыдущую версию конфигурации и переключения между различными состояниями системы. Поддерживается установка индивидуальных пакетов отдельными пользователями и возможность одновременного использования нескольких версий одной программы. Обеспечены воспроизводимые сборки. Для архитектур x86_64 и ARM64 подготовлены установочный образы с графическим окружением (4 ГБ) и сокращённым консольным вариантом (1.7 ГБ).",
+    "thumbnail": ""
+   },
+   {
+    "source": "OpenNet",
+    "category": "pentest",
+    "title": "Ядро Unkernel и инструментарий Tabernetes для запуска в браузере Linux-контейнеров и узлов кластера Kubernetes",
+    "link": "https://www.opennet.ru/opennews/art.shtml?num=66785",
+    "pubDate": "Sat, 28 Nov 2026 13:45:13 +0300",
+    "content": "Проект Tabernetes подготовил  инструментарий для создания кластера Kubernetes, узлы для запуска изолированных контейнеров в котором выполняются во вкладках web-браузеров энтузиастов, готовых предоставить свои вычислительные ресурсы. В качестве примера введён в строй демонстрационный кластер, для создания узла в котором достаточно нажать на ссылку или отсканировать QR-код на смартфоне. Для выполнения контейнеров с Linux в web-браузере создан OCI runtime tabc, похожий на runc. В качестве ядра Linux задействована WebAssembly-сборка ядра 7.3 от проекта unkernel. Код runtime tabc и инструментария tabernetes написан на языке Go и распространяется под лицензией MIT.",
+    "description": "Проект Tabernetes подготовил  инструментарий для создания кластера Kubernetes, узлы для запуска изолированных контейнеров в котором выполняются во вкладках web-браузеров энтузиастов, готовых предоставить свои вычислительные ресурсы. В качестве примера введён в строй демонстрационный кластер, для создания узла в котором достаточно нажать на ссылку или отсканировать QR-код на смартфоне. Для выполнения контейнеров с Linux в web-браузере создан OCI runtime tabc, похожий на runc. В качестве ядра Linux задействована WebAssembly-сборка ядра 7.3 от проекта unkernel. Код runtime tabc и инструментария tabernetes написан на языке Go и распространяется под лицензией MIT.",
+    "thumbnail": ""
+   },
+   {
+    "source": "OpenNet",
+    "category": "pentest",
+    "title": "Новые версии Wine 11.23 и Vkd3d 2.2",
+    "link": "https://www.opennet.ru/opennews/art.shtml?num=66786",
+    "pubDate": "Sat, 28 Nov 2026 10:26:01 +0300",
+    "content": "Опубликован экспериментальный выпуск открытой реализации Win32 API - Wine 11.23. С момента выпуска  11.22 был закрыто 40 отчётов об ошибках и внесено 302 изменения.",
+    "description": "Опубликован экспериментальный выпуск открытой реализации Win32 API - Wine 11.23. С момента выпуска  11.22 был закрыто 40 отчётов об ошибках и внесено 302 изменения.",
+    "thumbnail": ""
+   }
+  ],
+  "sec:en": [
+   {
+    "source": "BleepingComputer",
+    "category": "pentest",
+    "title": "College Board confirms data breach after unauthorized password changes",
+    "link": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+    "pubDate": "Sat, 28 Nov 2026 12:45:59 -0500",
+    "content": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]",
+    "description": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]",
+    "thumbnail": ""
+   },
+   {
+    "source": "BleepingComputer",
+    "category": "pentest",
+    "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+    "link": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+    "pubDate": "Sat, 28 Nov 2026 10:32:49 -0500",
+    "content": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware. [...]",
+    "description": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware. [...]",
+    "thumbnail": ""
+   },
+   {
+    "source": "BleepingComputer",
+    "category": "pentest",
+    "title": "pCloud confirms password manager hack after suspicious login alerts",
+    "link": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+    "pubDate": "Fri, 27 Nov 2026 14:26:04 -0500",
+    "content": "The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled. [...]",
+    "description": "The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled. [...]",
+    "thumbnail": ""
+   },
+   {
+    "source": "BleepingComputer",
+    "category": "pentest",
+    "title": "New Boston Scientific data breach exposes personal, medical info",
+    "link": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+    "pubDate": "Fri, 27 Nov 2026 13:57:42 -0500",
+    "content": "Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm. [...]",
+    "description": "Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm. [...]",
+    "thumbnail": ""
+   },
+   {
+    "source": "Schneier on Security",
+    "category": "hacking",
+    "title": "Friday Squid Blogging: Giant Squid in Newfoundland",
+    "link": "https://www.schneier.com/blog/archives/2026/11/friday-squid-blogging-giant-squid-in-newfoundland.html",
+    "pubDate": "Fri, 27 Nov 2026 22:01:25 +0000",
+    "content": "<p>The two have an <a href=\"https://theconversation.com/what-lurks-below-newfoundland-waters-a-marine-biologist-explains-the-science-behind-the-show-295615\">interesting history</a>.</p>\n<p>As usual, you can also use this squid post to talk about the security stories in the news that I haven&#8217;t covered.</p>\n<p><a href=\"https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html\">Blog moderation policy.</a></p>",
+    "description": "<p>The two have an <a href=\"https://theconversation.com/what-lurks-below-newfoundland-waters-a-marine-biologist-explains-the-science-behind-the-show-295615\">interesting history</a>.</p>\n<p>As usual, you can also use this squid post to talk about the security stories in the news that I haven&#8217;t covered.</p>\n<p><a href=\"https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html\">Blog moderation policy.</a></p>",
+    "thumbnail": ""
+   },
+   {
+    "source": "Schneier on Security",
+    "category": "hacking",
+    "title": "Recent Outages Have Economic Causes",
+    "link": "https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html",
+    "pubDate": "Fri, 27 Nov 2026 12:02:23 +0000",
+    "content": "<p><em>This essay originally appeared in <a href=\"https://www.theguardian.com/commentisfree/2026/nov/20/cyber-attacks-outages-blame-economy\">The Guardian</a>. It&#8217;s an expanded version of the one I posted as &#8220;<a href=\"https://www.schneier.com/blog/archives/2026/11/we-get-the-infrastructure-we-pay-for.html\">We Get the Infrastructure We Pay For</a>.&#8221;</em></p>\n<p>It&#8217;s been a bad week for our computerized infrastructure. We&#8217;ve seen outages at <a href=\"https://www.the-independent.com/tech/microsoft-outage-why-what-caused-global-outlook-down-b3085576.html\">Microsoft</a>, the <a href=\"https://www.nytimes.com/2026/11/15/us/router-network-faa-airline-ground-stop.html\">FAA</a>, a handful of <a href=\"https://apnews.com/article/bank-outage-chase-wells-fargo-truist-50fee2693c22f597fa6ca51a97ef2cda\">banks</a>, <a href=\"https://www.nbcnews.com/news/us-news/united-airlines-system-outage-rcna609712\">United Airlines</a>, an unnamed classified <a href=\"https://www.reuters.com/technology/highly-classified-us-national-security-communications-network-is-down-cnn-2026-11-17/\">NSA network</a>, and <a href=\"https://www.digitaltrends.com/phones/apple-services-hit-by-widespread-outage-reports-users-flag-problems-with-icloud-app-store-and-apple-pay/\">Apple</a>. People should be forgiven for suspecting a coordinated cyberattack, a common cause, or at least a conspiracy. But there is none.</p>\n<p>The incidents are unrelated. They&#8217;re not the result of any cyberattack, coordinated or not. And, even more surprising, they don&#8217;t seem to be the result of AI. (We can&#8217;t say anything about the NSA; we&#8217;ll probably never know the details of that one.) It&#8217;s really just a series of unfortunate coincidences.</p>\n<p>None of them should surprise, though. Our computerized infrastructure is both vulnerable and fragile.</p>\n<p>Much of it is old and has been incrementally patched and upgraded over the decades. A surprising amount of it is maintained by hobbyists, without any recompense. There often aren&#8217;t good backup systems. And more and more of it is centralized, meaning that individual failures have cascading consequences across many different aspects of our lives and society.</p>\n<p>A lot of our tech infrastructure just barely works. And when it fails, it can fail badly. It&#8217;s the very opposite of resilience.</p>\n<p>There are a lot of technological reasons why this is true, but they are all downstream from the economic ones. The technologies we rely on are built and maintained within our economic system&#8212;and that&#8217;s where the core problems lie.</p>\n<p>Security, safety, resilience, redundancy and recoverability are all essential parts of reliable technology, but they are all costs. More importantly, they are costs that don&#8217;t generate near-term profits.</p>\n<p>Modern shareholder capitalism, and private equity in particular, prioritizes near-term profits over everything else. This squeezes all apparent inefficiencies&#8212;and, additionally, all other positive intangibles&#8212;out of a company in pursuit of those profits.</p>\n<p>Market competition, essential for the forces that nudge companies to provide better services, is another perceived inefficiency. Monopolization removes it in pursuit of near-term profits.</p>\n<p>From the perspective of a quarterly budget, spending on reliability measures is an inefficiency. They&#8217;re expenses that don&#8217;t generate revenue. They feel wasteful  until something bad happens.</p>\n<p>But, if you&#8217;re lucky, you can push the costs of failure on to society, further increasing profits. So, we get stranded in airports when planes don&#8217;t fly, or have to deal with the fallout when we can&#8217;t withdraw money from our bank accounts.</p>\n<p>The effects of those economic pressures are brittle systems, with single points of failure and cascading failure modes. They&#8217;re more susceptible to cyberattack&#8212;both human and AI-fueled&#8212;and more susceptible to random mistakes.</p>\n<p>The more we allow unregulated capitalism to privatize gains while socializing risks, the more we should expect these sorts of failures.</p>\n<p>Upgrading our computerized systems, increasing their reliability, removing single points of failure, and making them more resilient are all technical problems. But they won&#8217;t happen until we fix the political and economic ones.</p>\n<p>We need to change the economic incentives that make it profitable to operate these systems just at the edge of functionality, and to push the costs of failure on to all of us. Fixing that requires regulation&#8212;with enforcement and meaningful fines&#8212;and stringent antitrust enforcement.</p>\n<p>But while that&#8217;s all easy to say, it&#8217;s much harder to <a href=\"https://www.thenation.com/article/politics/make-america-function-again/\">implement</a>&#8212;especially in the US where monied interests have such a tight hold on the legislative agenda. Until this changes, we should expect lots more of these sorts of failures in the future.</p>",
+    "description": "<p><em>This essay originally appeared in <a href=\"https://www.theguardian.com/commentisfree/2026/nov/20/cyber-attacks-outages-blame-economy\">The Guardian</a>. It&#8217;s an expanded version of the one I posted as &#8220;<a href=\"https://www.schneier.com/blog/archives/2026/11/we-get-the-infrastructure-we-pay-for.html\">We Get the Infrastructure We Pay For</a>.&#8221;</em></p>\n<p>It&#8217;s been a bad week for our computerized infrastructure. We&#8217;ve seen outages at <a href=\"https://www.the-independent.com/tech/microsoft-outage-why-what-caused-global-outlook-down-b3085576.html\">Microsoft</a>, the <a href=\"https://www.nytimes.com/2026/11/15/us/router-network-faa-airline-ground-stop.html\">FAA</a>, a handful of <a href=\"https://apnews.com/article/bank-outage-chase-wells-fargo-truist-50fee2693c22f597fa6ca51a97ef2cda\">banks</a>, <a href=\"https://www.nbcnews.com/news/us-news/united-airlines-system-outage-rcna609712\">United Airlines</a>, an unnamed classified <a href=\"https://www.reuters.com/technology/highly-classified-us-national-security-communications-network-is-down-cnn-2026-11-17/\">NSA network</a>, and <a href=\"https://www.digitaltrends.com/phones/apple-services-hit-by-widespread-outage-reports-users-flag-problems-with-icloud-app-store-and-apple-pay/\">Apple</a>. People should be forgiven for suspecting a coordinated cyberattack, a common cause, or at least a conspiracy. But there is none.</p>\n<p>The incidents are unrelated. They&#8217;re not the result of any cyberattack, coordinated or not. And, even more surprising, they don&#8217;t seem to be the result of AI. (We can&#8217;t say anything about the NSA; we&#8217;ll probably never know the details of that one.) It&#8217;s really just a series of unfortunate coincidences...</p>",
+    "thumbnail": ""
+   },
+   {
+    "source": "Schneier on Security",
+    "category": "hacking",
+    "title": "Tracking Incidents of Hacking Using AI Tools",
+    "link": "https://www.schneier.com/blog/archives/2026/11/tracking-incidents-of-hacking-using-ai-tools.html",
+    "pubDate": "Wed, 25 Nov 2026 12:07:21 +0000",
+    "content": "<p>Daniel Meissler is <a href=\"https://newsletter.danielmiessler.com/p/whos-hacking-with-ai\">tracking</a> incidents of AI-enhanced hacking, and the offensive harnesses the hackers are using.</p>",
+    "description": "<p>Daniel Meissler is <a href=\"https://newsletter.danielmiessler.com/p/whos-hacking-with-ai\">tracking</a> incidents of AI-enhanced hacking, and the offensive harnesses the hackers are using.</p>",
+    "thumbnail": ""
+   },
+   {
+    "source": "Schneier on Security",
+    "category": "hacking",
+    "title": "We Get the Infrastructure We Pay For",
+    "link": "https://www.schneier.com/blog/archives/2026/11/we-get-the-infrastructure-we-pay-for.html",
+    "pubDate": "Tue, 24 Nov 2026 12:06:50 +0000",
+    "content": "<p><em>This essay originally appeared as part of a <a href=\"https://www.thefp.com/p/cybersecurity-terrorism-iran-china-russia-apocalypse\">round table</a> in <cite>The Free Press</cite> entitled &#8220;Is America’s Infrastructure Under Attack?&#8221;</em></p>\n<p>Microsoft, the FAA, banks, United Airlines, the NSA&#8212;it&#8217;s been a really bad week in cyberspace. But, amazing as it might seem, these are not related. As far as we know, they&#8217;re not the result of cyberattacks. They&#8217;re not even related to AI. (Well, that&#8217;s mostly true. The NSA will probably never tell us what went wrong.) It&#8217;s really just a series of unfortunate coincidences.</p>\n<p>Our computerized infrastructure is vulnerable and fragile. Much of it is old, and has been incrementally patched and upgraded. A surprising amount of it is maintained by hobbyists, without any recompense. And more and more of it is centralized: the same systems affecting many different aspects of our lives and society. In many cases, it just barely works. And when it fails, it tends to fail badly.</p>\n<p>There are a lot of technological reasons why this is true, but they are all downstream of the economic ones. The technologies we rely on are built and maintained within our economic system&#8212;and that&#8217;s where the core problem lies.</p>\n<p>Security, safety, resilience, redundancy, recoverability&#8212;these are all essential parts of reliable technology, but they are all costs.</p>\n<p>More importantly, they are inefficient: costs that feel wasteful until something bad happens. Modern shareholder capitalism, and private equity in particular, squeeze all inefficiencies out of a company in pursuit of near-term profits. Competition, with multiple companies competing to do the same thing, is another inefficiency. Monopolization removes that in pursuit of near-term profits.</p>\n<p>The result is brittle systems, single points of failure. They&#8217;re more susceptible to cyberattack&#8212;both human and AI-fueled&#8212;and more susceptible to random mistakes. The more we allow unregulated capitalism to privatize gains while socializing risks, the more we should expect these sorts of failures.</p>\n<p>Fixing this is technical, but it&#8217;s political first. It requires changing incentives, and that involves regulation and control. &#8220;What to do&#8221; is easy; finding the political will to stand up to moneyed interests and do it is hard.</p>",
+    "description": "<p><em>This essay originally appeared as part of a <a href=\"https://www.thefp.com/p/cybersecurity-terrorism-iran-china-russia-apocalypse\">round table</a> in <cite>The Free Press</cite> entitled &#8220;Is America’s Infrastructure Under Attack?&#8221;</em></p>\n<p>Microsoft, the FAA, banks, United Airlines, the NSA&#8212;it&#8217;s been a really bad week in cyberspace. But, amazing as it might seem, these are not related. As far as we know, they&#8217;re not the result of cyberattacks. They&#8217;re not even related to AI. (Well, that&#8217;s mostly true. The NSA will probably never tell us what went wrong.) It&#8217;s really just a series of unfortunate coincidences.</p>\n<p>Our computerized infrastructure is vulnerable and fragile. Much of it is old, and has been incrementally patched and upgraded. A surprising amount of it is maintained by hobbyists, without any recompense. And more and more of it is centralized: the same systems affecting many different aspects of our lives and society. In many cases, it just barely works. And when it fails, it tends to fail badly...</p>",
+    "thumbnail": ""
+   }
+  ],
+  "sec:de": [],
+  "sec:fr": [],
+  "sec:it": [],
+  "sec:es": [],
+  "sec:pl": [],
+  "sec:pt": [],
+  "sec:tr": [],
+  "sec:jp": [],
+  "sec:kr": [],
+  "sec:in": [],
+  "sec:xx": []
  }
 }

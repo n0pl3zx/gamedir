@@ -2,8 +2,9 @@
 
 Игровой сайт на HTML, CSS и ванильном JavaScript, без сборки.
 
-- `index.html` — новости (`https://n0pl3zx.github.io/gamedir/`)
-- `forum.html` — отдельная страница форума (`https://n0pl3zx.github.io/gamedir/forum.html`)
+- `index.html` — игровые новости (`https://n0pl3zx.github.io/gamedir/`)
+- `forum.html` — форум (`https://n0pl3zx.github.io/gamedir/forum.html`)
+- `security.html` — пентест и хакинг (`https://n0pl3zx.github.io/gamedir/security.html`)
 - `favicon.svg` — иконка во вкладке браузера
 - `common.js` — общие функции и хранилище
 - `news.js` — лента новостей
@@ -23,6 +24,12 @@
 - Франция — JeuxVideo.com, Eurogamer
 - Италия — Everyeye, Spaziogames
 - остальные — Eurogamer, Rock Paper Shotgun, Reddit r/gaming, GamesIndustry.biz, VGC
+- пентест и хакинг (`security.html`) — Хакер и OpenNet для RU, BleepingComputer
+  и Schneier on Security для остальных
+
+Регион определяется автоматически по IP (`ipwho.is`, fallback — язык браузера),
+но на каждой странице его можно заменить вручную. По умолчанию включён общий
+режим «Все»: источники перемешаны, темы «Пентест» и «Хакинг» фильтруют ленту.
 
 Ленты читаются через `api.rss2json.com`. Текст новости показывается прямо на
 нашей странице в режиме чтения — переход на сайт-источник не обязателен.

@@ -26,14 +26,6 @@ const FEED_SETS = {
 const EN_FEEDS = FEED_SETS.en;
 for (const key of ["es", "pl", "pt", "tr", "jp", "kr", "in", "xx"]) FEED_SETS[key] = EN_FEEDS;
 
-const REGION_LABELS = {
-  ru: "Россия", en: "США и Великобритания", de: "Германия",
-  fr: "Франция", it: "Италия", es: "Испания (англоязычные ленты)",
-  pl: "Польша (англоязычные ленты)", pt: "Бразилия (англоязычные ленты)",
-  tr: "Турция (англоязычные ленты)", jp: "Япония (англоязычные ленты)",
-  kr: "Корея (англоязычные ленты)", in: "Индия (англоязычные ленты)",
-  xx: "Другие страны"
-};
 const GAME_SOURCES = new Set([
   "Игромания", "Игромания: статьи", "3DNews: игры", "DTF", "DTF: всё",
   "StopGame", "StopGame: всё", "StopGame: лента", "StopGame: новости",
@@ -42,16 +34,6 @@ const GAME_SOURCES = new Set([
   "Eurogamer", "Rock Paper Shotgun", "Reddit", "GamesIndustry.biz", "VGC",
   "JeuxVideo.com", "Everyeye", "Spaziogames"
 ]);
-
-const COUNTRY_REGION = {
-  RU: "ru", BY: "ru", KZ: "ru", UA: "ru", AM: "ru", KG: "ru",
-  DE: "de", AT: "de", CH: "de", LI: "de",
-  FR: "fr", BE: "fr", LU: "fr",
-  IT: "it", SM: "it",
-  ES: "es", MX: "es", AR: "es", CL: "es", CO: "es",
-  PL: "pl", BR: "pt", PT: "pt", TR: "tr", JP: "jp", KR: "kr", IN: "in",
-  US: "en", GB: "en", CA: "en", AU: "en", NZ: "en", IE: "en"
-};
 
 const newsFeatured = document.getElementById("newsFeatured");
 const newsList = document.getElementById("newsList");
@@ -65,11 +47,6 @@ const readerContent = document.getElementById("readerContent");
 const newsLayout = document.querySelector(".news-layout");
 const footerSources = document.getElementById("footerSources");
 
-const ALLOWED_TAGS = new Set([
-  "P", "BR", "H2", "H3", "H4", "UL", "OL", "LI", "STRONG", "B", "EM", "I",
-  "A", "IMG", "BLOCKQUOTE", "FIGURE", "FIGCAPTION", "SPAN", "DIV"
-]);
-
 let news = [];
 let currentList = [];
 let newsSource = "all";
@@ -80,45 +57,6 @@ let articlesPromise = null;
 let openArticle = null;
 let feedRegions = null;
 let feedDataPromise = null;
-
-function sanitize(html) {
-  const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
-  doc.querySelectorAll("script,style,iframe,object,embed,form,input,button,svg,nav,footer").forEach((node) => node.remove());
-  doc.body.querySelectorAll("*").forEach((el) => {
-    if (["H2", "H3", "H4"].includes(el.tagName)) {
-      const paragraph = doc.createElement("p");
-      const strong = doc.createElement("strong");
-      strong.innerHTML = el.innerHTML;
-      paragraph.appendChild(strong);
-      el.replaceWith(paragraph);
-      return;
-    }
-    if (!ALLOWED_TAGS.has(el.tagName)) {
-      el.replaceWith(...el.childNodes);
-      return;
-    }
-    [...el.attributes].forEach((attr) => {
-      const name = attr.name.toLowerCase();
-      if (name.startsWith("on") || ["style", "class", "id"].includes(name)) {
-        el.removeAttribute(attr.name);
-        return;
-      }
-      if ((name === "href" || name === "src") && !/^https?:\/\//i.test(attr.value)) {
-        el.removeAttribute(attr.name);
-      }
-    });
-    if (el.tagName === "A") {
-      el.setAttribute("target", "_blank");
-      el.setAttribute("rel", "noopener noreferrer");
-    }
-    if (el.tagName === "IMG") {
-      el.setAttribute("loading", "lazy");
-      el.removeAttribute("width");
-      el.removeAttribute("height");
-    }
-  });
-  return doc.body.innerHTML;
-}
 
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
@@ -236,31 +174,6 @@ function closeReader() {
   reader.hidden = true;
   newsLayout.hidden = false;
   newsFilters.hidden = false;
-}
-
-async function detectRegion() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    const data = await (await fetch("https://ipwho.is/", { signal: controller.signal, cache: "no-store" })).json();
-    clearTimeout(timer);
-    if (data.country_code) return COUNTRY_REGION[data.country_code] || "en";
-  } catch {
-    /* определяем по языку браузера */
-  }
-  const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
-  if (["ru", "uk", "be"].includes(lang)) return "ru";
-  if (lang === "de") return "de";
-  if (lang === "fr") return "fr";
-  if (lang === "it") return "it";
-  if (["es", "ca"].includes(lang)) return "es";
-  if (lang === "pl") return "pl";
-  if (["pt", "br"].includes(lang)) return "pt";
-  if (lang === "tr") return "tr";
-  if (lang === "ja") return "jp";
-  if (lang === "ko") return "kr";
-  if (lang === "hi") return "in";
-  return "en";
 }
 
 async function fetchFeed(feed) {
