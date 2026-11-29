@@ -1,14 +1,14 @@
 :root {
-  --bg: #100a1f;
+  --bg: #14161a;
   --surface: rgb(255 255 255 / 0.04);
   --raised: rgb(255 255 255 / 0.07);
   --line: rgb(255 255 255 / 0.08);
-  --text: #ffffff;
+  --text: #f2f1ef;
   --secondary: rgb(255 255 255 / 0.7);
   --muted: rgb(255 255 255 / 0.5);
-  --accent: #6b4bff;
-  --accent-soft: #a98fff;
-  --accent-ink: #ffffff;
+  --accent: #ff7a66;
+  --accent-soft: #ff947f;
+  --accent-ink: #25100c;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Bricolage Grotesque", var(--sans);
   --width: 1152px;
@@ -183,11 +183,11 @@ main,
   margin-bottom: 48px;
   background: linear-gradient(
     to bottom,
-    #0a0919 0%,
-    #151136 38%,
-    #361b5b 62%,
-    #902f76 80%,
-    #100a1f 92%
+    #0d0f12 0%,
+    #1a1e24 38%,
+    #2b1c1c 62%,
+    #4a231d 80%,
+    #14161a 92%
   );
   border-radius: 24px;
 }
@@ -540,7 +540,7 @@ h1 {
 }
 
 .cta:hover {
-  background: #7a5dff;
+  background: #ff947f;
   color: var(--accent-ink);
 }
 
@@ -650,7 +650,7 @@ h2 {
 }
 
 .primary:hover {
-  background: #7a5dff;
+  background: #ff947f;
 }
 
 .search input,

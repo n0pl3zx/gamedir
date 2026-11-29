@@ -195,7 +195,7 @@ function setupHeroCanvas() {
 
   const width = canvas.width = 160;
   const height = canvas.height = 90;
-  const bands = ["#0a0919", "#151136", "#361b5b", "#902f76", "#100a1f"];
+  const bands = ["#0d0f12", "#1a1e24", "#2b1c1c", "#4a231d", "#14161a"];
   const step = height / bands.length;
   bands.forEach((color, index) => {
     ctx.fillStyle = color;
