@@ -292,7 +292,7 @@ async function fetchNews() {
 }
 
 async function loadNews(force = false) {
-  const key = `gamedir.news.v2::${region}`;
+  const key = `gamedir.news.v3::${region}`;
   const cached = readJSON(key);
   const fresh = cached && Date.now() - cached.savedAt < 15 * 60 * 1000 && cached.items?.length;
   if (fresh && !force) {
@@ -318,7 +318,7 @@ async function loadNews(force = false) {
     if (!keyTitle || seen.has(keyTitle)) return false;
     seen.add(keyTitle);
     return true;
-  }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0, 12);
+  }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
   const count = new Set(news.map((item) => item.source)).size;
   regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${count} ${pluralForm(count, "источник", "источника", "источников")}`;
