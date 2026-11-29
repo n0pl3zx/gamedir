@@ -9,7 +9,6 @@
   --accent: #ff7a66;
   --accent-ink: #25100c;
   --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --width: 1120px;
 }
 
@@ -139,7 +138,7 @@ main,
   align-items: center;
   gap: 8px;
   margin: 0 0 0 auto;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
@@ -160,7 +159,11 @@ main,
 .post-date,
 .section-note,
 .site-footer {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .news,
@@ -188,14 +191,14 @@ main,
 }
 
 .stat-value {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 24px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
 }
@@ -236,7 +239,7 @@ h1 {
 }
 
 .region-note {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   line-height: 16px;
   color: var(--muted);
@@ -324,7 +327,7 @@ h1 {
 
 .hot-topics h3 {
   margin: 0 0 12px;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   font-weight: 400;
   color: var(--muted);
@@ -375,7 +378,7 @@ h1 {
 
 .hot-topic span {
   flex: none;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
 }
@@ -390,7 +393,7 @@ h1 {
 
 .loading {
   padding: 48px 24px;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
 }
@@ -431,22 +434,32 @@ h1 {
 }
 
 .news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
 .news-item {
-  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 140ms ease;
+}
+
+.news-item:hover {
+  border-color: rgba(242, 241, 239, 0.24);
 }
 
 .news-link {
   display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 16px;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
   width: 100%;
-  padding: 16px 0;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--text);
@@ -695,7 +708,7 @@ h2 {
 }
 
 .category-count {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
 }
