@@ -257,6 +257,30 @@ h1 {
   margin: 16px 0 32px;
 }
 
+.sources-more {
+  width: 100%;
+}
+
+.sources-more summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sources-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+
 .chip,
 .retry,
 .quiet,

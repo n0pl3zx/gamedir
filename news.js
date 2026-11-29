@@ -121,11 +121,16 @@ function buildFilters() {
   const fromNews = [...new Set(news.map((item) => item.source))];
   const sources = fromNews.length ? fromNews : FEED_SETS[region].map((feed) => feed.name);
   if (!sources.includes(newsSource)) newsSource = "all";
-  newsFilters.innerHTML = ["Все", ...sources].map((name, index) => {
-    const value = index === 0 ? "all" : name;
+
+  const chip = (value, label) => {
     const active = value === newsSource;
-    return `<button class="chip${active ? " is-active" : ""}" type="button" data-source="${esc(value)}" aria-pressed="${active}">${esc(name)}</button>`;
-  }).join("");
+    return `<button class="chip${active ? " is-active" : ""}" type="button" data-source="${esc(value)}" aria-pressed="${active}">${esc(label)}</button>`;
+  };
+  const names = ["Все", ...sources];
+  const visible = names.slice(0, 6);
+  const rest = names.slice(6);
+  newsFilters.innerHTML = visible.map((name) => chip(name === "Все" ? "all" : name, name)).join("")
+    + (rest.length ? `<details class="sources-more"><summary>Ещё ${rest.length} источников</summary><div class="sources-grid">${rest.map((name) => chip(name, name)).join("")}</div></details>` : "");
 }
 
 function renderNews() {
