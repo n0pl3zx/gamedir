@@ -73,6 +73,14 @@ function sanitize(html) {
   const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
   doc.querySelectorAll("script,style,iframe,object,embed,form,input,button,svg,nav,footer").forEach((node) => node.remove());
   doc.body.querySelectorAll("*").forEach((el) => {
+    if (["H2", "H3", "H4"].includes(el.tagName)) {
+      const paragraph = doc.createElement("p");
+      const strong = doc.createElement("strong");
+      strong.innerHTML = el.innerHTML;
+      paragraph.appendChild(strong);
+      el.replaceWith(paragraph);
+      return;
+    }
     if (!ALLOWED_TAGS.has(el.tagName)) {
       el.replaceWith(...el.childNodes);
       return;

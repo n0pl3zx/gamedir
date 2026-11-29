@@ -375,8 +375,7 @@ h1 {
 .news-item img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
   background: var(--raised);
 }
 
@@ -434,7 +433,6 @@ h1 {
 }
 
 .news-link img {
-  aspect-ratio: 3 / 2;
   border-radius: 6px;
 }
 
