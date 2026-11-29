@@ -1,15 +1,14 @@
 :root {
-  --bg: #0f1b16;
-  --surface: #172820;
-  --raised: #20362a;
-  --line: rgba(241, 243, 238, 0.1);
-  --text: #f1f3ee;
-  --secondary: #c2ccc1;
-  --muted: #98a89b;
-  --accent: #e9c46a;
-  --accent-ink: #241b08;
+  --bg: #14161a;
+  --surface: #1d2025;
+  --raised: #262b31;
+  --line: rgba(242, 241, 239, 0.1);
+  --text: #f2f1ef;
+  --secondary: #c1c3c6;
+  --muted: #9a9ea3;
+  --accent: #ff7a66;
+  --accent-ink: #25100c;
   --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: Georgia, "Times New Roman", serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --width: 1120px;
 }
@@ -205,28 +204,6 @@ main,
   max-width: 62ch;
 }
 
-.ornament {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 32px;
-  color: var(--accent);
-}
-
-.ornament::before,
-.ornament::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-
-.ornament svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-}
-
 .eyebrow {
   margin: 0 0 20px;
   font-size: 12px;
@@ -236,11 +213,10 @@ main,
 
 h1 {
   margin: 0 0 24px;
-  font-family: var(--display);
-  font-size: 64px;
-  font-weight: 400;
+  font-size: 56px;
+  font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1.04;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
@@ -407,7 +383,6 @@ h1 {
 .news-featured {
   align-self: start;
   border: 1px solid var(--line);
-  border-top: 2px solid var(--accent);
   border-radius: 12px;
   background: var(--surface);
   overflow: hidden;
@@ -534,7 +509,7 @@ h1 {
 }
 
 .cta:hover {
-  background: #f2d486;
+  background: #ff947f;
   color: var(--accent-ink);
 }
 
@@ -639,7 +614,7 @@ h2 {
 }
 
 .primary:hover {
-  background: #f2d486;
+  background: #ff947f;
 }
 
 .search input,
