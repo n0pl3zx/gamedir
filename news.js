@@ -36,7 +36,8 @@ const REGION_LABELS = {
 };
 const GAME_SOURCES = new Set([
   "Игромания", "Игромания: статьи", "3DNews: игры", "DTF", "DTF: всё",
-  "StopGame", "StopGame: всё", "Playground", "Playground: статьи",
+  "StopGame", "StopGame: всё", "StopGame: лента", "StopGame: новости",
+  "Playground", "Playground: статьи", "Esports.ru",
   "GameDev", "GameDev: новости", "GameDev: статьи",
   "Eurogamer", "Rock Paper Shotgun", "Reddit", "GamesIndustry.biz", "VGC",
   "JeuxVideo.com", "Everyeye", "Spaziogames"
@@ -301,7 +302,7 @@ async function fetchNews() {
 }
 
 async function loadNews(force = false) {
-  const key = `gamedir.news.v6::${region}`;
+  const key = `gamedir.news.v7::${region}`;
   const cached = readJSON(key);
   const fresh = cached && Date.now() - cached.savedAt < 15 * 60 * 1000 && cached.items?.length;
   if (fresh && !force) {
