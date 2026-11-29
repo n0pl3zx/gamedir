@@ -10,18 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body class="coded">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#security-news">К новостям</a>
 
   <header class="site-header">
-    <a class="brand" href="index.html" translate="no">coded<span>:</span>pentest</a>
+    <button class="brand tab-button is-active" type="button" data-tab="pentest" translate="no">coded<span>:</span>pentest</button>
     <nav class="site-nav" aria-label="Навигация">
-      <a href="index.html">coded:news</a>
-      <a href="forum.html">coded:forum</a>
-      <a href="security.html" aria-current="page">coded:pentest</a>
+      <button class="tab-button" type="button" data-tab="news">coded:news</button>
+      <button class="tab-button" type="button" data-tab="forum">coded:forum</button>
+      <button class="tab-button is-active" type="button" data-tab="pentest">coded:pentest</button>
     </nav>
     <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="newsTime">coded: загрузка</span></p>
   </header>
@@ -62,8 +62,8 @@
           </article>
           <aside class="hot-topics" aria-labelledby="also-title">
             <h3 id="also-title">coded:sections</h3>
-            <a class="hot-topic" href="index.html">coded:news<span>→</span></a>
-            <a class="hot-topic" href="forum.html">coded:forum<span>→</span></a>
+            <button class="hot-topic" type="button" data-tab="news">coded:news<span>→</span></button>
+            <button class="hot-topic" type="button" data-tab="forum">coded:forum<span>→</span></button>
           </aside>
         </div>
         <ul class="news-list" id="newsList" aria-busy="true"></ul>
@@ -78,6 +78,33 @@
         <button class="retry" id="newsRetry" type="button">Повторить</button>
       </div>
     </section>
+
+    <section class="coded-forum" id="codedForum" hidden aria-labelledby="coded-forum-title">
+      <div class="section-head">
+        <div>
+          <h2 id="coded-forum-title">coded:forum</h2>
+          <p class="section-note">Темы хранятся только в этом браузере</p>
+        </div>
+        <button class="primary" id="codedNewTopicBtn" type="button">Новая тема</button>
+      </div>
+      <form class="new-topic" id="codedTopicForm" hidden>
+        <h3>coded: новая тема</h3>
+        <label><span>Заголовок</span><input id="codedTopicTitle" type="text" maxlength="120" required placeholder="О чём поговорим?"></label>
+        <label><span>Имя</span><input id="codedTopicAuthor" type="text" maxlength="30" required placeholder="Как обращаться?"></label>
+        <label><span>Сообщение</span><textarea id="codedTopicBody" rows="5" maxlength="2000" required placeholder="Пара абзацев"></textarea></label>
+        <div class="form-actions"><button class="primary" type="submit">Опубликовать</button><button class="quiet" id="codedCancelTopic" type="button">Отмена</button></div>
+      </form>
+      <ul class="thread-list" id="codedThreadList"></ul>
+      <article class="thread-view" id="codedThreadView" hidden>
+        <button class="back" id="codedBackBtn" type="button">← coded:forum</button>
+        <div id="codedThreadContent"></div>
+        <form class="reply-form" id="codedReplyForm">
+          <label><span>Имя</span><input id="codedReplyAuthor" type="text" maxlength="30" required placeholder="Как обращаться?"></label>
+          <label><span>Ответ</span><textarea id="codedReplyBody" rows="4" maxlength="2000" required placeholder="Ваш ответ"></textarea></label>
+          <button class="primary" type="submit">Ответить</button>
+        </form>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -85,7 +112,7 @@
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="common.js?v=23"></script>
-  <script src="security.js?v=23"></script>
+  <script src="common.js?v=24"></script>
+  <script src="security.js?v=24"></script>
 </body>
 </html>
