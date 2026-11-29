@@ -15,16 +15,33 @@ const FEED_SETS = {
   fr: [
     { name: "JeuxVideo.com", url: "https://www.jeuxvideo.com/rss/rss.xml" },
     { name: "Eurogamer", url: "https://www.eurogamer.net/feed/news" }
-  ]
+  ],
+  it: [
+    { name: "Everyeye", url: "https://www.everyeye.it/rss/" },
+    { name: "Spaziogames", url: "https://www.spaziogames.it/feed" }
+  ],
+  es: [], pl: [], pt: [], tr: [], jp: [], kr: [], in: [], xx: []
 };
 
+const EN_FEEDS = FEED_SETS.en;
+for (const key of ["es", "pl", "pt", "tr", "jp", "kr", "in", "xx"]) FEED_SETS[key] = EN_FEEDS;
+
 const REGION_LABELS = {
-  ru: "Россия", en: "США и Великобритания", de: "Германия", fr: "Франция"
+  ru: "Россия", en: "США и Великобритания", de: "Германия",
+  fr: "Франция", it: "Италия", es: "Испания (англоязычные ленты)",
+  pl: "Польша (англоязычные ленты)", pt: "Бразилия (англоязычные ленты)",
+  tr: "Турция (англоязычные ленты)", jp: "Япония (англоязычные ленты)",
+  kr: "Корея (англоязычные ленты)", in: "Индия (англоязычные ленты)",
+  xx: "Другие страны"
 };
 const COUNTRY_REGION = {
-  RU: "ru", BY: "ru", KZ: "ru", UA: "ru",
-  DE: "de", AT: "de", CH: "de",
-  FR: "fr", BE: "fr", LU: "fr"
+  RU: "ru", BY: "ru", KZ: "ru", UA: "ru", AM: "ru", KG: "ru",
+  DE: "de", AT: "de", CH: "de", LI: "de",
+  FR: "fr", BE: "fr", LU: "fr",
+  IT: "it", SM: "it",
+  ES: "es", MX: "es", AR: "es", CL: "es", CO: "es",
+  PL: "pl", BR: "pt", PT: "pt", TR: "tr", JP: "jp", KR: "kr", IN: "in",
+  US: "en", GB: "en", CA: "en", AU: "en", NZ: "en", IE: "en"
 };
 
 const newsFeatured = document.getElementById("newsFeatured");
@@ -48,6 +65,9 @@ let currentList = [];
 let newsSource = "all";
 let region = "en";
 let detected = false;
+let fullTexts = {};
+let articlesPromise = null;
+let openArticle = null;
 
 function sanitize(html) {
   const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
@@ -129,24 +149,51 @@ function renderNews() {
     </li>`).join("");
 }
 
+function loadFullTexts() {
+  if (!articlesPromise) {
+    articlesPromise = fetch("articles.json?v=1", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : { articles: {} })
+      .then((data) => {
+        fullTexts = data.articles || {};
+        return fullTexts;
+      })
+      .catch(() => ({}));
+  }
+  return articlesPromise;
+}
+
+async function applyFullText(item) {
+  await loadFullTexts();
+  if (reader.hidden || openArticle !== item.link) return;
+  const entry = fullTexts[item.link];
+  if (!entry?.text) return;
+  const target = document.getElementById("readerText");
+  const badge = document.getElementById("readerBadge");
+  if (target) target.innerHTML = sanitize(entry.text);
+  if (badge) badge.textContent = "Полный текст";
+}
+
 function openReader(index) {
   const item = currentList[index];
   if (!item) return;
+  openArticle = item.link;
   const text = sanitize(item.content || item.description || "");
   readerContent.innerHTML = `
-    <p class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</p>
+    <p class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))} · <span class="reader-badge" id="readerBadge">Выдержка из ленты</span></p>
     <h2>${clean(item.title)}</h2>
     ${imageOrEmpty(item, "cover-empty")}
-    <div class="reader-text">${text || "<p>В ленте нет текста — откройте оригинал по ссылке ниже.</p>"}</div>
+    <div class="reader-text" id="readerText">${text || "<p>В ленте нет текста — откройте оригинал по ссылке ниже.</p>"}</div>
     <a class="cta" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Открыть оригинал</a>`;
   newsLayout.hidden = true;
   newsFilters.hidden = true;
   reader.hidden = false;
+  applyFullText(item);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   reader.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 }
 
 function closeReader() {
+  openArticle = null;
   reader.hidden = true;
   newsLayout.hidden = false;
   newsFilters.hidden = false;
@@ -166,6 +213,14 @@ async function detectRegion() {
   if (["ru", "uk", "be"].includes(lang)) return "ru";
   if (lang === "de") return "de";
   if (lang === "fr") return "fr";
+  if (lang === "it") return "it";
+  if (["es", "ca"].includes(lang)) return "es";
+  if (lang === "pl") return "pl";
+  if (["pt", "br"].includes(lang)) return "pt";
+  if (lang === "tr") return "tr";
+  if (lang === "ja") return "jp";
+  if (lang === "ko") return "kr";
+  if (lang === "hi") return "in";
   return "en";
 }
 
@@ -280,6 +335,7 @@ regionSelect.addEventListener("change", async () => {
 });
 
 setupCommon();
+loadFullTexts();
 
 (async () => {
   region = await detectRegion();

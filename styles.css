@@ -500,6 +500,10 @@ h1 {
   animation: enter-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.reader-badge {
+  color: var(--text);
+}
+
 .reader h2 {
   margin: 0 0 24px;
   font-size: 28px;
