@@ -12,14 +12,18 @@
 
 ## Новости
 
-Лента собирается из открытых RSS-источников через `api.rss2json.com`:
+Источники выбираются по стране посетителя (`ipwho.is`, fallback — язык браузера).
+Регион можно переопределить в выпадающем списке на странице.
 
-- Eurogamer — `https://www.eurogamer.net/feed/news`
-- Rock Paper Shotgun — `https://www.rockpapershotgun.com/feed`
-- Reddit r/gaming — `https://www.reddit.com/r/gaming/.rss`
+- Россия и соседние страны — Игромания, 3DNews
+- Германия — ComputerBase, Eurogamer
+- Франция — JeuxVideo.com, Eurogamer
+- остальные — Eurogamer, Rock Paper Shotgun, Reddit r/gaming
 
-Результаты кэшируются в localStorage на 15 минут. Есть фильтр по источнику
-и повтор запроса при ошибке.
+Ленты читаются через `api.rss2json.com`. Текст новости показывается прямо на
+нашей странице в режиме чтения — переход на сайт-источник не обязателен.
+Ссылка на оригинал остаётся внизу статьи. Результаты кэшируются в localStorage
+на 15 минут, есть фильтр по источнику и повтор запроса при ошибке.
 
 ## Форум
 

@@ -1,19 +1,84 @@
-const FEEDS = [
-  { name: "Eurogamer", url: "https://www.eurogamer.net/feed/news" },
-  { name: "Rock Paper Shotgun", url: "https://www.rockpapershotgun.com/feed" },
-  { name: "Reddit", url: "https://www.reddit.com/r/gaming/.rss" }
-];
-const NEWS_CACHE = "gamedir.news.v1";
-const NEWS_TTL = 15 * 60 * 1000;
+const FEED_SETS = {
+  ru: [
+    { name: "Игромания", url: "https://www.igromania.ru/rss/news.rss" },
+    { name: "3DNews", url: "https://3dnews.ru/news/rss" }
+  ],
+  en: [
+    { name: "Eurogamer", url: "https://www.eurogamer.net/feed/news" },
+    { name: "Rock Paper Shotgun", url: "https://www.rockpapershotgun.com/feed" },
+    { name: "Reddit", url: "https://www.reddit.com/r/gaming/.rss" }
+  ],
+  de: [
+    { name: "ComputerBase", url: "https://www.computerbase.de/rss/news.xml" },
+    { name: "Eurogamer", url: "https://www.eurogamer.net/feed/news" }
+  ],
+  fr: [
+    { name: "JeuxVideo.com", url: "https://www.jeuxvideo.com/rss/rss.xml" },
+    { name: "Eurogamer", url: "https://www.eurogamer.net/feed/news" }
+  ]
+};
+
+const REGION_LABELS = {
+  ru: "Россия", en: "США и Великобритания", de: "Германия", fr: "Франция"
+};
+const COUNTRY_REGION = {
+  RU: "ru", BY: "ru", KZ: "ru", UA: "ru",
+  DE: "de", AT: "de", CH: "de",
+  FR: "fr", BE: "fr", LU: "fr"
+};
 
 const newsFeatured = document.getElementById("newsFeatured");
 const newsList = document.getElementById("newsList");
 const newsError = document.getElementById("newsError");
 const newsTime = document.getElementById("newsTime");
-const hotTopics = document.getElementById("hotTopics");
+const newsFilters = document.getElementById("newsFilters");
+const regionSelect = document.getElementById("regionSelect");
+const regionNote = document.getElementById("regionNote");
+const reader = document.getElementById("reader");
+const readerContent = document.getElementById("readerContent");
+const newsLayout = document.querySelector(".news-layout");
+
+const ALLOWED_TAGS = new Set([
+  "P", "BR", "H2", "H3", "H4", "UL", "OL", "LI", "STRONG", "B", "EM", "I",
+  "A", "IMG", "BLOCKQUOTE", "FIGURE", "FIGCAPTION", "SPAN", "DIV"
+]);
 
 let news = [];
+let currentList = [];
 let newsSource = "all";
+let region = "en";
+let detected = false;
+
+function sanitize(html) {
+  const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+  doc.querySelectorAll("script,style,iframe,object,embed,form,input,button,svg,nav,footer").forEach((node) => node.remove());
+  doc.body.querySelectorAll("*").forEach((el) => {
+    if (!ALLOWED_TAGS.has(el.tagName)) {
+      el.replaceWith(...el.childNodes);
+      return;
+    }
+    [...el.attributes].forEach((attr) => {
+      const name = attr.name.toLowerCase();
+      if (name.startsWith("on") || ["style", "class", "id"].includes(name)) {
+        el.removeAttribute(attr.name);
+        return;
+      }
+      if ((name === "href" || name === "src") && !/^https?:\/\//i.test(attr.value)) {
+        el.removeAttribute(attr.name);
+      }
+    });
+    if (el.tagName === "A") {
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    }
+    if (el.tagName === "IMG") {
+      el.setAttribute("loading", "lazy");
+      el.removeAttribute("width");
+      el.removeAttribute("height");
+    }
+  });
+  return doc.body.innerHTML;
+}
 
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
@@ -22,50 +87,90 @@ function imageOrEmpty(item, className) {
     : `<div class="${className}" aria-hidden="true"></div>`;
 }
 
+function buildFilters() {
+  const sources = FEED_SETS[region].map((feed) => feed.name);
+  if (!sources.includes(newsSource)) newsSource = "all";
+  newsFilters.innerHTML = ["Все", ...sources].map((name, index) => {
+    const value = index === 0 ? "all" : name;
+    const active = value === newsSource;
+    return `<button class="chip${active ? " is-active" : ""}" type="button" data-source="${esc(value)}" aria-pressed="${active}">${esc(name)}</button>`;
+  }).join("");
+}
+
 function renderNews() {
-  const list = newsSource === "all" ? news : news.filter((item) => item.source === newsSource);
-  if (!list.length) {
+  currentList = newsSource === "all" ? news : news.filter((item) => item.source === newsSource);
+  if (!currentList.length) {
     newsFeatured.innerHTML = '<div class="loading">Для этого источника новостей пока нет материалов</div>';
     newsList.innerHTML = "";
     return;
   }
 
-  const [first, ...rest] = list;
+  const first = currentList[0];
   newsFeatured.innerHTML = `
     <div class="featured-media">${imageOrEmpty(first, "cover-empty")}</div>
     <div class="featured-body">
       <p class="meta">${clean(first.source)} · ${esc(formatDate(first.pubDate))}</p>
       <h2>${clean(first.title)}</h2>
-      <a class="cta" href="${esc(first.link)}" target="_blank" rel="noopener noreferrer">Читать новость</a>
+      <button class="cta" type="button" data-index="0">Читать здесь</button>
     </div>`;
   newsFeatured.classList.remove("reveal");
   void newsFeatured.offsetWidth;
   newsFeatured.classList.add("reveal");
 
-  newsList.innerHTML = rest.slice(0, 8).map((item, index) => `
+  newsList.innerHTML = currentList.slice(1, 9).map((item, index) => `
     <li class="news-item" style="--i:${Math.min(index, 6)}">
-      <a class="news-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">
+      <button class="news-link" type="button" data-index="${index + 1}">
         ${imageOrEmpty(item, "thumb-empty")}
-        <div>
-          <h3>${clean(item.title)}</h3>
-          <p class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</p>
-        </div>
-      </a>
+        <span>
+          <span class="news-title">${clean(item.title)}</span>
+          <span class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</span>
+        </span>
+      </button>
     </li>`).join("");
 }
 
-function renderHotTopics() {
-  const top = [...getTopics()].sort((a, b) => lastActivity(b) - lastActivity(a)).slice(0, 3);
-  hotTopics.innerHTML = top.length
-    ? top.map((topic) => `
-      <a class="hot-topic" href="forum.html?thread=${topic.id}">
-        ${clean(topic.title)}<span>${topic.replies.length}</span>
-      </a>`).join("")
-    : '<p class="hot-empty">Тем пока нет — станьте первым.</p>';
+function openReader(index) {
+  const item = currentList[index];
+  if (!item) return;
+  const text = sanitize(item.content || item.description || "");
+  readerContent.innerHTML = `
+    <p class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</p>
+    <h2>${clean(item.title)}</h2>
+    ${imageOrEmpty(item, "cover-empty")}
+    <div class="reader-text">${text || "<p>В ленте нет текста — откройте оригинал по ссылке ниже.</p>"}</div>
+    <a class="cta" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Открыть оригинал</a>`;
+  newsLayout.hidden = true;
+  newsFilters.hidden = true;
+  reader.hidden = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  reader.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
+function closeReader() {
+  reader.hidden = true;
+  newsLayout.hidden = false;
+  newsFilters.hidden = false;
+}
+
+async function detectRegion() {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const data = await (await fetch("https://ipwho.is/", { signal: controller.signal, cache: "no-store" })).json();
+    clearTimeout(timer);
+    if (data.country_code) return COUNTRY_REGION[data.country_code] || "en";
+  } catch {
+    /* определяем по языку браузера */
+  }
+  const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if (["ru", "uk", "be"].includes(lang)) return "ru";
+  if (lang === "de") return "de";
+  if (lang === "fr") return "fr";
+  return "en";
 }
 
 async function fetchFeed(feed) {
-  const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}&count=5`;
+  const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}&count=6`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
@@ -73,7 +178,17 @@ async function fetchFeed(feed) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (data.status !== "ok") throw new Error(data.message || "Плохой ответ ленты");
-    return (data.items || []).map((item) => ({ ...item, source: feed.name }));
+    return (data.items || []).map((item) => ({
+      title: item.title,
+      link: item.link,
+      pubDate: item.pubDate,
+      content: String(item.content || "").slice(0, 20000),
+      description: String(item.description || "").slice(0, 20000),
+      thumbnail: item.thumbnail || "",
+      image: item.image || "",
+      enclosure: item.enclosure ? { link: item.enclosure.link } : null,
+      source: feed.name
+    }));
   } finally {
     clearTimeout(timer);
   }
@@ -81,7 +196,7 @@ async function fetchFeed(feed) {
 
 async function fetchNews() {
   const items = [];
-  for (const feed of FEEDS) {
+  for (const feed of FEED_SETS[region]) {
     try {
       items.push(...await fetchFeed(feed));
     } catch {
@@ -93,15 +208,16 @@ async function fetchNews() {
 }
 
 async function loadNews(force = false) {
-  const cached = readJSON(NEWS_CACHE);
-  const fresh = cached && Date.now() - cached.savedAt < NEWS_TTL && cached.items?.length;
+  const key = `gamedir.news.v2::${region}`;
+  const cached = readJSON(key);
+  const fresh = cached && Date.now() - cached.savedAt < 15 * 60 * 1000 && cached.items?.length;
   if (fresh && !force) {
     news = cached.items;
   } else {
     newsFeatured.innerHTML = '<div class="loading">Подбираем актуальную новость…</div>';
     try {
       news = await fetchNews();
-      writeJSON(NEWS_CACHE, { savedAt: Date.now(), items: news });
+      writeJSON(key, { savedAt: Date.now(), items: news });
     } catch {
       newsError.hidden = false;
       newsTime.textContent = "Лента недоступна";
@@ -113,31 +229,61 @@ async function loadNews(force = false) {
 
   const seen = new Set();
   news = news.filter((item) => {
-    const key = item.title?.trim().toLowerCase();
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
+    const keyTitle = item.title?.trim().toLowerCase();
+    if (!keyTitle || seen.has(keyTitle)) return false;
+    seen.add(keyTitle);
     return true;
-  }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+  }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0, 12);
 
+  const count = FEED_SETS[region].length;
+  regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${count} ${pluralForm(count, "лента", "ленты", "лент")}`;
   newsError.hidden = true;
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
 }
 
-document.querySelectorAll(".chip[data-source]").forEach((button) => {
-  button.addEventListener("click", () => {
-    newsSource = button.dataset.source;
-    document.querySelectorAll(".chip[data-source]").forEach((chip) => {
-      const active = chip === button;
-      chip.classList.toggle("is-active", active);
-      chip.setAttribute("aria-pressed", String(active));
-    });
-    renderNews();
+newsFilters.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-source]");
+  if (!button) return;
+  newsSource = button.dataset.source;
+  newsFilters.querySelectorAll(".chip").forEach((chip) => {
+    const active = chip === button;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
   });
+  closeReader();
+  renderNews();
 });
 
+newsFeatured.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-index]");
+  if (button) openReader(Number(button.dataset.index));
+});
+
+newsList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-index]");
+  if (button) openReader(Number(button.dataset.index));
+});
+
+document.getElementById("readerBack").addEventListener("click", closeReader);
 document.getElementById("newsRetry").addEventListener("click", () => loadNews(true));
 
+regionSelect.addEventListener("change", async () => {
+  const choice = regionSelect.value;
+  region = choice === "auto" ? await detectRegion() : choice;
+  detected = choice !== "auto";
+  regionNote.textContent = detected ? `Источники: ${REGION_LABELS[region]}` : "Определяем регион…";
+  newsSource = "all";
+  closeReader();
+  buildFilters();
+  await loadNews(true);
+});
+
 setupCommon();
-renderHotTopics();
-loadNews();
+
+(async () => {
+  region = await detectRegion();
+  detected = true;
+  buildFilters();
+  await loadNews();
+})();
