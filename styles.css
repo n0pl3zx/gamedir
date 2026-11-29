@@ -12,54 +12,6 @@
   --width: 1120px;
 }
 
-.coded {
-  --bg: #0e1418;
-  --surface: #151e24;
-  --raised: #1d2930;
-  --line: rgba(237, 243, 247, 0.1);
-  --text: #edf3f7;
-  --secondary: #bcc8d0;
-  --muted: #94a2ac;
-  --accent: #6ea8ff;
-  --accent-ink: #071120;
-}
-
-.coded .eyebrow,
-.coded .brand span,
-.coded .region-note {
-  color: var(--accent);
-}
-
-.coded .news-featured {
-  border-left: 2px solid var(--accent);
-}
-
-.tab-button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--secondary);
-  font: inherit;
-  cursor: pointer;
-}
-
-.tab-button:hover,
-.tab-button.is-active {
-  color: var(--text);
-}
-
-.coded .brand.tab-button {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.coded-forum {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 48px 24px 64px;
-}
-
 *,
 *::before,
 *::after {

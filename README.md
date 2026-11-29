@@ -4,7 +4,6 @@
 
 - `index.html` — игровые новости (`https://n0pl3zx.github.io/gamedir/`)
 - `forum.html` — форум (`https://n0pl3zx.github.io/gamedir/forum.html`)
-- `security.html` — **Coded**, пентест и хакинг (`https://n0pl3zx.github.io/gamedir/security.html`)
 - `favicon.svg` — иконка во вкладке браузера
 - `common.js` — общие функции и хранилище
 - `news.js` — лента новостей
@@ -24,14 +23,10 @@
 - Франция — JeuxVideo.com, Eurogamer
 - Италия — Everyeye, Spaziogames
 - остальные — Eurogamer, Rock Paper Shotgun, Reddit r/gaming, GamesIndustry.biz, VGC
-- Coded (`security.html`) — Хакер и OpenNet для RU, BleepingComputer
-  и Schneier on Security для остальных
 
 Регион определяется автоматически по IP (`ipwho.is`, fallback — язык браузера),
 но на каждой странице его можно заменить вручную. По умолчанию включён общий
 режим «Все»: источники перемешаны, темы «Пентест» и «Хакинг» фильтруют ленту.
-Внутри Coded переключение `coded:news`, `coded:forum`, `coded:pentest` происходит
-на той же странице и не ведёт обратно в gamedir.
 
 Ленты читаются через `api.rss2json.com`. Текст новости показывается прямо на
 нашей странице в режиме чтения — переход на сайт-источник не обязателен.
