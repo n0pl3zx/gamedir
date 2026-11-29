@@ -41,7 +41,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-soft);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -116,7 +116,7 @@ main,
 }
 
 .brand span {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .site-nav {
@@ -501,7 +501,7 @@ h1 {
 }
 
 .news-link:hover .news-title {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .news-item .meta {
@@ -587,7 +587,7 @@ h1 {
 }
 
 .reader-text a {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .news-error {
@@ -777,7 +777,7 @@ h2 {
 }
 
 .thread-open:hover .thread-title {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .thread-meta {
