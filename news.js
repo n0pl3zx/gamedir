@@ -292,7 +292,7 @@ async function fetchNews() {
 }
 
 async function loadNews(force = false) {
-  const key = `gamedir.news.v5::${region}`;
+  const key = `gamedir.news.v6::${region}`;
   const cached = readJSON(key);
   const fresh = cached && Date.now() - cached.savedAt < 15 * 60 * 1000 && cached.items?.length;
   if (fresh && !force) {
@@ -314,8 +314,9 @@ async function loadNews(force = false) {
 
   const seen = new Set();
   news = news.filter((item) => {
-    if (!item.link || seen.has(item.link)) return false;
-    seen.add(item.link);
+    const key = `${item.source}|${item.link}`;
+    if (!item.link || seen.has(key)) return false;
+    seen.add(key);
     return true;
   }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
