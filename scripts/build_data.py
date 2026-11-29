@@ -99,10 +99,12 @@ def parse_feed(xml_bytes, source):
             name = local_name(child.tag)
             if name in fields:
                 continue
-            if name == "link" and (child.text or "").strip():
-                fields[name] = child.text.strip()
-            elif name == "link" and child.get("href"):
-                fields[name] = child.get("href")
+            if name == "link":
+                href = child.get("href")
+                if href:
+                    fields["link"] = href
+                elif not fields.get("link") and (child.text or "").strip():
+                    fields["link"] = child.text.strip()
             elif name in ("title", "description", "pubdate", "published", "updated", "date"):
                 fields[name] = node_text(child)
             elif child.tag in CONTENT_TAGS:
