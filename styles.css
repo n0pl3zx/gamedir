@@ -309,7 +309,7 @@ h1 {
 
 .news-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: 1fr;
   gap: 32px;
 }
 
@@ -384,6 +384,8 @@ h1 {
 }
 
 .news-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
   align-self: start;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -404,6 +406,11 @@ h1 {
   width: 100%;
   height: auto;
   background: var(--raised);
+}
+
+.news-featured .featured-media img {
+  height: 100%;
+  object-fit: cover;
 }
 
 .featured-body {
@@ -980,6 +987,15 @@ h2 {
   .lead {
     font-size: 16px;
     line-height: 24px;
+  }
+
+  .news-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .news-featured .featured-media img {
+    height: auto;
+    object-fit: initial;
   }
 
   .news-link {
