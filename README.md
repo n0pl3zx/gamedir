@@ -2,6 +2,8 @@
 
 Игровой сайт на HTML, CSS и ванильном JavaScript, без сборки.
 
+Создатели: n0pl3zx и независимый разработчик, чьё имя засекречено.
+
 - `index.html` — игровые новости (`https://n0pl3zx.github.io/gamedir/`)
 - `forum.html` — форум (`https://n0pl3zx.github.io/gamedir/forum.html`)
 - `favicon.svg` — иконка во вкладке браузера
