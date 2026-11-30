@@ -214,6 +214,38 @@ function setupHeroCanvas() {
   requestAnimationFrame(() => canvas.classList.add("is-ready"));
 }
 
+function setupLoader() {
+  const loader = document.getElementById("loader");
+  if (!loader) return;
+
+  document.body.classList.add("is-loading");
+  let pageLoaded = false;
+  let appReady = false;
+  let done = false;
+
+  const finish = () => {
+    if (done) return;
+    done = true;
+    loader.classList.add("is-hidden");
+    document.body.classList.remove("is-loading");
+    setTimeout(() => loader.remove(), 450);
+  };
+
+  window.addEventListener("load", () => {
+    pageLoaded = true;
+    if (appReady) finish();
+  }, { once: true });
+
+  document.addEventListener("appReady", () => {
+    appReady = true;
+    if (pageLoaded || document.readyState === "complete") finish();
+    else finish();
+  }, { once: true });
+
+  document.fonts.ready.then(() => {}).catch(() => {});
+  setTimeout(finish, 5000);
+}
+
 function setupCommon() {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -235,4 +267,5 @@ function setupCommon() {
   update();
   setupReveal();
   setupHeroCanvas();
+  setupLoader();
 }

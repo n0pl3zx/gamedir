@@ -301,6 +301,7 @@ async function loadNews(force = false) {
   renderNews();
   renderSources();
   renderUpdates();
+  document.dispatchEvent(new Event("appReady"));
 }
 
 newsFilters.addEventListener("click", (event) => {
