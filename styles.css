@@ -871,28 +871,6 @@ h1 {
   color: var(--accent-ink);
 }
 
-.cta-band {
-  padding: 64px 32px;
-  border-radius: 24px;
-  background: linear-gradient(120deg, rgba(255, 122, 102, 0.12), rgba(255, 122, 102, 0.02));
-  border: 1px solid var(--line);
-}
-
-.cta-band h2 {
-  margin-top: 12px;
-}
-
-.cta-band p:not(.eyebrow) {
-  max-width: 46ch;
-  color: var(--secondary);
-  font-size: 16px;
-  line-height: 26px;
-}
-
-.cta-band .cta {
-  margin-top: 24px;
-}
-
 .section-head {
   display: flex;
   align-items: center;
