@@ -226,11 +226,13 @@ function setupLoader() {
   let done = false;
 
   async function runSequence() {
+    const slash = mark.querySelector(".lm-slash");
     const letter = mark.querySelector(".lm-letter");
     const name = mark.querySelector(".lm-name");
     const target = document.querySelector(".brand");
 
     await sleep(500);
+    slash.classList.add("is-erased");
     letter.classList.add("is-erased");
     await sleep(250);
     const word = "gamedir";
@@ -261,7 +263,9 @@ function setupLoader() {
 
     const dx = targetRect.left + targetRect.width / 2 - (markRect.left + markRect.width / 2);
     const dy = targetRect.top + targetRect.height / 2 - (markRect.top + markRect.height / 2);
-    const scale = Math.max(0.4, Math.min(1.2, targetRect.width / Math.max(1, markRect.width)));
+    const targetFont = parseFloat(getComputedStyle(target).fontSize) || 19;
+    const markFont = parseFloat(getComputedStyle(mark).fontSize) || 40;
+    const scale = Math.max(0.35, Math.min(1.2, targetFont / markFont));
 
     try {
       await clone.animate(

@@ -95,7 +95,17 @@ body.is-loading {
 }
 
 .lm-slash {
+  display: inline-block;
+  max-width: 1em;
+  overflow: hidden;
   color: var(--accent);
+  transition: opacity 250ms ease, max-width 250ms ease, margin 250ms ease;
+}
+
+.lm-slash.is-erased {
+  opacity: 0;
+  max-width: 0;
+  margin: 0;
 }
 
 .lm-letter {
