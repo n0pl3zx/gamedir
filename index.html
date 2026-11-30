@@ -11,16 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Загрузка сайта">
-    <svg class="loader-logo" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--bg)"/>
-      <path d="M5 23 L10 9" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-      <text x="12" y="23" fill="var(--text)" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">G</text>
-    </svg>
-    <span class="loader-label">загрузка</span>
+    <span class="loader-mark" id="loaderMark" aria-label="gamedir">
+      <span class="lm-slash">/</span>
+      <span class="lm-letter">G</span>
+      <span class="lm-name"></span>
+      <span class="lm-tail">/</span>
+    </span>
   </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#news">К новостям</a>
@@ -165,7 +165,7 @@
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="common.js?v=24"></script>
+  <script src="common.js?v=26"></script>
   <script src="news.js?v=28"></script>
 </body>
 </html>

@@ -84,26 +84,56 @@ body.is-loading {
   visibility: hidden;
 }
 
-.loader-logo {
-  width: 72px;
-  height: 72px;
-  animation: logo-pop 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.loader-mark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--sans);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text);
 }
 
-.loader-label {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+.lm-slash {
+  color: var(--accent);
 }
 
-@keyframes logo-pop {
-  0%, 100% { opacity: 0.85; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1); }
+.lm-letter {
+  display: inline-block;
+  max-width: 1em;
+  overflow: hidden;
+  transition: opacity 250ms ease, max-width 250ms ease, margin 250ms ease;
+}
+
+.lm-letter.is-erased {
+  opacity: 0;
+  max-width: 0;
+  margin: 0;
+}
+
+.lm-name {
+  display: inline-block;
+  white-space: pre;
+}
+
+.lm-tail {
+  color: var(--accent);
+}
+
+.loader.is-fading {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.loader-fly {
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader-logo {
-    animation: none;
+  .lm-letter,
+  .loader,
+  .loader-fly {
+    transition-duration: 1ms !important;
   }
 }
 

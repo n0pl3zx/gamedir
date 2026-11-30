@@ -216,32 +216,77 @@ function setupHeroCanvas() {
 
 function setupLoader() {
   const loader = document.getElementById("loader");
-  if (!loader) return;
+  const mark = document.getElementById("loaderMark");
+  if (!loader || !mark) return;
 
   document.body.classList.add("is-loading");
-  let pageLoaded = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion ? 0 : ms));
   let appReady = false;
   let done = false;
 
-  const finish = () => {
+  async function runSequence() {
+    const letter = mark.querySelector(".lm-letter");
+    const name = mark.querySelector(".lm-name");
+    const target = document.querySelector(".brand");
+
+    await sleep(500);
+    letter.classList.add("is-erased");
+    await sleep(250);
+    const word = "gamedir";
+    name.textContent = "";
+    for (let i = 1; i <= word.length; i += 1) {
+      name.textContent = word.slice(0, i);
+      await sleep(80);
+    }
+    await sleep(250);
+
+    if (!target) {
+      loader.classList.add("is-hidden");
+      return;
+    }
+
+    const markRect = mark.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const clone = mark.cloneNode(true);
+    clone.className = "loader-mark loader-fly";
+    clone.style.position = "fixed";
+    clone.style.left = `${markRect.left}px`;
+    clone.style.top = `${markRect.top}px`;
+    clone.style.margin = "0";
+    clone.style.zIndex = "10000";
+    document.body.appendChild(clone);
+    mark.style.visibility = "hidden";
+    loader.classList.add("is-fading");
+
+    const dx = targetRect.left + targetRect.width / 2 - (markRect.left + markRect.width / 2);
+    const dy = targetRect.top + targetRect.height / 2 - (markRect.top + markRect.height / 2);
+    const scale = Math.max(0.4, Math.min(1.2, targetRect.width / Math.max(1, markRect.width)));
+
+    try {
+      await clone.animate(
+        [
+          { transform: "translate(0,0) scale(1)", opacity: 1 },
+          { transform: `translate(${dx}px,${dy}px) scale(${scale})`, opacity: 1 }
+        ],
+        { duration: reduceMotion ? 1 : 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      ).finished;
+    } catch { /* ignore */ }
+
+    clone.remove();
+    loader.classList.add("is-hidden");
+  }
+
+  async function finish() {
     if (done) return;
     done = true;
-    loader.classList.add("is-hidden");
+    await runSequence();
     document.body.classList.remove("is-loading");
-    setTimeout(() => loader.remove(), 450);
-  };
+    setTimeout(() => loader.remove(), 350);
+  }
 
-  window.addEventListener("load", () => {
-    pageLoaded = true;
-    if (appReady) finish();
-  }, { once: true });
-
-  document.addEventListener("appReady", () => {
-    appReady = true;
-    if (pageLoaded || document.readyState === "complete") finish();
-    else finish();
-  }, { once: true });
-
+  document.addEventListener("appReady", () => { appReady = true; finish(); }, { once: true });
+  window.addEventListener("load", () => { appReady = appReady || true; finish(); }, { once: true });
   document.fonts.ready.then(() => {}).catch(() => {});
   setTimeout(finish, 5000);
 }
