@@ -49,6 +49,11 @@ const footerSources = document.getElementById("footerSources");
 const sourceGrid = document.getElementById("sourceGrid");
 const sourceCount = document.getElementById("sourceCount");
 const topicGrid = document.getElementById("topicGrid");
+const sortRow = document.getElementById("sortRow");
+const infoBtn = document.getElementById("infoBtn");
+const updatesPanel = document.getElementById("updatesPanel");
+const updatesClose = document.getElementById("updatesClose");
+const updatesList = document.getElementById("updatesList");
 
 let news = [];
 let currentList = [];
@@ -61,6 +66,24 @@ let openArticle = null;
 let feedRegions = null;
 let feedDataPromise = null;
 let topic = "all";
+let sortMode = "new";
+let votes = readJSON("gamedir.votes.v1") || {};
+let feedGeneratedAt = null;
+
+function voteMarkup(item) {
+  const value = votes[item.link] || 0;
+  const key = esc(encodeURIComponent(item.link));
+  return `
+    <div class="vote" role="group" aria-label="Оценка новости">
+      <button class="vote-btn${value === 1 ? " is-active" : ""}" type="button" data-vote="1" data-key="${key}" aria-label="Плюс" aria-pressed="${value === 1}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+      <span class="vote-score">${value}</span>
+      <button class="vote-btn${value === -1 ? " is-active" : ""}" type="button" data-vote="-1" data-key="${key}" aria-label="Минус" aria-pressed="${value === -1}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>`;
+}
 
 async function renderSources() {
   const regions = await loadFeedData();
@@ -99,8 +122,13 @@ function renderNews() {
   currentList = news.filter((item) => {
     if (newsSource !== "all" && item.source !== newsSource) return false;
     if (topic !== "all" && !item.title.toLocaleLowerCase("ru").includes(topic.toLocaleLowerCase("ru"))) return false;
+    if (sortMode === "voted" && !votes[item.link]) return false;
     return true;
   });
+  if (sortMode === "top") {
+    currentList = [...currentList].sort((a, b) =>
+      (votes[b.link] || 0) - (votes[a.link] || 0) || new Date(b.pubDate) - new Date(a.pubDate));
+  }
   if (!currentList.length) {
     newsFeatured.innerHTML = '<div class="loading">По этому фильтру пока нет материалов</div>';
     newsList.innerHTML = "";
@@ -114,6 +142,7 @@ function renderNews() {
       <p class="meta">${clean(first.source)} · ${esc(formatDate(first.pubDate))}</p>
       <h2>${clean(first.title)}</h2>
       <button class="cta" type="button" data-index="0">Читать здесь</button>
+      ${voteMarkup(first)}
     </div>`;
   newsFeatured.classList.remove("reveal");
   void newsFeatured.offsetWidth;
@@ -128,6 +157,7 @@ function renderNews() {
           <span class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</span>
         </span>
       </button>
+      ${voteMarkup(item)}
     </li>`).join("");
 }
 
@@ -137,6 +167,7 @@ function loadFeedData() {
       .then((response) => response.ok ? response.json() : { regions: {} })
       .then((data) => {
         feedRegions = data.regions || {};
+        feedGeneratedAt = data.generatedAt || null;
         return feedRegions;
       })
       .catch(() => ({}));
@@ -269,6 +300,7 @@ async function loadNews(force = false) {
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
   renderSources();
+  renderUpdates();
 }
 
 newsFilters.addEventListener("click", (event) => {
@@ -282,6 +314,50 @@ newsFilters.addEventListener("click", (event) => {
   });
   closeReader();
   renderNews();
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-vote]");
+  if (!button) return;
+  const link = decodeURIComponent(button.dataset.key);
+  const direction = Number(button.dataset.vote);
+  if (votes[link] === direction) delete votes[link];
+  else votes[link] = direction;
+  writeJSON("gamedir.votes.v1", votes);
+  renderNews();
+});
+
+sortRow.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-sort]");
+  if (!button) return;
+  sortMode = button.dataset.sort;
+  sortRow.querySelectorAll(".sort-chip").forEach((chip) => {
+    const active = chip === button;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+  renderNews();
+});
+
+function renderUpdates() {
+  const entries = [
+    [feedGeneratedAt ? formatDate(feedGeneratedAt) : "Сегодня", "Ленты обновлены автоматически: исходники и полные тексты статей пересобраны."],
+    ["30 ноя 2026", "Добавлены разделы «Источники», «Как это работает» и «Темы»."],
+    ["30 ноя 2026", "Появилась сортировка ленты и голосование за материалы."]
+  ];
+  updatesList.innerHTML = entries.map(([date, text]) => `
+    <li><span class="update-date">${esc(date)}</span><span class="update-text">${esc(text)}</span></li>`).join("");
+}
+
+function setUpdates(open) {
+  updatesPanel.hidden = !open;
+  infoBtn.setAttribute("aria-expanded", String(open));
+}
+
+infoBtn.addEventListener("click", () => setUpdates(updatesPanel.hidden));
+updatesClose.addEventListener("click", () => setUpdates(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !updatesPanel.hidden) setUpdates(false);
 });
 
 topicGrid.addEventListener("click", (event) => {
