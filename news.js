@@ -46,6 +46,9 @@ const reader = document.getElementById("reader");
 const readerContent = document.getElementById("readerContent");
 const newsLayout = document.querySelector(".news-layout");
 const footerSources = document.getElementById("footerSources");
+const sourceGrid = document.getElementById("sourceGrid");
+const sourceCount = document.getElementById("sourceCount");
+const topicGrid = document.getElementById("topicGrid");
 
 let news = [];
 let currentList = [];
@@ -57,6 +60,20 @@ let articlesPromise = null;
 let openArticle = null;
 let feedRegions = null;
 let feedDataPromise = null;
+let topic = "all";
+
+async function renderSources() {
+  const regions = await loadFeedData();
+  const items = regions[region] || [];
+  const counts = new Map();
+  items.forEach((item) => counts.set(item.source, (counts.get(item.source) || 0) + 1));
+  sourceGrid.innerHTML = [...counts].sort((a, b) => b[1] - a[1]).map(([name, count]) => `
+    <div class="source-card">
+      <span class="source-name">${esc(name)}</span>
+      <span class="source-count">${count} ${pluralForm(count, "материал", "материала", "материалов")}</span>
+    </div>`).join("");
+  sourceCount.textContent = String(counts.size);
+}
 
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
@@ -79,9 +96,13 @@ function buildFilters() {
 }
 
 function renderNews() {
-  currentList = newsSource === "all" ? news : news.filter((item) => item.source === newsSource);
+  currentList = news.filter((item) => {
+    if (newsSource !== "all" && item.source !== newsSource) return false;
+    if (topic !== "all" && !item.title.toLocaleLowerCase("ru").includes(topic.toLocaleLowerCase("ru"))) return false;
+    return true;
+  });
   if (!currentList.length) {
-    newsFeatured.innerHTML = '<div class="loading">Для этого источника новостей пока нет материалов</div>';
+    newsFeatured.innerHTML = '<div class="loading">По этому фильтру пока нет материалов</div>';
     newsList.innerHTML = "";
     return;
   }
@@ -247,6 +268,7 @@ async function loadNews(force = false) {
   newsError.hidden = true;
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
+  renderSources();
 }
 
 newsFilters.addEventListener("click", (event) => {
@@ -260,6 +282,19 @@ newsFilters.addEventListener("click", (event) => {
   });
   closeReader();
   renderNews();
+});
+
+topicGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-topic]");
+  if (!button) return;
+  topic = button.dataset.topic;
+  topicGrid.querySelectorAll(".topic-chip").forEach((chip) => {
+    const active = chip === button;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+  renderNews();
+  document.getElementById("news").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 newsFeatured.addEventListener("click", (event) => {
@@ -285,6 +320,7 @@ regionSelect.addEventListener("change", async () => {
   closeReader();
   await loadNews(true);
   buildFilters();
+  renderSources();
 });
 
 setupCommon();
@@ -296,4 +332,5 @@ loadFullTexts();
   detected = true;
   await loadNews();
   buildFilters();
+  renderSources();
 })();

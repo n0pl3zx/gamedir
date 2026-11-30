@@ -604,10 +604,119 @@ h1 {
   color: var(--secondary);
 }
 
+.section,
 .forum,
 .about {
   padding: 64px 0;
   border-top: 1px solid var(--line);
+}
+
+.source-grid,
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.source-card,
+.step {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.source-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.source-count {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-num {
+  display: block;
+  color: var(--accent-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.step h3 {
+  margin: 12px 0 8px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.step p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.topic-chip {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.topic-chip:hover {
+  color: var(--text);
+  border-color: var(--accent-soft);
+}
+
+.topic-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.cta-band {
+  padding: 64px 32px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, rgba(255, 122, 102, 0.12), rgba(255, 122, 102, 0.02));
+  border: 1px solid var(--line);
+}
+
+.cta-band h2 {
+  margin-top: 12px;
+}
+
+.cta-band p:not(.eyebrow) {
+  max-width: 46ch;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.cta-band .cta {
+  margin-top: 24px;
 }
 
 .section-head {
