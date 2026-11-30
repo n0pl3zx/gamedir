@@ -32,31 +32,9 @@ html {
 }
 
 html::-webkit-scrollbar {
+  display: none;
   width: 0;
   height: 0;
-}
-
-html.scrollbar-visible {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
-}
-
-html.scrollbar-visible::-webkit-scrollbar {
-  width: 8px;
-}
-
-html.scrollbar-visible::-webkit-scrollbar-thumb {
-  border-radius: 4px;
-  background: rgb(255 255 255 / 0.3);
-}
-
-.scroll-zone {
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 11;
-  width: 14px;
-  height: 100vh;
 }
 
 body {

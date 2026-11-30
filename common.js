@@ -214,18 +214,23 @@ function setupHeroCanvas() {
   requestAnimationFrame(() => canvas.classList.add("is-ready"));
 }
 
-function setupScrollZone() {
-  const zone = document.getElementById("scrollZone");
-  if (!zone) return;
-  const root = document.documentElement;
-  zone.addEventListener("mouseenter", () => root.classList.add("scrollbar-visible"));
-  zone.addEventListener("mouseleave", () => root.classList.remove("scrollbar-visible"));
-}
-
 function setupLoader() {
   const loader = document.getElementById("loader");
   const mark = document.getElementById("loaderMark");
   if (!loader || !mark) return;
+
+  const SESSION_KEY = "gamedir.loader.shown";
+  let alreadyShown = false;
+  try {
+    alreadyShown = sessionStorage.getItem(SESSION_KEY) === "1";
+    if (!alreadyShown) sessionStorage.setItem(SESSION_KEY, "1");
+  } catch { /* приватный режим */ }
+
+  if (alreadyShown) {
+    loader.classList.add("is-hidden");
+    loader.remove();
+    return;
+  }
 
   document.body.classList.add("is-loading");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -323,6 +328,5 @@ function setupCommon() {
   update();
   setupReveal();
   setupHeroCanvas();
-  setupScrollZone();
   setupLoader();
 }
