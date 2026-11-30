@@ -214,6 +214,14 @@ function setupHeroCanvas() {
   requestAnimationFrame(() => canvas.classList.add("is-ready"));
 }
 
+function setupScrollZone() {
+  const zone = document.getElementById("scrollZone");
+  if (!zone) return;
+  const root = document.documentElement;
+  zone.addEventListener("mouseenter", () => root.classList.add("scrollbar-visible"));
+  zone.addEventListener("mouseleave", () => root.classList.remove("scrollbar-visible"));
+}
+
 function setupLoader() {
   const loader = document.getElementById("loader");
   const mark = document.getElementById("loaderMark");
@@ -261,11 +269,9 @@ function setupLoader() {
     mark.style.visibility = "hidden";
     loader.classList.add("is-fading");
 
-    const dx = targetRect.left + targetRect.width / 2 - (markRect.left + markRect.width / 2);
-    const dy = targetRect.top + targetRect.height / 2 - (markRect.top + markRect.height / 2);
-    const targetFont = parseFloat(getComputedStyle(target).fontSize) || 19;
-    const markFont = parseFloat(getComputedStyle(mark).fontSize) || 40;
-    const scale = Math.max(0.35, Math.min(1.2, targetFont / markFont));
+    const dx = targetRect.left - markRect.left;
+    const dy = targetRect.top - markRect.top;
+    const scale = Math.max(0.4, Math.min(1.5, targetRect.height / Math.max(1, markRect.height)));
 
     try {
       await clone.animate(
@@ -277,6 +283,7 @@ function setupLoader() {
       ).finished;
     } catch { /* ignore */ }
 
+    document.body.classList.remove("is-loading");
     clone.remove();
     loader.classList.add("is-hidden");
   }
@@ -316,5 +323,6 @@ function setupCommon() {
   update();
   setupReveal();
   setupHeroCanvas();
+  setupScrollZone();
   setupLoader();
 }

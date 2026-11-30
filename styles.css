@@ -25,9 +25,38 @@
 }
 
 html {
+  scrollbar-width: none;
   scroll-behavior: smooth;
   scroll-padding-top: 32px;
   color-scheme: dark;
+}
+
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html.scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+html.scrollbar-visible::-webkit-scrollbar {
+  width: 8px;
+}
+
+html.scrollbar-visible::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.scroll-zone {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 11;
+  width: 14px;
+  height: 100vh;
 }
 
 body {
@@ -66,6 +95,14 @@ body.is-loading {
   overflow: hidden;
 }
 
+body.is-loading .brand {
+  opacity: 0;
+}
+
+.brand {
+  transition: opacity 300ms ease;
+}
+
 .loader {
   position: fixed;
   inset: 0;
@@ -96,29 +133,24 @@ body.is-loading {
 
 .lm-slash {
   display: inline-block;
-  max-width: 1em;
-  overflow: hidden;
   color: var(--accent);
-  transition: opacity 250ms ease, max-width 250ms ease, margin 250ms ease;
+  transition: opacity 250ms ease, margin 250ms ease;
 }
 
 .lm-slash.is-erased {
   opacity: 0;
-  max-width: 0;
-  margin: 0;
+  margin-right: -0.5em;
 }
 
 .lm-letter {
   display: inline-block;
-  max-width: 1em;
-  overflow: hidden;
-  transition: opacity 250ms ease, max-width 250ms ease, margin 250ms ease;
+  line-height: 1;
+  transition: opacity 250ms ease, margin 250ms ease;
 }
 
 .lm-letter.is-erased {
   opacity: 0;
-  max-width: 0;
-  margin: 0;
+  margin-right: -0.55em;
 }
 
 .lm-name {
