@@ -880,16 +880,14 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
-.source-grid,
-.step-grid {
+.source-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 8px;
   margin-top: 24px;
 }
 
-.source-card,
-.step {
+.source-card {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -911,28 +909,6 @@ h1 {
   color: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-
-.step-num {
-  display: block;
-  color: var(--accent-soft);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-.step h3 {
-  margin: 12px 0 8px;
-  font-family: var(--display);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.step p {
-  margin: 0;
-  color: var(--secondary);
-  font-size: 14px;
-  line-height: 22px;
 }
 
 .topic-grid {
