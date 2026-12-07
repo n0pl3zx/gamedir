@@ -49,6 +49,8 @@ const footerSources = document.getElementById("footerSources");
 const sourceGrid = document.getElementById("sourceGrid");
 const sourceCount = document.getElementById("sourceCount");
 const topicGrid = document.getElementById("topicGrid");
+const friendList = document.getElementById("friendList");
+const profileSources = document.getElementById("profileSources");
 const sortRow = document.getElementById("sortRow");
 const infoBtn = document.getElementById("infoBtn");
 const updatesPanel = document.getElementById("updatesPanel");
@@ -96,6 +98,16 @@ async function renderSources() {
       <span class="source-count">${count} ${pluralForm(count, "материал", "материала", "материалов")}</span>
     </div>`).join("");
   sourceCount.textContent = String(counts.size);
+}
+
+function renderWidgets() {
+  const list = feedRegions?.[region] || [];
+  const counts = new Map();
+  list.forEach((item) => counts.set(item.source, (counts.get(item.source) || 0) + 1));
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  friendList.innerHTML = top.map(([name, count]) => `
+    <li><span class="friend-avatar">${esc(name[0] || "?")}</span><span>${esc(name)} · ${count}</span></li>`).join("");
+  profileSources.textContent = `Новостей: ${list.length} · Источников: ${counts.size}`;
 }
 
 function imageOrEmpty(item, className) {
@@ -300,6 +312,7 @@ async function loadNews(force = false) {
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
   renderSources();
+  renderWidgets();
   renderUpdates();
   document.dispatchEvent(new Event("appReady"));
 }
@@ -398,6 +411,7 @@ regionSelect.addEventListener("change", async () => {
   await loadNews(true);
   buildFilters();
   renderSources();
+  renderWidgets();
 });
 
 setupCommon();
@@ -410,4 +424,5 @@ loadFullTexts();
   await loadNews();
   buildFilters();
   renderSources();
+  renderWidgets();
 })();
