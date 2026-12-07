@@ -311,7 +311,7 @@ async function loadNews(force = false) {
   newsError.hidden = true;
   newsTime.textContent = `Обновлено ${timeFmt.format(new Date())}`;
   renderNews();
-  renderSources();
+  await renderSources();
   renderWidgets();
   renderUpdates();
   document.dispatchEvent(new Event("appReady"));
@@ -410,7 +410,7 @@ regionSelect.addEventListener("change", async () => {
   closeReader();
   await loadNews(true);
   buildFilters();
-  renderSources();
+  await renderSources();
   renderWidgets();
 });
 
@@ -423,6 +423,6 @@ loadFullTexts();
   detected = true;
   await loadNews();
   buildFilters();
-  renderSources();
+  await renderSources();
   renderWidgets();
 })();
