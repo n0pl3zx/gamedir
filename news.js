@@ -114,7 +114,7 @@ function renderWidgets() {
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
   return url
-    ? `<img src="${esc(url)}" alt="" loading="lazy" width="640" height="360">`
+    ? `<img src="${esc(url)}" alt="" loading="lazy">`
     : `<div class="${className}" aria-hidden="true"></div>`;
 }
 
@@ -340,6 +340,8 @@ document.addEventListener("click", (event) => {
   else votes[link] = direction;
   writeJSON("gamedir.votes.v1", votes);
   renderNews();
+  const fresh = document.querySelector(`[data-key="${button.dataset.key}"]`);
+  fresh?.closest(".vote")?.querySelector(".vote-score")?.classList.add("is-bump");
 });
 
 sortRow.addEventListener("click", (event) => {
