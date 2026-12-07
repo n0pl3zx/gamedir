@@ -2052,6 +2052,12 @@ html[data-theme="modern"] h2 {
   text-shadow: none;
 }
 
+@media (max-width: 960px) {
+  html[data-theme="modern"] .myspace-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
