@@ -15,7 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=50">
+  <link rel="stylesheet" href="theme-retro.css?v=1">
+  <link rel="stylesheet" href="theme-modern.css?v=1">
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Загрузка сайта">
@@ -41,7 +43,7 @@
         <span class="visually-hidden">Тема сайта</span>
         <select id="themeSelect">
           <option value="retro">Ретро · MySpace</option>
-          <option value="modern">Современная</option>
+          <option value="modern">Современная · Reddit</option>
         </select>
       </label>
       <button class="info-btn" id="infoBtn" type="button" aria-label="Обновления сайта" aria-expanded="false" aria-controls="updatesPanel">
@@ -111,16 +113,16 @@
             </div>
           </nav>
           <section class="widget" aria-labelledby="profile-title">
-            <h2 id="profile-title">Профиль</h2>
+            <h2 id="profile-title"><span class="label-retro">Профиль</span><span class="label-modern">О сообществе</span></h2>
             <div class="widget-body profile-card">
               <span class="profile-avatar" aria-hidden="true">g</span>
               <strong class="profile-name">gamedir</strong>
-              <span class="profile-status">● online</span>
+              <span class="profile-status"><span class="label-retro">● online</span><span class="label-modern">онлайн</span></span>
               <p class="profile-line" id="profileSources"></p>
             </div>
           </section>
           <section class="widget" aria-labelledby="about-me-title">
-            <h2 id="about-me-title">О себе</h2>
+            <h2 id="about-me-title"><span class="label-retro">О себе</span><span class="label-modern">О сайте</span></h2>
             <div class="widget-body">
               <p>Игровые новости из открытых лент и место для своего мнения.</p>
             </div>
@@ -140,16 +142,16 @@
 
         <aside class="ms-column">
           <section class="widget" aria-labelledby="friends-title">
-            <h2 id="friends-title">Топ-друзья</h2>
+            <h2 id="friends-title"><span class="label-retro">Топ-друзья</span><span class="label-modern">Источники</span></h2>
             <div class="widget-body">
               <ul class="friend-list" id="friendList"></ul>
             </div>
           </section>
           <section class="widget" aria-labelledby="guestbook-title">
-            <h2 id="guestbook-title">Гостевая книга</h2>
+            <h2 id="guestbook-title"><span class="label-retro">Гостевая книга</span><span class="label-modern">Обсуждение</span></h2>
             <div class="widget-body">
               <p>Оставь своё мнение о новостях на форуме.</p>
-              <a href="forum.html">Подписать запись →</a>
+              <a href="forum.html"><span class="label-retro">Подписать запись →</span><span class="label-modern">Перейти на форум</span></a>
             </div>
           </section>
         </aside>
@@ -204,6 +206,6 @@
   </footer>
 
   <script src="common.js?v=31"></script>
-  <script src="news.js?v=30"></script>
+  <script src="news.js?v=31"></script>
 </body>
 </html>

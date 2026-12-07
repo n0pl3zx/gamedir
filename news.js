@@ -94,6 +94,7 @@ async function renderSources() {
   items.forEach((item) => counts.set(item.source, (counts.get(item.source) || 0) + 1));
   sourceGrid.innerHTML = [...counts].sort((a, b) => b[1] - a[1]).map(([name, count]) => `
     <div class="source-card">
+      <span class="source-avatar" aria-hidden="true">${esc(name[0] || "?")}</span>
       <span class="source-name">${esc(name)}</span>
       <span class="source-count">${count} ${pluralForm(count, "материал", "материала", "материалов")}</span>
     </div>`).join("");
