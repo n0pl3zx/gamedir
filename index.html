@@ -4,20 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Gamedir — игровые новости и форум. Лента обновляется из интернета, обсуждения на отдельной странице.">
-  <meta name="theme-color" content="#14161a">
+  <meta name="theme-color" content="#101110">
   <title>Gamedir — новости игр</title>
-  <script>
-    document.documentElement.classList.add("js");
-    try { document.documentElement.dataset.theme = localStorage.getItem("gamedir.theme") || "retro"; }
-    catch { document.documentElement.dataset.theme = "retro"; }
-  </script>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=50">
-  <link rel="stylesheet" href="theme-retro.css?v=1">
-  <link rel="stylesheet" href="theme-modern.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=51">
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Загрузка сайта">
@@ -39,13 +33,6 @@
       <a href="#about">О проекте</a>
     </nav>
     <div class="header-tools">
-      <label class="theme-picker">
-        <span class="visually-hidden">Тема сайта</span>
-        <select id="themeSelect">
-          <option value="retro">Ретро · MySpace</option>
-          <option value="modern">Современная · Reddit</option>
-        </select>
-      </label>
       <button class="info-btn" id="infoBtn" type="button" aria-label="Обновления сайта" aria-expanded="false" aria-controls="updatesPanel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
       </button>
@@ -65,71 +52,62 @@
 
   <main id="top">
     <section class="news" id="news" aria-labelledby="page-title">
-      <div class="hero-shell">
-        <div class="hero-inner">
-          <div class="news-intro rise" style="--delay:0ms">
-            <p class="eyebrow">Игровой клуб · лента онлайн</p>
-            <h1 id="page-title">Новости <span>игр</span></h1>
-            <p class="lead">
-              Надёжный источник игровых новостей из открытых лент вашего региона —
-              и место, где можно поделиться своим мнением на <a href="forum.html">форуме</a>.
-            </p>
-          </div>
-          <div class="news-region rise" style="--delay:80ms">
-            <label class="select-wrap">
-              <span class="visually-hidden">Регион источников новостей</span>
-              <select id="regionSelect">
-                <option value="auto">Авто (по IP)</option>
-                <option value="ru">Россия</option>
-                <option value="en">США и Великобритания</option>
-                <option value="de">Германия</option>
-                <option value="fr">Франция</option>
-                <option value="it">Италия</option>
-                <option value="xx">Другие страны</option>
-              </select>
-            </label>
-            <span class="region-note" id="regionNote">Определяем регион…</span>
-          </div>
-          <div class="news-filters rise" id="newsFilters" role="group" aria-label="Источник новостей" style="--delay:160ms"></div>
-          <div class="sort-row rise" id="sortRow" role="group" aria-label="Сортировка ленты" style="--delay:240ms">
-            <button class="sort-chip is-active" type="button" data-sort="new" aria-pressed="true">Новое</button>
-            <button class="sort-chip" type="button" data-sort="top" aria-pressed="false">Топ</button>
-            <button class="sort-chip" type="button" data-sort="voted" aria-pressed="false">Голосованные</button>
-          </div>
+      <div class="masthead">
+        <div class="masthead-copy rise" style="--delay:0ms">
+          <p class="eyebrow">Игровой клуб · лента онлайн</p>
+          <h1 id="page-title">Новости <span>игр</span></h1>
+          <p class="lead">
+            Надёжный источник игровых новостей из открытых лент вашего региона —
+            и место, где можно поделиться своим мнением на <a href="forum.html">форуме</a>.
+          </p>
+        </div>
+        <div class="region-box rise" style="--delay:80ms">
+          <span class="box-label">Регион ленты</span>
+          <label class="select-wrap">
+            <span class="visually-hidden">Регион источников новостей</span>
+            <select id="regionSelect">
+              <option value="auto">Авто (по IP)</option>
+              <option value="ru">Россия</option>
+              <option value="en">США и Великобритания</option>
+              <option value="de">Германия</option>
+              <option value="fr">Франция</option>
+              <option value="it">Италия</option>
+              <option value="xx">Другие страны</option>
+            </select>
+          </label>
+          <span class="region-note" id="regionNote">Определяем регион…</span>
         </div>
       </div>
 
-      <div class="myspace-layout">
-        <aside class="ms-column">
-          <nav class="widget modern-only" aria-labelledby="menu-title">
-            <h2 id="menu-title">Меню</h2>
-            <div class="widget-body">
-              <ul class="side-nav">
-                <li><a href="index.html" aria-current="page">Лента</a></li>
-                <li><a href="forum.html">Форум</a></li>
-                <li><a href="#sources">Источники</a></li>
-                <li><a href="#about">О проекте</a></li>
-              </ul>
-            </div>
-          </nav>
-          <section class="widget" aria-labelledby="profile-title">
-            <h2 id="profile-title"><span class="label-retro">Профиль</span><span class="label-modern">О сообществе</span></h2>
-            <div class="widget-body profile-card">
-              <span class="profile-avatar" aria-hidden="true">g</span>
-              <strong class="profile-name">gamedir</strong>
-              <span class="profile-status"><span class="label-retro">● online</span><span class="label-modern">онлайн</span></span>
-              <p class="profile-line" id="profileSources"></p>
+      <div class="feed-controls rise" style="--delay:160ms">
+        <div class="news-filters" id="newsFilters" role="group" aria-label="Источник новостей"></div>
+        <div class="sort-row" id="sortRow" role="group" aria-label="Сортировка ленты">
+          <button class="sort-chip is-active" type="button" data-sort="new" aria-pressed="true">Новое</button>
+          <button class="sort-chip" type="button" data-sort="top" aria-pressed="false">Топ</button>
+          <button class="sort-chip" type="button" data-sort="voted" aria-pressed="false">Голосованные</button>
+        </div>
+      </div>
+
+      <div class="feed-layout">
+        <aside class="rail">
+          <section class="panel" aria-labelledby="profile-title">
+            <h2 id="profile-title">Профиль</h2>
+            <div class="panel-body player-card">
+              <span class="player-avatar" aria-hidden="true">g</span>
+              <strong class="player-name">gamedir</strong>
+              <span class="player-status">онлайн</span>
+              <p class="player-line" id="profileSources"></p>
             </div>
           </section>
-          <section class="widget" aria-labelledby="about-me-title">
-            <h2 id="about-me-title"><span class="label-retro">О себе</span><span class="label-modern">О сайте</span></h2>
-            <div class="widget-body">
+          <section class="panel" aria-labelledby="about-me-title">
+            <h2 id="about-me-title">О себе</h2>
+            <div class="panel-body">
               <p>Игровые новости из открытых лент и место для своего мнения.</p>
             </div>
           </section>
         </aside>
 
-        <div class="ms-main">
+        <div class="feed-main">
           <div class="news-layout">
             <div class="news-primary">
               <article class="news-featured" id="newsFeatured" aria-busy="true">
@@ -140,22 +118,23 @@
           </div>
         </div>
 
-        <aside class="ms-column">
-          <section class="widget" aria-labelledby="friends-title">
-            <h2 id="friends-title"><span class="label-retro">Топ-друзья</span><span class="label-modern">Источники</span></h2>
-            <div class="widget-body">
+        <aside class="rail">
+          <section class="panel" aria-labelledby="friends-title">
+            <h2 id="friends-title">Источники</h2>
+            <div class="panel-body">
               <ul class="friend-list" id="friendList"></ul>
             </div>
           </section>
-          <section class="widget" aria-labelledby="guestbook-title">
-            <h2 id="guestbook-title"><span class="label-retro">Гостевая книга</span><span class="label-modern">Обсуждение</span></h2>
-            <div class="widget-body">
+          <section class="panel" aria-labelledby="guestbook-title">
+            <h2 id="guestbook-title">Обсуждение</h2>
+            <div class="panel-body">
               <p>Оставь своё мнение о новостях на форуме.</p>
-              <a href="forum.html"><span class="label-retro">Подписать запись →</span><span class="label-modern">Перейти на форум</span></a>
+              <a class="panel-link" href="forum.html">Перейти на форум →</a>
             </div>
           </section>
         </aside>
       </div>
+
       <article class="reader" id="reader" hidden>
         <button class="back" id="readerBack" type="button">← Все новости</button>
         <div id="readerContent"></div>
@@ -205,7 +184,7 @@
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="common.js?v=31"></script>
-  <script src="news.js?v=31"></script>
+  <script src="common.js?v=32"></script>
+  <script src="news.js?v=32"></script>
 </body>
 </html>

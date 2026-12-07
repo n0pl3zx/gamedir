@@ -188,18 +188,6 @@ function setupReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
-function setupTheme() {
-  const select = document.getElementById("themeSelect");
-  if (!select) return;
-  const saved = document.documentElement.dataset.theme || "retro";
-  select.value = saved;
-  select.addEventListener("change", () => {
-    const theme = select.value;
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("gamedir.theme", theme); } catch { /* приватный режим */ }
-  });
-}
-
 function setupLoader() {
   const loader = document.getElementById("loader");
   const mark = document.getElementById("loaderMark");
@@ -313,6 +301,5 @@ function setupCommon() {
   }, { passive: true });
   update();
   setupReveal();
-  setupTheme();
   setupLoader();
 }
