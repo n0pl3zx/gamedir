@@ -1572,6 +1572,42 @@ html[data-theme="modern"] body {
   background: var(--bg);
 }
 
+html[data-theme="modern"] .myspace-layout {
+  display: block;
+  margin-bottom: 0;
+}
+
+html[data-theme="modern"] .ms-column {
+  display: none;
+}
+
+html[data-theme="modern"] .ms-main {
+  width: 100%;
+}
+
+html[data-theme="modern"] .news,
+html[data-theme="modern"] .section,
+html[data-theme="modern"] .about {
+  padding: 72px 0;
+}
+
+html[data-theme="modern"] .news-item {
+  padding: 20px;
+  border-radius: 12px;
+}
+
+html[data-theme="modern"] .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+
+html[data-theme="modern"] h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
 html[data-theme="modern"] .site-header,
 html[data-theme="modern"] .hero-shell,
 html[data-theme="modern"] .widget,
