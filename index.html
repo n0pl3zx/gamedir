@@ -6,12 +6,16 @@
   <meta name="description" content="Gamedir — игровые новости и форум. Лента обновляется из интернета, обсуждения на отдельной странице.">
   <meta name="theme-color" content="#14161a">
   <title>Gamedir — новости игр</title>
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try { document.documentElement.dataset.theme = localStorage.getItem("gamedir.theme") || "retro"; }
+    catch { document.documentElement.dataset.theme = "retro"; }
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=45">
+  <link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Загрузка сайта">
@@ -33,6 +37,13 @@
       <a href="#about">О проекте</a>
     </nav>
     <div class="header-tools">
+      <label class="theme-picker">
+        <span class="visually-hidden">Тема сайта</span>
+        <select id="themeSelect">
+          <option value="retro">Ретро · MySpace</option>
+          <option value="modern">Современная</option>
+        </select>
+      </label>
       <button class="info-btn" id="infoBtn" type="button" aria-label="Обновления сайта" aria-expanded="false" aria-controls="updatesPanel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
       </button>
@@ -181,7 +192,7 @@
     <span>© <span id="year">2026</span></span>
   </footer>
 
-  <script src="common.js?v=30"></script>
+  <script src="common.js?v=31"></script>
   <script src="news.js?v=30"></script>
 </body>
 </html>
