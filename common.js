@@ -281,6 +281,47 @@ function setupLoader() {
   setTimeout(finish, 5000);
 }
 
+function setupScheme() {
+  const button = document.getElementById("schemeBtn");
+  if (!button) return;
+  const sync = (scheme) => {
+    const dark = scheme === "dark";
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Светлая тема" : "Тёмная тема");
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#101110" : "#f3f3ef");
+  };
+  sync(document.documentElement.dataset.scheme || "light");
+  button.addEventListener("click", () => {
+    const next = document.documentElement.dataset.scheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.scheme = next;
+    try { localStorage.setItem("gamedir.scheme", next); } catch { /* приватный режим */ }
+    sync(next);
+  });
+}
+
+function setupGlass() {
+  const selector = ".panel, .news-featured, .news-list, .thread-list, .reader, .thread-view, .updates-panel, .about, .region-box";
+  let frame = 0;
+  let surface = null;
+  let point = null;
+  document.addEventListener("pointermove", (event) => {
+    const target = event.target.closest(selector);
+    if (!target) return;
+    surface = target;
+    point = { x: event.clientX, y: event.clientY };
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!surface || !point) return;
+      const rect = surface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      surface.style.setProperty("--mx", `${Math.round(((point.x - rect.left) / rect.width) * 100)}%`);
+      surface.style.setProperty("--my", `${Math.round(((point.y - rect.top) / rect.height) * 100)}%`);
+    });
+  }, { passive: true });
+}
+
 function setupCommon() {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -301,5 +342,7 @@ function setupCommon() {
   }, { passive: true });
   update();
   setupReveal();
+  setupScheme();
+  setupGlass();
   setupLoader();
 }

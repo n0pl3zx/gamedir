@@ -1,28 +1,28 @@
 /* Gamedir — soft console UI, Material-inspired */
 
 :root {
-  --bg: #f5f6ee;
-  --surface: #fdfef9;
-  --raised: #ecefe2;
-  --raised-2: #e2e7d4;
-  --line: #dfe3d4;
-  --line-strong: #c7cdb9;
-  --text: #191b15;
-  --secondary: #454a3e;
-  --muted: #5f6559;
-  --accent: #c8f04f;
-  --accent-soft: #e9f8b5;
-  --accent-ink: #1a2104;
-  --accent-text: #4d6900;
-  --tint-lime: #e9f8b5;
-  --tint-mint: #ddf1e3;
-  --tint-sky: #dfeaf8;
-  --tint-peach: #fbe5d6;
-  --tint-lilac: #eae3f6;
-  --cat-games: #a9d63a;
-  --cat-general: #8fb9e3;
-  --cat-guides: #eda87f;
-  --ok: #2f7d3a;
+  --bg: #f3f3ef;
+  --surface: #fbfbf8;
+  --raised: #ecece6;
+  --raised-2: #e3e3dc;
+  --line: #deded6;
+  --line-strong: #c6c6bc;
+  --text: #161714;
+  --secondary: #45463f;
+  --muted: #5f6059;
+  --accent: #1e1f1b;
+  --accent-soft: #3a3b35;
+  --accent-ink: #f7f7f2;
+  --accent-text: #2b2c26;
+  --tint-lime: #ebebe4;
+  --tint-mint: #e6e8e2;
+  --tint-sky: #e4e7e9;
+  --tint-peach: #eae6e1;
+  --tint-lilac: #e8e6ea;
+  --cat-games: #7e8078;
+  --cat-general: #9a9c93;
+  --cat-guides: #b0ada3;
+  --ok: #3f7a4a;
   --danger: #b3261e;
   --sans: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Unbounded", "Golos Text", system-ui, sans-serif;
@@ -1298,7 +1298,7 @@ h1 span {
   margin-top: 20px;
   padding: 18px;
   border-radius: var(--radius-md);
-  background: var(--accent-soft);
+  background: var(--raised);
   color: var(--secondary);
 }
 
@@ -1422,23 +1422,23 @@ h1 span {
   padding: 32px;
   border-top: 0;
   border-radius: 28px;
-  background: var(--accent-soft);
+  background: var(--glass-soft);
 }
 
 .about h2 {
-  color: var(--accent-ink);
+  color: var(--text);
 }
 
 .about p {
   max-width: 70ch;
   margin: 12px 0 0;
-  color: #333d16;
+  color: var(--secondary);
   font-size: 15px;
   line-height: 26px;
 }
 
 .about a {
-  color: #2c4200;
+  color: var(--accent-text);
 }
 
 .site-footer {
@@ -2076,20 +2076,39 @@ h1 span {
   }
 }
 
-/* Liquid glass */
+/* Liquid glass engine */
 
 :root {
-  --glass: rgb(255 255 255 / 0.48);
-  --glass-strong: rgb(255 255 255 / 0.68);
-  --glass-soft: rgb(255 255 255 / 0.34);
-  --glass-line: rgb(255 255 255 / 0.7);
-  --glass-shadow: 0 12px 40px rgb(31 42 20 / 0.12), 0 2px 8px rgb(31 42 20 / 0.06);
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 rgb(255 255 255 / 0.22);
-  --glass-blur: blur(22px) saturate(160%);
+  --glass-blur: blur(24px) saturate(175%) contrast(1.02) brightness(1.03);
+  --glass-fill: rgb(255 255 255 / 0.3);
+  --glass-specular: rgb(255 255 255 / 0.6);
+  --glass-specular-2: rgb(255 255 255 / 0.22);
+  --glass-edge: linear-gradient(
+    140deg,
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0.22) 36%,
+    rgb(255 255 255 / 0.08) 62%,
+    rgb(255 255 255 / 0.7)
+  );
+  --glass-shadow:
+    0 18px 50px rgb(30 32 26 / 0.14),
+    0 2px 10px rgb(30 32 26 / 0.08),
+    inset 0 1px 1px rgb(255 255 255 / 0.85),
+    inset 0 -1px 1px rgb(255 255 255 / 0.4),
+    inset 1px 0 1px rgb(190 205 230 / 0.22),
+    inset -1px 0 1px rgb(255 225 190 / 0.18);
+  --control-fill: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.24));
+  --control-edge: linear-gradient(150deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.18) 55%, rgb(255 255 255 / 0.5));
+  --control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 -1px 0 rgb(255 255 255 / 0.2),
+    0 1px 2px rgb(30 32 26 / 0.06);
+  --field-fill: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
+  --field-edge: linear-gradient(150deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.2) 60%, rgb(255 255 255 / 0.55));
 }
 
 body {
-  background: #eef2e6;
+  background: var(--bg);
 }
 
 .aura {
@@ -2098,10 +2117,10 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(38vmax 30vmax at 18% 12%, #d9f79b 0, transparent 62%),
-    radial-gradient(34vmax 28vmax at 82% 8%, #b9e6ff 0, transparent 64%),
-    radial-gradient(30vmax 26vmax at 72% 80%, #ffd9c2 0, transparent 62%),
-    radial-gradient(28vmax 24vmax at 18% 82%, #e6d8ff 0, transparent 64%);
+    radial-gradient(38vmax 30vmax at 18% 12%, #ffffff 0, transparent 62%),
+    radial-gradient(34vmax 28vmax at 82% 8%, #e6ebee 0, transparent 64%),
+    radial-gradient(30vmax 26vmax at 72% 80%, #f0ece4 0, transparent 62%),
+    radial-gradient(28vmax 24vmax at 18% 82%, #e9e9f0 0, transparent 64%);
   animation: aura-a 18s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -2111,8 +2130,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(26vmax 22vmax at 68% 28%, rgb(200 240 79 / 0.32), transparent 62%),
-    radial-gradient(24vmax 20vmax at 28% 58%, rgb(185 230 255 / 0.42), transparent 64%);
+    radial-gradient(26vmax 22vmax at 68% 28%, rgb(255 255 255 / 0.5), transparent 62%),
+    radial-gradient(24vmax 20vmax at 28% 58%, rgb(230 235 238 / 0.6), transparent 64%);
   animation: aura-b 26s ease-in-out infinite alternate-reverse;
 }
 
@@ -2140,79 +2159,118 @@ main,
   z-index: 1;
 }
 
-.site-header {
-  border-bottom: 1px solid var(--glass-line);
-  background: var(--glass);
-  box-shadow: var(--glass-highlight), 0 8px 28px rgb(31 42 20 / 0.07);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
+/* Engine: gradient edge, directional speculars, blurred backdrop */
 
-.brand::before {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 2px 10px rgb(90 120 10 / 0.25);
-}
-
-.info-btn,
-.icon-btn {
-  border: 1px solid var(--glass-line);
-  background: var(--glass-soft);
-  box-shadow: var(--glass-highlight);
-}
-
-.panel {
-  border: 1px solid var(--glass-line);
-  border-radius: 28px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
+.site-header,
+.panel,
+.news-featured,
+.news-list,
+.thread-list,
+.reader,
+.new-topic,
+.thread-view,
+.updates-panel,
+.about,
 .region-box {
-  border: 1px solid var(--glass-line);
-  border-radius: 28px;
-  background: rgb(233 248 181 / 0.5);
-  box-shadow: var(--glass-highlight);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(70% 55% at var(--mx, 18%) var(--my, 0%), var(--glass-specular), transparent 62%) padding-box,
+    radial-gradient(90% 70% at 88% 100%, var(--glass-specular-2), transparent 55%) padding-box,
+    radial-gradient(80% 60% at 50% 50%, rgb(255 255 255 / 0.08), transparent 72%) padding-box,
+    var(--glass-edge) border-box;
+  background-color: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
+}
+
+.site-header {
+  --glass-fill: rgb(255 255 255 / 0.38);
+}
+
+.updates-panel {
+  --glass-fill: rgb(255 255 255 / 0.55);
 }
 
 .news-featured {
-  border: 1px solid var(--glass-line);
+  --glass-fill: rgb(255 255 255 / 0.24);
+}
+
+.about,
+.region-box {
+  --glass-fill: rgb(255 255 255 / 0.22);
+}
+
+.panel {
+  border-radius: 28px;
+}
+
+.news-featured {
   border-radius: 32px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
 }
 
-.news-list {
-  border: 1px solid var(--glass-line);
+.news-list,
+.thread-list {
   border-radius: 30px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
 }
 
-.news-item {
-  border-radius: 22px;
+.reader,
+.new-topic,
+.thread-view,
+.about,
+.region-box {
+  border-radius: 28px;
 }
 
-.news-item:hover {
-  background: rgb(255 255 255 / 0.38);
+.updates-panel {
+  border-radius: 26px;
 }
+
+.news-featured {
+  position: relative;
+  overflow: hidden;
+}
+
+.news-featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / 0.28) 48%, transparent 64%);
+  transform: translateX(-130%);
+  animation: glass-sheen 9s var(--ease) infinite;
+}
+
+@keyframes glass-sheen {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  90%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Secondary surfaces */
 
 .source-card {
-  border: 1px solid var(--glass-line);
-  border-radius: 20px;
-  background: var(--glass-soft);
-  box-shadow: var(--glass-highlight);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / 0.55), transparent 50%) padding-box,
+    linear-gradient(150deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12) 50%, rgb(255 255 255 / 0.45)) border-box;
+  background-color: rgb(255 255 255 / 0.28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 1px 3px rgb(30 32 26 / 0.05);
 }
 
 .source-card:hover {
-  background: rgb(255 255 255 / 0.5);
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / 0.7), transparent 50%) padding-box,
+    linear-gradient(150deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.18) 50%, rgb(255 255 255 / 0.55)) border-box;
+  background-color: rgb(255 255 255 / 0.4);
 }
+
+/* Controls */
 
 .chip,
 .sort-chip,
@@ -2222,33 +2280,34 @@ main,
 .reader-badge,
 .back,
 .quiet,
-.retry {
-  border: 1px solid var(--glass-line);
-  background: var(--glass-soft);
-  box-shadow: var(--glass-highlight);
+.retry,
+.info-btn,
+.icon-btn,
+.vote {
+  border: 1px solid transparent;
+  background: var(--control-fill) padding-box, var(--control-edge) border-box;
+  box-shadow: var(--control-shadow);
 }
 
 .chip.is-active,
 .sort-chip.is-active,
 .topic-chip.is-active {
-  border-color: rgb(255 255 255 / 0.55);
+  border-color: transparent;
   background: var(--accent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 2px 10px rgb(120 160 20 / 0.22);
-}
-
-.vote {
-  border: 1px solid var(--glass-line);
-  background: var(--glass-soft);
-  box-shadow: var(--glass-highlight);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 2px 10px rgb(0 0 0 / 0.14);
 }
 
 .vote-btn:hover {
-  background: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.45);
 }
 
 .vote-btn.is-active {
   background: var(--accent);
+  color: var(--accent-ink);
 }
+
+/* Fields */
 
 .search input,
 .new-topic input,
@@ -2256,103 +2315,41 @@ main,
 .reply-form input,
 .reply-form textarea,
 .select-wrap select {
-  border: 1px solid var(--glass-line);
+  border: 1px solid transparent;
   border-radius: 18px;
-  background: var(--glass-soft);
-  box-shadow: var(--glass-highlight);
+  background: var(--field-fill) padding-box, var(--field-edge) border-box;
+  box-shadow: inset 0 1px 2px rgb(30 32 26 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.7);
   -webkit-backdrop-filter: blur(10px) saturate(150%);
   backdrop-filter: blur(10px) saturate(150%);
 }
 
-.select-wrap select {
-  background: rgb(255 255 255 / 0.55);
+.search input:focus,
+.new-topic input:focus,
+.new-topic textarea:focus,
+.reply-form input:focus,
+.reply-form textarea:focus,
+.select-wrap select:focus {
+  border-color: transparent;
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--accent-text),
+    inset 0 1px 2px rgb(30 32 26 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
-.cta,
-.primary {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 16px rgb(120 160 20 / 0.25);
-}
+/* State layers */
 
-.tag {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
-}
-
-h1 span {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 18px rgb(120 160 20 / 0.2);
-}
-
-.about {
-  border: 1px solid var(--glass-line);
-  background: rgb(200 240 79 / 0.34);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
-.stat {
-  border: 1px solid var(--glass-line);
-  box-shadow: var(--glass-highlight);
-}
-
-.stat:nth-child(3n+1) {
-  background: rgb(233 248 181 / 0.55);
-}
-
-.stat:nth-child(3n+2) {
-  background: rgb(223 234 248 / 0.6);
-}
-
-.stat:nth-child(3n+3) {
-  background: rgb(251 229 214 / 0.6);
-}
-
-.reader,
-.new-topic,
-.thread-view {
-  border: 1px solid var(--glass-line);
-  border-radius: 28px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
-.thread-list {
-  border: 1px solid var(--glass-line);
-  border-radius: 30px;
-  background: var(--glass);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
-.thread-row {
-  border-radius: 22px;
-}
-
+.news-item:hover,
 .thread-row:hover {
   background: rgb(255 255 255 / 0.38);
 }
 
 .friend-list li:hover {
-  background: var(--glass-soft);
-}
-
-.category.is-active {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
-}
-
-.updates-panel {
-  border: 1px solid var(--glass-line);
-  border-radius: 26px;
-  background: var(--glass-strong);
-  box-shadow: 0 24px 60px rgb(31 42 20 / 0.2), var(--glass-highlight);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
+  background: rgb(255 255 255 / 0.3);
 }
 
 .loader {
-  background: rgb(245 246 238 / 0.5);
+  background: rgb(243 243 239 / 0.5);
   -webkit-backdrop-filter: blur(30px) saturate(160%);
   backdrop-filter: blur(30px) saturate(160%);
 }
@@ -2369,13 +2366,162 @@ h1 span {
   .updates-panel,
   .about,
   .region-box {
-    background: rgb(250 251 245 / 0.94);
+    background: rgb(250 250 247 / 0.96);
   }
+}
+
+/* Dark appearance */
+
+html[data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #101110;
+  --surface: #171816;
+  --raised: #222320;
+  --raised-2: #2b2c28;
+  --line: #31322d;
+  --line-strong: #4a4b44;
+  --text: #f1f1ea;
+  --secondary: #c3c4bb;
+  --muted: #96978e;
+  --accent: #f0f0e8;
+  --accent-soft: #d6d7cd;
+  --accent-ink: #141512;
+  --accent-text: #dedfd5;
+  --tint-lime: #262722;
+  --tint-mint: #232623;
+  --tint-sky: #22262a;
+  --tint-peach: #282420;
+  --tint-lilac: #262429;
+  --cat-games: #9a9c92;
+  --cat-general: #7f827a;
+  --cat-guides: #b0aca2;
+  --ok: #7ee08a;
+  --glass-fill: rgb(24 25 22 / 0.5);
+  --glass-specular: rgb(255 255 255 / 0.16);
+  --glass-specular-2: rgb(255 255 255 / 0.08);
+  --glass-edge: linear-gradient(
+    140deg,
+    rgb(255 255 255 / 0.3),
+    rgb(255 255 255 / 0.07) 36%,
+    rgb(255 255 255 / 0.02) 62%,
+    rgb(255 255 255 / 0.2)
+  );
+  --glass-shadow:
+    0 18px 50px rgb(0 0 0 / 0.5),
+    0 2px 10px rgb(0 0 0 / 0.35),
+    inset 0 1px 1px rgb(255 255 255 / 0.18),
+    inset 0 -1px 1px rgb(255 255 255 / 0.05),
+    inset 1px 0 1px rgb(160 180 210 / 0.08),
+    inset -1px 0 1px rgb(255 220 180 / 0.06);
+  --control-fill: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
+  --control-edge: linear-gradient(150deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.06) 55%, rgb(255 255 255 / 0.16));
+  --control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.3);
+  --field-fill: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05));
+  --field-edge: linear-gradient(150deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.05) 60%, rgb(255 255 255 / 0.14));
+}
+
+html[data-scheme="dark"] body {
+  background: var(--bg);
+}
+
+html[data-scheme="dark"] .aura {
+  background:
+    radial-gradient(38vmax 30vmax at 18% 12%, #1d1f1a 0, transparent 62%),
+    radial-gradient(34vmax 28vmax at 82% 8%, #191b1e 0, transparent 64%),
+    radial-gradient(30vmax 26vmax at 72% 80%, #201d18 0, transparent 62%),
+    radial-gradient(28vmax 24vmax at 18% 82%, #1b1a20 0, transparent 64%);
+}
+
+html[data-scheme="dark"] .aura::after {
+  background:
+    radial-gradient(26vmax 22vmax at 68% 28%, rgb(255 255 255 / 0.05), transparent 62%),
+    radial-gradient(24vmax 20vmax at 28% 58%, rgb(180 200 220 / 0.07), transparent 64%);
+}
+
+html[data-scheme="dark"] .site-header {
+  --glass-fill: rgb(22 23 20 / 0.55);
+}
+
+html[data-scheme="dark"] .updates-panel {
+  --glass-fill: rgb(26 27 24 / 0.72);
+}
+
+html[data-scheme="dark"] .news-featured {
+  --glass-fill: rgb(22 23 20 / 0.42);
+}
+
+html[data-scheme="dark"] .about,
+html[data-scheme="dark"] .region-box {
+  --glass-fill: rgb(255 255 255 / 0.06);
+}
+
+html[data-scheme="dark"] .source-card {
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / 0.1), transparent 50%) padding-box,
+    linear-gradient(150deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.12)) border-box;
+  background-color: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+html[data-scheme="dark"] .source-card:hover {
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / 0.16), transparent 50%) padding-box,
+    linear-gradient(150deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.06) 50%, rgb(255 255 255 / 0.18)) border-box;
+  background-color: rgb(255 255 255 / 0.07);
+}
+
+html[data-scheme="dark"] .news-item:hover,
+html[data-scheme="dark"] .thread-row:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+html[data-scheme="dark"] .friend-list li:hover,
+html[data-scheme="dark"] .vote-btn:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+html[data-scheme="dark"] .stat:nth-child(3n+1) {
+  background: rgb(255 255 255 / 0.06);
+}
+
+html[data-scheme="dark"] .stat:nth-child(3n+2) {
+  background: rgb(255 255 255 / 0.05);
+}
+
+html[data-scheme="dark"] .stat:nth-child(3n+3) {
+  background: rgb(255 255 255 / 0.045);
+}
+
+html[data-scheme="dark"] .loader {
+  background: rgb(16 17 16 / 0.55);
+}
+
+html[data-scheme="dark"] .cover-empty,
+html[data-scheme="dark"] .thumb-empty {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 5px, rgb(255 255 255 / 0.03) 5px 6px),
+    var(--raised);
+}
+
+.icon-moon {
+  display: none;
+}
+
+html[data-scheme="dark"] .icon-sun {
+  display: none;
+}
+
+html[data-scheme="dark"] .icon-moon {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aura,
-  .aura::after {
+  .aura::after,
+  .news-featured::after {
     animation: none;
   }
 }
