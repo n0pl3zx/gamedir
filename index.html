@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
   <div class="aura" aria-hidden="true"></div>
@@ -143,7 +143,12 @@
                 <div class="loading">Подбираем актуальную новость…</div>
               </article>
             </div>
-            <ul class="news-list" id="newsList" aria-busy="true"></ul>
+            <ul class="news-list" id="newsList" aria-busy="true">
+              <li class="news-skeleton" aria-hidden="true"></li>
+              <li class="news-skeleton" aria-hidden="true"></li>
+              <li class="news-skeleton" aria-hidden="true"></li>
+              <li class="news-skeleton" aria-hidden="true"></li>
+            </ul>
           </div>
         </div>
 
@@ -185,6 +190,17 @@
       <div class="source-grid" id="sourceGrid"></div>
     </section>
 
+    <section class="section rise" id="discussions" aria-labelledby="discussions-title" style="--delay:0ms">
+      <div class="section-head">
+        <div>
+          <h2 id="discussions-title">Обсуждения</h2>
+          <p class="section-note">Последние темы с форума</p>
+        </div>
+        <a class="section-link" href="forum.html">Все темы →</a>
+      </div>
+      <div class="discussion-list" id="discussionList"></div>
+    </section>
+
     <section class="about rise" id="about" aria-labelledby="about-title" style="--delay:0ms">
       <h2 id="about-title">О проекте</h2>
       <p>
@@ -203,6 +219,6 @@
   </footer>
 
   <script src="common.js?v=34"></script>
-  <script src="news.js?v=40"></script>
+  <script src="news.js?v=41"></script>
 </body>
 </html>

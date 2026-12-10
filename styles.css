@@ -979,6 +979,23 @@ h1 span {
   font-size: 11px;
 }
 
+.news-skeleton {
+  height: 88px;
+  border-radius: 20px;
+  background: var(--raised);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .cta {
   display: inline-flex;
   align-items: center;
@@ -1050,7 +1067,7 @@ h1 span {
 
 .news-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px;
+  grid-template-columns: minmax(0, 1fr) 88px;
   gap: 12px;
   align-items: center;
   width: 100%;
@@ -1066,18 +1083,26 @@ h1 span {
 .news-link img {
   order: 2;
   display: block;
-  width: 72px;
-  height: 52px;
+  width: 88px;
+  height: 64px;
   border-radius: 12px;
   object-fit: cover;
 }
 
 .news-item .thumb-empty {
   order: 2;
-  display: block;
-  width: 72px;
-  height: 52px;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 64px;
   border-radius: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.news-item .thumb-empty::after {
+  content: attr(data-initial);
 }
 
 .news-title {
@@ -1341,6 +1366,82 @@ h1 span {
   font-family: var(--mono);
   font-size: 10px;
   line-height: 16px;
+}
+
+.section-link {
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+}
+
+.discussion-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.discussion-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.discussion-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-1);
+}
+
+.discussion-meta {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.discussion-title {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.discussion-author {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.discussion-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 18px;
+}
+
+.discussion-empty p {
+  margin: 0;
+  color: var(--secondary);
+  font-family: var(--mono);
+  font-size: 11px;
 }
 
 .stat-value {
@@ -2015,12 +2116,13 @@ h1 span {
   }
 
   .news-link {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 56px;
   }
 
   .news-link img,
   .news-item .thumb-empty {
-    display: none;
+    width: 56px;
+    height: 44px;
   }
 
   .thread-row {

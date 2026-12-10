@@ -111,11 +111,29 @@ function renderWidgets() {
   profileSources.textContent = `Новостей: ${list.length} · Источников: ${counts.size}`;
 }
 
+function renderDiscussions() {
+  const host = document.getElementById("discussionList");
+  if (!host) return;
+  const topics = [...getTopics()]
+    .sort((a, b) => lastActivity(b) - lastActivity(a))
+    .slice(0, 3);
+  host.innerHTML = topics.length ? topics.map((topic) => `
+    <a class="discussion-card" href="forum.html?thread=${topic.id}">
+      <span class="discussion-meta">${esc(categoryName(topic.category))} · ${topic.replies.length} ${pluralForm(topic.replies.length, "ответ", "ответа", "ответов")}</span>
+      <span class="discussion-title">${clean(topic.title)}</span>
+      <span class="discussion-author">${clean(topic.author)} · ${esc(formatDate(lastActivity(topic)))}</span>
+    </a>`).join("") : `
+    <div class="discussion-empty">
+      <p>Пока ни одной темы. Начните первое обсуждение.</p>
+      <a class="cta" href="forum.html">Открыть форум</a>
+    </div>`;
+}
+
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
-  return url
-    ? `<img src="${esc(url)}" alt="" loading="lazy">`
-    : `<div class="${className}" aria-hidden="true"></div>`;
+  if (url) return `<img src="${esc(url)}" alt="" loading="lazy">`;
+  const initial = className === "thumb-empty" ? ` data-initial="${esc((item.source || "?")[0])}"` : "";
+  return `<div class="${className}" aria-hidden="true"${initial}></div>`;
 }
 
 function buildFilters() {
@@ -163,7 +181,7 @@ function renderNews() {
   void newsFeatured.offsetWidth;
   newsFeatured.classList.add("reveal");
 
-  newsList.innerHTML = currentList.slice(1, 9).map((item, index) => `
+  newsList.innerHTML = currentList.slice(1, 13).map((item, index) => `
     <li class="news-item" style="--i:${Math.min(index, 6)}">
       <button class="news-link" type="button" data-index="${index + 1}">
         ${imageOrEmpty(item, "thumb-empty")}
@@ -423,6 +441,10 @@ regionSelect.addEventListener("change", async () => {
   renderWidgets();
 });
 
+renderDiscussions();
+window.addEventListener("storage", (event) => {
+  if (event.key === FORUM_KEY) renderDiscussions();
+});
 setupCommon();
 loadFeedData();
 loadFullTexts();
