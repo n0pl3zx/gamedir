@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=59">
+  <link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
   <div class="aura" aria-hidden="true"></div>
@@ -103,6 +103,10 @@
       </div>
 
       <div class="feed-controls rise" style="--delay:160ms">
+        <label class="feed-search">
+          <span class="visually-hidden">Поиск по ленте</span>
+          <input id="newsSearch" type="search" placeholder="Поиск по ленте" autocomplete="off">
+        </label>
         <div class="news-filters" id="newsFilters" role="group" aria-label="Источник новостей"></div>
         <div class="sort-row" id="sortRow" role="group" aria-label="Сортировка ленты">
           <button class="sort-chip is-active" type="button" data-sort="new" aria-pressed="true">Новое</button>
@@ -149,6 +153,9 @@
               <li class="news-skeleton" aria-hidden="true"></li>
               <li class="news-skeleton" aria-hidden="true"></li>
             </ul>
+            <div class="feed-more">
+              <button class="back" id="moreNews" type="button" hidden>Показать ещё</button>
+            </div>
           </div>
         </div>
 
@@ -201,6 +208,17 @@
       <div class="discussion-list" id="discussionList"></div>
     </section>
 
+    <section class="section rise" id="saved" aria-labelledby="saved-title" style="--delay:0ms">
+      <div class="section-head">
+        <div>
+          <h2 id="saved-title">Сохранённое</h2>
+          <p class="section-note">Новости, отложенные в этом браузере</p>
+        </div>
+        <span class="stat-value" id="savedCount"></span>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </section>
+
     <section class="about rise" id="about" aria-labelledby="about-title" style="--delay:0ms">
       <h2 id="about-title">О проекте</h2>
       <p>
@@ -219,6 +237,6 @@
   </footer>
 
   <script src="common.js?v=34"></script>
-  <script src="news.js?v=41"></script>
+  <script src="news.js?v=42"></script>
 </body>
 </html>

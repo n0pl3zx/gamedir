@@ -56,6 +56,10 @@ const infoBtn = document.getElementById("infoBtn");
 const updatesPanel = document.getElementById("updatesPanel");
 const updatesClose = document.getElementById("updatesClose");
 const updatesList = document.getElementById("updatesList");
+const newsSearch = document.getElementById("newsSearch");
+const moreNews = document.getElementById("moreNews");
+const savedList = document.getElementById("savedList");
+const savedCount = document.getElementById("savedCount");
 
 let news = [];
 let currentList = [];
@@ -69,7 +73,10 @@ let feedRegions = null;
 let feedDataPromise = null;
 let topic = "all";
 let sortMode = "new";
+let searchQuery = "";
+let visibleCount = 12;
 let votes = readJSON("gamedir.votes.v1") || {};
+let saved = readJSON("gamedir.saved.v1") || {};
 let feedGeneratedAt = null;
 
 function voteMarkup(item) {
@@ -85,6 +92,15 @@ function voteMarkup(item) {
         <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       </button>
     </div>`;
+}
+
+function saveMarkup(item) {
+  const key = esc(encodeURIComponent(item.link));
+  const active = Boolean(saved[item.link]);
+  return `
+    <button class="save-btn${active ? " is-active" : ""}" type="button" data-save="${key}" aria-label="${active ? "Убрать из сохранённого" : "Сохранить новость"}" aria-pressed="${active}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>
+    </button>`;
 }
 
 async function renderSources() {
@@ -129,6 +145,24 @@ function renderDiscussions() {
     </div>`;
 }
 
+function renderSaved() {
+  if (!savedList) return;
+  const items = Object.values(saved).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+  if (savedCount) savedCount.textContent = String(items.length);
+  savedList.innerHTML = items.length ? items.map((item) => `
+    <article class="saved-card">
+      ${item.thumbnail ? `<img src="${esc(item.thumbnail)}" alt="" loading="lazy">` : `<span class="saved-mark" aria-hidden="true">${esc((item.source || "?")[0])}</span>`}
+      <div class="saved-body">
+        <span class="saved-meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</span>
+        <a class="saved-title" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${clean(item.title)}</a>
+      </div>
+      ${saveMarkup(item)}
+    </article>`).join("") : `
+    <div class="saved-empty">
+      <p>Пока ничего не сохранено. Нажмите на закладку у новости.</p>
+    </div>`;
+}
+
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
   if (url) return `<img src="${esc(url)}" alt="" loading="lazy">`;
@@ -150,9 +184,11 @@ function buildFilters() {
 }
 
 function renderNews() {
+  const needle = searchQuery.toLocaleLowerCase("ru");
   currentList = news.filter((item) => {
     if (newsSource !== "all" && item.source !== newsSource) return false;
     if (topic !== "all" && !item.title.toLocaleLowerCase("ru").includes(topic.toLocaleLowerCase("ru"))) return false;
+    if (needle && !`${item.title} ${item.source}`.toLocaleLowerCase("ru").includes(needle)) return false;
     if (sortMode === "voted" && !votes[item.link]) return false;
     return true;
   });
@@ -161,8 +197,9 @@ function renderNews() {
       (votes[b.link] || 0) - (votes[a.link] || 0) || new Date(b.pubDate) - new Date(a.pubDate));
   }
   if (!currentList.length) {
-    newsFeatured.innerHTML = '<div class="loading">По этому фильтру пока нет материалов</div>';
+    newsFeatured.innerHTML = `<div class="loading">${searchQuery ? "По запросу ничего не найдено" : "По этому фильтру пока нет материалов"}</div>`;
     newsList.innerHTML = "";
+    if (moreNews) moreNews.hidden = true;
     return;
   }
 
@@ -175,13 +212,14 @@ function renderNews() {
       <div class="featured-actions">
         <button class="cta" type="button" data-index="0">Читать здесь</button>
         ${voteMarkup(first)}
+        ${saveMarkup(first)}
       </div>
     </div>`;
   newsFeatured.classList.remove("reveal");
   void newsFeatured.offsetWidth;
   newsFeatured.classList.add("reveal");
 
-  newsList.innerHTML = currentList.slice(1, 13).map((item, index) => `
+  newsList.innerHTML = currentList.slice(1, 1 + visibleCount).map((item, index) => `
     <li class="news-item" style="--i:${Math.min(index, 6)}">
       <button class="news-link" type="button" data-index="${index + 1}">
         ${imageOrEmpty(item, "thumb-empty")}
@@ -190,8 +228,12 @@ function renderNews() {
           <span class="meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</span>
         </span>
       </button>
-      ${voteMarkup(item)}
+      <div class="item-actions">
+        ${voteMarkup(item)}
+        ${saveMarkup(item)}
+      </div>
     </li>`).join("");
+  if (moreNews) moreNews.hidden = currentList.length <= 1 + visibleCount;
 }
 
 function loadFeedData() {
@@ -364,6 +406,49 @@ document.addEventListener("click", (event) => {
   fresh?.closest(".vote")?.querySelector(".vote-score")?.classList.add("is-bump");
 });
 
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-save]");
+  if (!button) return;
+  const link = decodeURIComponent(button.dataset.save);
+  if (saved[link]) {
+    delete saved[link];
+  } else {
+    const item = news.find((entry) => entry.link === link);
+    if (!item) return;
+    saved[link] = {
+      title: item.title,
+      source: item.source,
+      link: item.link,
+      pubDate: item.pubDate,
+      thumbnail: item.thumbnail || item.image || item.enclosure?.link || ""
+    };
+  }
+  writeJSON("gamedir.saved.v1", saved);
+  document.querySelectorAll(`[data-save="${button.dataset.save}"]`).forEach((node) => {
+    const active = Boolean(saved[link]);
+    node.classList.toggle("is-active", active);
+    node.setAttribute("aria-pressed", String(active));
+    node.setAttribute("aria-label", active ? "Убрать из сохранённого" : "Сохранить новость");
+  });
+  renderSaved();
+});
+
+let searchTimer;
+newsSearch?.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = newsSearch.value.trim();
+    visibleCount = 12;
+    closeReader();
+    renderNews();
+  }, 150);
+});
+
+moreNews?.addEventListener("click", () => {
+  visibleCount += 12;
+  renderNews();
+});
+
 sortRow.addEventListener("click", (event) => {
   const button = event.target.closest("[data-sort]");
   if (!button) return;
@@ -379,6 +464,7 @@ sortRow.addEventListener("click", (event) => {
 function renderUpdates() {
   const entries = [
     [feedGeneratedAt ? formatDate(feedGeneratedAt) : "Сегодня", "Ленты обновлены автоматически: исходники и полные тексты статей пересобраны."],
+    ["10 дек 2026", "Поиск по ленте, кнопка «Показать ещё» и раздел «Сохранённое» с закладками."],
     ["10 дек 2026", "Нейтральная палитра вместо лайма, стекло с бликами, следящими за курсором, и переключатель светлой/тёмной темы."],
     ["10 дек 2026", "Liquid glass: полупрозрачные панели, размытие фона и живой градиентный фон."],
     ["10 дек 2026", "Светлая Material-тема с мягкими скруглениями, анимированные волны на фоне, тональные акценты и больше движения в карточках."],
@@ -442,6 +528,7 @@ regionSelect.addEventListener("change", async () => {
 });
 
 renderDiscussions();
+renderSaved();
 window.addEventListener("storage", (event) => {
   if (event.key === FORUM_KEY) renderDiscussions();
 });
