@@ -158,7 +158,14 @@ body.is-loading .brand {
 }
 
 .lm-letter {
+  display: inline-flex;
+  align-items: center;
   line-height: 1;
+}
+
+.lm-mark {
+  width: 0.74em;
+  height: 0.74em;
 }
 
 .lm-letter.is-erased {
@@ -246,21 +253,13 @@ main,
   white-space: nowrap;
 }
 
-.brand::before {
-  content: "G";
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 700;
+.brand-mark {
+  flex: none;
+  width: 27px;
+  height: 27px;
 }
 
-.brand span {
+.brand-slash {
   color: var(--accent-text);
 }
 
@@ -808,6 +807,11 @@ h1 span {
   font-weight: 600;
 }
 
+.player-avatar svg {
+  width: 26px;
+  height: 26px;
+}
+
 .player-name {
   font-family: var(--display);
   font-size: 13px;
@@ -1160,7 +1164,7 @@ h1 span {
 }
 
 .cover-empty::after {
-  content: "G/";
+  content: "g/";
   position: absolute;
   inset: 0;
   display: grid;
