@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamedir — варианты логотипа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f3ef;
+    --surface: #fbfbf8;
+    --line: #deded6;
+    --line-strong: #c6c6bc;
+    --text: #161714;
+    --secondary: #45463f;
+    --muted: #5f6059;
+    --dark: #101110;
+    --dark-text: #f1f1ea;
+    --sans: "Golos Text", system-ui, sans-serif;
+    --display: "Unbounded", "Golos Text", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+  .kicker {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--text); }
+  h1 {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .intro { max-width: 62ch; margin: 0; color: var(--secondary); }
+  .variants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .variant {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+  }
+  .variant-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .num { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+  .variant h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .variant p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 20px; }
+  .previews { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 22px;
+  }
+  .tile.light { border: 1px solid var(--line); background: #fbfbf8; color: #161714; }
+  .tile.dark { border: 1px solid #31322d; background: var(--dark); color: var(--dark-text); }
+  .tile.small { width: 56px; height: 56px; border-radius: 14px; }
+  .tile.tiny { width: 40px; height: 40px; border-radius: 11px; }
+  .mark { width: 64px; height: 64px; }
+  .tile.small .mark { width: 28px; height: 28px; }
+  .tile.tiny .mark { width: 16px; height: 16px; }
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .lockup .mark { width: 32px; height: 32px; flex: none; }
+  .lockup .word {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .lockup .word span { color: var(--muted); }
+  .wordmark-only {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+  .wordmark-only span { color: var(--muted); }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .note {
+    margin-top: 32px;
+    padding: 18px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 18px;
+    color: var(--secondary);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 18px;
+  }
+  @media (max-width: 520px) {
+    .variants { grid-template-columns: 1fr; }
+    .tile { width: 88px; height: 88px; }
+    .mark { width: 52px; height: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="logo-slash" viewBox="0 0 64 64">
+      <path fill="currentColor" fill-rule="evenodd" d="M22 7h20a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H22a15 15 0 0 1-15-15V22A15 15 0 0 1 22 7ZM28.1 47.6 21.9 44.4 35.9 16.4 42.1 19.6ZM44 15.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+    </symbol>
+    <symbol id="logo-folder" viewBox="0 0 64 64">
+      <path fill="currentColor" fill-rule="evenodd" d="M13 12h17l6 7h15a7 7 0 0 1 7 7v20a7 7 0 0 1-7 7H13a7 7 0 0 1-7-7V19a7 7 0 0 1 7-7Zm15 16v22l18-11-18-11Z"/>
+    </symbol>
+    <symbol id="logo-pixel" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <rect x="18" y="3" width="8" height="8" rx="1.5"/>
+        <rect x="28" y="3" width="8" height="8" rx="1.5"/>
+        <rect x="38" y="3" width="8" height="8" rx="1.5"/>
+        <rect x="8" y="13" width="8" height="8" rx="1.5"/>
+        <rect x="48" y="13" width="8" height="8" rx="1.5"/>
+        <rect x="8" y="23" width="8" height="8" rx="1.5"/>
+        <rect x="8" y="33" width="8" height="8" rx="1.5"/>
+        <rect x="28" y="33" width="8" height="8" rx="1.5"/>
+        <rect x="38" y="33" width="8" height="8" rx="1.5"/>
+        <rect x="48" y="33" width="8" height="8" rx="1.5"/>
+        <rect x="8" y="43" width="8" height="8" rx="1.5"/>
+        <rect x="48" y="43" width="8" height="8" rx="1.5"/>
+        <rect x="18" y="53" width="8" height="8" rx="1.5"/>
+        <rect x="28" y="53" width="8" height="8" rx="1.5"/>
+        <rect x="38" y="53" width="8" height="8" rx="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="logo-cartridge" viewBox="0 0 64 64">
+      <path fill="currentColor" fill-rule="evenodd" d="M17 6h30a9 9 0 0 1 9 9v34a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V15a9 9 0 0 1 9-9Zm3 12h24v18H20V18Zm4 26h16v4H24v-4Z"/>
+      <path d="M30 33 36 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="logo-arc" viewBox="0 0 64 64">
+      <path d="M47.6 23A18 18 0 1 0 47.6 41H34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+  <p class="kicker">Gamedir · бренд</p>
+  <h1>Варианты логотипа</h1>
+  <p class="intro">
+    Пять знаков и один словесный вариант. Каждый показан крупно на светлом и тёмном,
+    плюс в мелком размере — так он будет выглядеть в шапке и во вкладке браузера.
+  </p>
+
+  <section class="variants">
+    <article class="variant">
+      <div class="variant-head"><span class="num">01</span><h2>Слэш-тайл</h2></div>
+      <p>Путь к папке: слэш и точка внутри тайла. Прямая отсылка к «директории», читается даже в 16px.</p>
+      <div class="previews">
+        <div class="tile light"><svg class="mark"><use href="#logo-slash"/></svg></div>
+        <div class="tile dark"><svg class="mark"><use href="#logo-slash"/></svg></div>
+        <div class="tile small light"><svg class="mark"><use href="#logo-slash"/></svg></div>
+        <div class="tile tiny light"><svg class="mark"><use href="#logo-slash"/></svg></div>
+      </div>
+      <div class="lockup"><svg class="mark"><use href="#logo-slash"/></svg><span class="word">gamedir<span>/</span></span></div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-head"><span class="num">02</span><h2>Папка с play</h2></div>
+      <p>Каталог игр и кнопка запуска в одном знаке. Буквально «игровая директория».</p>
+      <div class="previews">
+        <div class="tile light"><svg class="mark"><use href="#logo-folder"/></svg></div>
+        <div class="tile dark"><svg class="mark"><use href="#logo-folder"/></svg></div>
+        <div class="tile small light"><svg class="mark"><use href="#logo-folder"/></svg></div>
+        <div class="tile tiny light"><svg class="mark"><use href="#logo-folder"/></svg></div>
+      </div>
+      <div class="lockup"><svg class="mark"><use href="#logo-folder"/></svg><span class="word">gamedir<span>/</span></span></div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-head"><span class="num">03</span><h2>Пиксельная G</h2></div>
+      <p>Аркадная сетка из квадратов. Тёплая отсылка к пиксельным играм, хорошо живёт в мелком размере.</p>
+      <div class="previews">
+        <div class="tile light"><svg class="mark"><use href="#logo-pixel"/></svg></div>
+        <div class="tile dark"><svg class="mark"><use href="#logo-pixel"/></svg></div>
+        <div class="tile small light"><svg class="mark"><use href="#logo-pixel"/></svg></div>
+        <div class="tile tiny light"><svg class="mark"><use href="#logo-pixel"/></svg></div>
+      </div>
+      <div class="lockup"><svg class="mark"><use href="#logo-pixel"/></svg><span class="word">gamedir<span>/</span></span></div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-head"><span class="num">04</span><h2>Картридж</h2></div>
+      <p>Игровой носитель: окно этикетки, слот и слэш внутри. Самая «игровая» метафора из набора.</p>
+      <div class="previews">
+        <div class="tile light"><svg class="mark"><use href="#logo-cartridge"/></svg></div>
+        <div class="tile dark"><svg class="mark"><use href="#logo-cartridge"/></svg></div>
+        <div class="tile small light"><svg class="mark"><use href="#logo-cartridge"/></svg></div>
+        <div class="tile tiny light"><svg class="mark"><use href="#logo-cartridge"/></svg></div>
+      </div>
+      <div class="lockup"><svg class="mark"><use href="#logo-cartridge"/></svg><span class="word">gamedir<span>/</span></span></div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-head"><span class="num">05</span><h2>Арка-G</h2></div>
+      <p>Геометрический монограмм из дуги и перекладины. Спокойный, техничный, без игрового китча.</p>
+      <div class="previews">
+        <div class="tile light"><svg class="mark"><use href="#logo-arc"/></svg></div>
+        <div class="tile dark"><svg class="mark"><use href="#logo-arc"/></svg></div>
+        <div class="tile small light"><svg class="mark"><use href="#logo-arc"/></svg></div>
+        <div class="tile tiny light"><svg class="mark"><use href="#logo-arc"/></svg></div>
+      </div>
+      <div class="lockup"><svg class="mark"><use href="#logo-arc"/></svg><span class="word">gamedir<span>/</span></span></div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-head"><span class="num">06</span><h2>Только слово</h2></div>
+      <p>Без иконки: сам словесный знак со слэшем. Самый тихий вариант, хорошо работает рядом с текстом.</p>
+      <div class="previews">
+        <div class="tile light" style="width:100%;"><span class="wordmark-only">gamedir<span>/</span></span></div>
+      </div>
+    </article>
+  </section>
+
+  <p class="note">Скажи номер варианта — сделаю из него favicon, марку в шапке и лоадер, а этот файл можно оставить как брендбук.</p>
+</main>
+
+</body>
+</html>
