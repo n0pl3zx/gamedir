@@ -53,7 +53,7 @@ function renderThreads() {
 
   const list = visibleTopics(topics);
   threadList.innerHTML = list.length ? list.map((topic, index) => `
-    <li class="thread-row" style="--i:${Math.min(index, 6)}">
+    <li class="thread-row" data-category="${esc(topic.category)}" style="--i:${Math.min(index, 6)}">
       <span class="thread-id">#${String(topic.id).padStart(3, "0")}</span>
       <button class="thread-open" type="button" data-id="${topic.id}">
         <h3 class="thread-title">${clean(topic.title)}</h3>

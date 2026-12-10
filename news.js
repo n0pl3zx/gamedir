@@ -92,8 +92,8 @@ async function renderSources() {
   const items = regions[region] || [];
   const counts = new Map();
   items.forEach((item) => counts.set(item.source, (counts.get(item.source) || 0) + 1));
-  sourceGrid.innerHTML = [...counts].sort((a, b) => b[1] - a[1]).map(([name, count]) => `
-    <div class="source-card">
+  sourceGrid.innerHTML = [...counts].sort((a, b) => b[1] - a[1]).map(([name, count], index) => `
+    <div class="source-card" style="--i:${Math.min(index, 8)}">
       <span class="source-avatar" aria-hidden="true">${esc(name[0] || "?")}</span>
       <span class="source-name">${esc(name)}</span>
       <span class="source-count">${count} ${pluralForm(count, "материал", "материала", "материалов")}</span>
@@ -152,10 +152,12 @@ function renderNews() {
   newsFeatured.innerHTML = `
     <div class="featured-media">${imageOrEmpty(first, "cover-empty")}</div>
     <div class="featured-body">
-      <p class="meta">${clean(first.source)} · ${esc(formatDate(first.pubDate))}</p>
+      <p class="featured-tag"><span class="tag">В фокусе</span><span class="meta">${clean(first.source)} · ${esc(formatDate(first.pubDate))}</span></p>
       <h2>${clean(first.title)}</h2>
-      <button class="cta" type="button" data-index="0">Читать здесь</button>
-      ${voteMarkup(first)}
+      <div class="featured-actions">
+        <button class="cta" type="button" data-index="0">Читать здесь</button>
+        ${voteMarkup(first)}
+      </div>
     </div>`;
   newsFeatured.classList.remove("reveal");
   void newsFeatured.offsetWidth;

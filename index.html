@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Загрузка сайта">
@@ -99,10 +99,16 @@
               <p class="player-line" id="profileSources"></p>
             </div>
           </section>
-          <section class="panel" aria-labelledby="about-me-title">
-            <h2 id="about-me-title">О себе</h2>
+          <section class="panel" aria-labelledby="topics-title">
+            <h2 id="topics-title">Темы</h2>
             <div class="panel-body">
-              <p>Игровые новости из открытых лент и место для своего мнения.</p>
+              <div class="topic-grid" id="topicGrid">
+                <button class="topic-chip is-active" type="button" data-topic="all" aria-pressed="true">Все</button>
+                <button class="topic-chip" type="button" data-topic="GTA" aria-pressed="false">GTA</button>
+                <button class="topic-chip" type="button" data-topic="Cyberpunk" aria-pressed="false">Cyberpunk</button>
+                <button class="topic-chip" type="button" data-topic="Warframe" aria-pressed="false">Warframe</button>
+                <button class="topic-chip" type="button" data-topic="Steam" aria-pressed="false">Steam</button>
+              </div>
             </div>
           </section>
         </aside>
@@ -156,18 +162,6 @@
       <div class="source-grid" id="sourceGrid"></div>
     </section>
 
-    <section class="section rise" id="topics" aria-labelledby="topics-title" style="--delay:0ms">
-      <h2 id="topics-title">Темы</h2>
-      <p class="section-note">Быстрый фильтр по заголовкам ленты</p>
-      <div class="topic-grid" id="topicGrid">
-        <button class="topic-chip is-active" type="button" data-topic="all" aria-pressed="true">Все</button>
-        <button class="topic-chip" type="button" data-topic="GTA" aria-pressed="false">GTA</button>
-        <button class="topic-chip" type="button" data-topic="Cyberpunk" aria-pressed="false">Cyberpunk</button>
-        <button class="topic-chip" type="button" data-topic="Warframe" aria-pressed="false">Warframe</button>
-        <button class="topic-chip" type="button" data-topic="Steam" aria-pressed="false">Steam</button>
-      </div>
-    </section>
-
     <section class="about rise" id="about" aria-labelledby="about-title" style="--delay:0ms">
       <h2 id="about-title">О проекте</h2>
       <p>
@@ -185,6 +179,6 @@
   </footer>
 
   <script src="common.js?v=32"></script>
-  <script src="news.js?v=35"></script>
+  <script src="news.js?v=36"></script>
 </body>
 </html>
