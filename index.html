@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="styles.css?v=55">
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Загрузка сайта">
@@ -53,12 +53,21 @@
   <main id="top">
     <section class="news" id="news" aria-labelledby="page-title">
       <div class="masthead">
+        <div class="hero-waves" aria-hidden="true">
+          <svg viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false">
+            <path d="M0 168 C 160 128 320 208 480 168 S 800 128 960 168 S 1280 208 1440 168"/>
+            <path d="M0 196 C 160 156 320 236 480 196 S 800 156 960 196 S 1280 236 1440 196"/>
+            <path d="M0 224 C 160 184 320 264 480 224 S 800 184 960 224 S 1280 264 1440 224"/>
+            <path d="M0 252 C 160 212 320 292 480 252 S 800 212 960 252 S 1280 292 1440 252"/>
+            <path d="M0 280 C 160 240 320 320 480 280 S 800 240 960 280 S 1280 320 1440 280"/>
+          </svg>
+        </div>
         <div class="masthead-copy rise" style="--delay:0ms">
-          <p class="eyebrow">Игровой клуб · лента онлайн</p>
+          <p class="eyebrow">Gamedir · игровые новости</p>
           <h1 id="page-title">Новости <span>игр</span></h1>
           <p class="lead">
-            Надёжный источник игровых новостей из открытых лент вашего региона —
-            и место, где можно поделиться своим мнением на <a href="forum.html">форуме</a>.
+            Собираем заголовки и полные тексты из открытых лент игровых изданий вашего региона.
+            Обсуждение — на <a href="forum.html">форуме</a>.
           </p>
         </div>
         <div class="region-box rise" style="--delay:80ms">
@@ -165,9 +174,10 @@
     <section class="about rise" id="about" aria-labelledby="about-title" style="--delay:0ms">
       <h2 id="about-title">О проекте</h2>
       <p>
-        Gamedir — надёжный источник игровых новостей из открытых RSS-лент вашего региона.
-        А на <a href="forum.html">отдельной странице</a> можно поделиться своим мнением:
-        создать тему и ответить. Темы сохраняются в вашем браузере.
+        Gamedir собирает новости из открытых RSS-лент игровых изданий. Регион ленты
+        переключается в шапке, тексты статей открываются здесь же. На
+        <a href="forum.html">форуме</a> можно создать тему и ответить — обсуждения
+        сохраняются в вашем браузере.
       </p>
     </section>
   </main>
@@ -179,6 +189,6 @@
   </footer>
 
   <script src="common.js?v=32"></script>
-  <script src="news.js?v=36"></script>
+  <script src="news.js?v=37"></script>
 </body>
 </html>
