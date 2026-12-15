@@ -3010,3 +3010,233 @@ html[data-scheme="dark"] .thread-list {
 #page-title span {
   padding-right: 0.22em;
 }
+
+/* Temporary Vice City skin until 11 Jan 2027 */
+
+.event-badge {
+  display: none;
+}
+
+.gta-scenery {
+  display: none;
+}
+
+html[data-event="gta6"] {
+  color-scheme: dark;
+  --bg: #170b2e;
+  --surface: #241243;
+  --raised: #2e1a5a;
+  --raised-2: #3a2170;
+  --line: #4a2f7d;
+  --line-strong: #6d49ad;
+  --text: #fff5fb;
+  --secondary: #f3d9ec;
+  --muted: #c9a6d8;
+  --accent: #ff2e88;
+  --accent-soft: #ff8a3d;
+  --accent-ink: #2a0616;
+  --accent-text: #ff9ec4;
+  --tint-lime: #33205e;
+  --tint-mint: #2a1c52;
+  --tint-sky: #251c56;
+  --tint-peach: #3a1c4e;
+  --tint-lilac: #2d1848;
+  --cat-games: #25d5e8;
+  --cat-general: #ff2e88;
+  --cat-guides: #ff9a3d;
+  --ok: #3ee6a8;
+  --glass-fill: rgb(38 16 78 / 0.5);
+  --glass-hot: rgb(255 190 120 / 0.45);
+  --glass-specular: rgb(255 122 196 / 0.35);
+  --glass-specular-2: rgb(37 213 232 / 0.22);
+  --glass-bottom-shade: rgb(0 0 0 / 0.22);
+  --glass-edge: linear-gradient(
+    158deg,
+    rgb(255 170 215 / 0.95) 0%,
+    rgb(255 138 61 / 0.28) 16%,
+    rgb(255 255 255 / 0.08) 38%,
+    rgb(37 213 232 / 0.14) 64%,
+    rgb(255 46 136 / 0.72) 100%
+  );
+  --glass-shadow:
+    0 1px 2px rgb(8 0 24 / 0.45),
+    0 16px 40px rgb(24 4 52 / 0.5),
+    inset 0 1px 1px rgb(255 190 150 / 0.35),
+    inset 0 -1px 1px rgb(0 0 0 / 0.3),
+    inset 1px 0 1px rgb(37 213 232 / 0.14),
+    inset -1px 0 1px rgb(255 122 61 / 0.16);
+  --control-fill: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+  --control-edge: linear-gradient(150deg, rgb(255 170 215 / 0.4), rgb(255 255 255 / 0.07) 55%, rgb(37 213 232 / 0.22));
+  --control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1px 0 rgb(0 0 0 / 0.18),
+    0 1px 2px rgb(8 0 24 / 0.35);
+  --field-fill: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05));
+  --field-edge: linear-gradient(150deg, rgb(255 170 215 / 0.32), rgb(255 255 255 / 0.06) 60%, rgb(37 213 232 / 0.18));
+}
+
+html[data-event="gta6"] body {
+  background: var(--bg);
+}
+
+html[data-event="gta6"] .aura {
+  background:
+    radial-gradient(38vmax 30vmax at 78% 18%, rgb(255 138 61 / 0.5) 0, transparent 62%),
+    radial-gradient(36vmax 29vmax at 14% 10%, rgb(255 46 136 / 0.42) 0, transparent 64%),
+    radial-gradient(32vmax 27vmax at 68% 84%, rgb(140 30 255 / 0.34) 0, transparent 62%),
+    radial-gradient(30vmax 25vmax at 16% 86%, rgb(37 213 232 / 0.22) 0, transparent 64%);
+}
+
+html[data-event="gta6"] .aura::after {
+  background:
+    radial-gradient(26vmax 22vmax at 46% 30%, rgb(255 211 25 / 0.16), transparent 62%),
+    radial-gradient(24vmax 20vmax at 84% 62%, rgb(255 46 136 / 0.2), transparent 64%);
+}
+
+html[data-event="gta6"] .gta-scenery {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+html[data-event="gta6"] .gta-scenery svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-event="gta6"] .hero-waves {
+  opacity: 0.35;
+}
+
+html[data-event="gta6"] .event-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(92deg, #ff2e88, #ff8a3d);
+  color: #2a0616;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+html[data-event="gta6"] .site-header {
+  --glass-fill: rgb(26 10 54 / 0.58);
+}
+
+html[data-event="gta6"] .updates-panel {
+  --glass-fill: rgb(32 13 64 / 0.74);
+}
+
+html[data-event="gta6"] .news-featured {
+  --glass-fill: rgb(32 13 64 / 0.44);
+}
+
+html[data-event="gta6"] .about,
+html[data-event="gta6"] .region-box {
+  --glass-fill: rgb(255 255 255 / 0.07);
+}
+
+html[data-event="gta6"] .news-list,
+html[data-event="gta6"] .thread-list {
+  --glass-fill: rgb(28 12 58 / 0.82);
+}
+
+html[data-event="gta6"] #page-title {
+  text-shadow: 0 2px 18px rgb(255 46 136 / 0.45);
+}
+
+html[data-event="gta6"] h1 span,
+html[data-event="gta6"] .tag {
+  background: linear-gradient(92deg, #ff2e88, #ff8a3d);
+  color: #2a0616;
+}
+
+html[data-event="gta6"] .brand-slash {
+  color: #ff2e88;
+}
+
+html[data-event="gta6"] .eyebrow::before,
+html[data-event="gta6"] .panel h2::before,
+html[data-event="gta6"] .status-dot {
+  background: #ff2e88;
+}
+
+html[data-event="gta6"] .cta,
+html[data-event="gta6"] .primary {
+  background: linear-gradient(92deg, #ff2e88, #ff8a3d);
+  color: #2a0616;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 4px 18px rgb(255 46 136 / 0.35);
+}
+
+html[data-event="gta6"] .cta:hover,
+html[data-event="gta6"] .primary:hover {
+  background: linear-gradient(92deg, #ff5da2, #ffa25e);
+  color: #2a0616;
+}
+
+html[data-event="gta6"] .chip.is-active,
+html[data-event="gta6"] .sort-chip.is-active,
+html[data-event="gta6"] .topic-chip.is-active {
+  background: linear-gradient(92deg, #ff2e88, #ff8a3d);
+  color: #2a0616;
+}
+
+html[data-event="gta6"] .source-card {
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 170 215 / 0.14), transparent 50%) padding-box,
+    linear-gradient(150deg, rgb(255 170 215 / 0.3), rgb(255 255 255 / 0.05) 50%, rgb(37 213 232 / 0.18)) border-box;
+  background-color: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 3px rgb(8 0 24 / 0.35);
+}
+
+html[data-event="gta6"] .source-card:hover {
+  background:
+    radial-gradient(120% 100% at 20% 0%, rgb(255 170 215 / 0.2), transparent 50%) padding-box,
+    linear-gradient(150deg, rgb(255 170 215 / 0.38), rgb(255 255 255 / 0.08) 50%, rgb(37 213 232 / 0.24)) border-box;
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+html[data-event="gta6"] .news-item:hover,
+html[data-event="gta6"] .thread-row:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+html[data-event="gta6"] .friend-list li:hover,
+html[data-event="gta6"] .vote-btn:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+html[data-event="gta6"] .stat:nth-child(3n+1) {
+  background: rgb(255 46 136 / 0.16);
+}
+
+html[data-event="gta6"] .stat:nth-child(3n+2) {
+  background: rgb(37 213 232 / 0.14);
+}
+
+html[data-event="gta6"] .stat:nth-child(3n+3) {
+  background: rgb(255 138 61 / 0.16);
+}
+
+html[data-event="gta6"] .loader {
+  background: rgb(23 11 46 / 0.55);
+}
+
+html[data-event="gta6"] .cover-empty,
+html[data-event="gta6"] .thumb-empty {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 5px, rgb(255 255 255 / 0.03) 5px 6px),
+    var(--raised);
+}
+
+@media (max-width: 640px) {
+  html[data-event="gta6"] .event-badge {
+    display: none;
+  }
+}
