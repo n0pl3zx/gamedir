@@ -26,6 +26,7 @@
   --danger: #b3261e;
   --sans: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Inter Tight", "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-hero: "Unbounded", "Golos Text", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
   --width: 1200px;
   --radius-lg: 24px;
@@ -2995,4 +2996,17 @@ html[data-scheme="dark"] .thread-list {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* Hero title keeps its original display face */
+
+#page-title {
+  font-family: var(--display-hero);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+#page-title span {
+  padding-right: 0.22em;
 }
