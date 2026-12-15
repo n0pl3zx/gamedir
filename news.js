@@ -151,7 +151,7 @@ function renderSaved() {
   if (savedCount) savedCount.textContent = String(items.length);
   savedList.innerHTML = items.length ? items.map((item) => `
     <article class="saved-card">
-      ${item.thumbnail ? `<img src="${esc(item.thumbnail)}" alt="" loading="lazy">` : `<span class="saved-mark" aria-hidden="true">${esc((item.source || "?")[0])}</span>`}
+      ${item.thumbnail ? `<img src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" fetchpriority="low">` : `<span class="saved-mark" aria-hidden="true">${esc((item.source || "?")[0])}</span>`}
       <div class="saved-body">
         <span class="saved-meta">${clean(item.source)} · ${esc(formatDate(item.pubDate))}</span>
         <a class="saved-title" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${clean(item.title)}</a>
@@ -165,7 +165,10 @@ function renderSaved() {
 
 function imageOrEmpty(item, className) {
   const url = item.thumbnail || item.image || item.enclosure?.link || "";
-  if (url) return `<img src="${esc(url)}" alt="" loading="lazy">`;
+  if (url) {
+    const cover = className === "cover-empty";
+    return `<img src="${esc(url)}" alt="" loading="${cover ? "eager" : "lazy"}" decoding="async"${cover ? ' fetchpriority="high"' : ' fetchpriority="low"'}>`;
+  }
   const initial = className === "thumb-empty" ? ` data-initial="${esc((item.source || "?")[0])}"` : "";
   return `<div class="${className}" aria-hidden="true"${initial}></div>`;
 }
@@ -464,6 +467,7 @@ sortRow.addEventListener("click", (event) => {
 function renderUpdates() {
   const entries = [
     [feedGeneratedAt ? formatDate(feedGeneratedAt) : "Сегодня", "Ленты обновлены автоматически: исходники и полные тексты статей пересобраны."],
+    ["15 дек 2026", "Обновление дизайна: Inter Tight и JetBrains Mono вместо вторичных шрифтов, глубже стекло, меньше размытия на длинных списках."],
     ["10 дек 2026", "Поиск по ленте, кнопка «Показать ещё» и раздел «Сохранённое» с закладками."],
     ["10 дек 2026", "Нейтральная палитра вместо лайма, стекло с бликами, следящими за курсором, и переключатель светлой/тёмной темы."],
     ["10 дек 2026", "Liquid glass: полупрозрачные панели, размытие фона и живой градиентный фон."],

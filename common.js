@@ -301,6 +301,8 @@ function setupScheme() {
 }
 
 function setupGlass() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const selector = ".panel, .news-featured, .news-list, .thread-list, .reader, .thread-view, .updates-panel, .about, .region-box";
   let frame = 0;
   let surface = null;
