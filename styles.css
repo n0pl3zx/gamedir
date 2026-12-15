@@ -3240,3 +3240,31 @@ html[data-event="gta6"] .thumb-empty {
     display: none;
   }
 }
+
+/* Vice City photo backdrop: Rockstar Games GTA VI key art, temporary skin only */
+
+html[data-event="gta6"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  background:
+    linear-gradient(180deg, rgb(23 11 46 / 0.52) 0%, rgb(23 11 46 / 0.66) 46%, rgb(23 11 46 / 0.88) 100%),
+    url("assets/gta6-bg.webp") 68% 18% / cover no-repeat;
+}
+
+html[data-event="gta6"] .aura {
+  opacity: 0.55;
+}
+
+html[data-event="gta6"] .gta-scenery {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  html[data-event="gta6"] body::before {
+    background-position: 68% 10%;
+  }
+}
