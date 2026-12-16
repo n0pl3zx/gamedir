@@ -370,6 +370,14 @@ async function loadNews(force = false) {
     return true;
   }).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
   news.sort((a, b) => Number(GAME_SOURCES.has(b.source)) - Number(GAME_SOURCES.has(a.source)));
+  const seenTitles = new Set();
+  news = news.filter((item) => {
+    const titleKey = decode(item.title || "").toLocaleLowerCase("ru").replace(/\s+/g, " ").trim();
+    if (!titleKey) return true;
+    if (seenTitles.has(titleKey)) return false;
+    seenTitles.add(titleKey);
+    return true;
+  });
 
   const count = new Set(news.map((item) => item.source)).size;
   regionNote.textContent = `Источники: ${REGION_LABELS[region]} · ${count} ${pluralForm(count, "источник", "источника", "источников")}`;

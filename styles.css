@@ -3268,3 +3268,112 @@ html[data-event="gta6"] .gta-scenery {
     background-position: 68% 10%;
   }
 }
+
+/* Polish pass: legibility over artwork, finished empty states, visible placeholders */
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.thumb-empty {
+  border: 1px solid var(--line);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.empty-forum,
+.discussion-empty,
+.saved-empty {
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.saved-card {
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.saved-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-1);
+}
+
+html[data-event="gta6"] .masthead::before,
+html[data-event="gta6"] .forum-hero::before {
+  content: "";
+  position: absolute;
+  inset: -24px -24px 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(62% 92% at 32% 42%, rgb(16 6 34 / 0.58), transparent 72%);
+}
+
+html[data-event="gta6"] .masthead-copy {
+  text-shadow: 0 2px 14px rgb(10 0 24 / 0.55);
+}
+
+html[data-event="gta6"] .panel {
+  --glass-fill: rgb(32 13 64 / 0.64);
+}
+
+html[data-event="gta6"] .region-box {
+  --glass-fill: rgb(26 10 54 / 0.74);
+}
+
+html[data-event="gta6"] .news-featured {
+  --glass-fill: rgb(32 13 64 / 0.54);
+}
+
+html[data-event="gta6"] .news-list,
+html[data-event="gta6"] .thread-list {
+  --glass-fill: rgb(26 10 54 / 0.88);
+}
+
+html[data-event="gta6"] {
+  --field-fill: linear-gradient(180deg, rgb(24 10 48 / 0.72), rgb(24 10 48 / 0.58));
+}
+
+html[data-event="gta6"] input::placeholder,
+html[data-event="gta6"] textarea::placeholder {
+  color: #eac9e2;
+  opacity: 1;
+}
+
+html[data-event="gta6"] .vote-btn {
+  color: var(--secondary);
+}
+
+html[data-event="gta6"] .thumb-empty {
+  border-color: var(--line-strong);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 5px, rgb(255 255 255 / 0.05) 5px 6px),
+    rgb(255 255 255 / 0.07);
+}
+
+html[data-event="gta6"] .empty-forum,
+html[data-event="gta6"] .discussion-empty,
+html[data-event="gta6"] .saved-empty {
+  border-color: var(--line-strong);
+  background: rgb(26 10 54 / 0.72);
+}
+
+html[data-event="gta6"] .stat:nth-child(3n+1),
+html[data-event="gta6"] .stat:nth-child(3n+2),
+html[data-event="gta6"] .stat:nth-child(3n+3) {
+  background: rgb(26 10 54 / 0.74);
+}
+
+html[data-event="gta6"] .source-card {
+  background-color: rgb(26 10 54 / 0.38);
+}
+
+html[data-event="gta6"] .categories {
+  padding: 10px;
+  border: 1px solid var(--glass-line, var(--line));
+  border-radius: 22px;
+  background: rgb(26 10 54 / 0.58);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
