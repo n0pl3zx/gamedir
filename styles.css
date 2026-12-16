@@ -3377,3 +3377,54 @@ html[data-event="gta6"] .categories {
   -webkit-backdrop-filter: blur(12px) saturate(150%);
   backdrop-filter: blur(12px) saturate(150%);
 }
+
+/* Header polish: cleaner bar over artwork, stronger ink, calmer tools cluster */
+
+.brand {
+  font-size: 17px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.header-tools {
+  gap: 14px;
+}
+
+html[data-event="gta6"] .site-header {
+  --glass-fill: rgb(22 9 48 / 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -1px 0 rgb(0 0 0 / 0.28),
+    0 10px 30px rgb(10 0 26 / 0.35);
+}
+
+html[data-event="gta6"] .site-nav a {
+  color: rgb(255 245 251 / 0.84);
+}
+
+html[data-event="gta6"] .site-nav a:hover {
+  color: #ffffff;
+}
+
+html[data-event="gta6"] .status {
+  color: #f3d9ec;
+}
+
+html[data-event="gta6"] .info-btn {
+  color: #fff5fb;
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+html[data-event="gta6"] .info-btn svg {
+  stroke-width: 2.1;
+}
+
+html[data-event="gta6"] .event-badge {
+  padding: 6px 12px;
+  font-size: 10px;
+}
