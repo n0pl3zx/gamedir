@@ -118,13 +118,13 @@ async function renderSources() {
 }
 
 function renderWidgets() {
-  const list = feedRegions?.[region] || [];
+  const list = news.length ? news : feedRegions?.[region] || [];
   const counts = new Map();
   list.forEach((item) => counts.set(item.source, (counts.get(item.source) || 0) + 1));
   const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5);
   friendList.innerHTML = top.map(([name, count]) => `
     <li><span class="friend-avatar">${esc(name[0] || "?")}</span><span>${esc(name)} · ${count}</span></li>`).join("");
-  profileSources.textContent = `Новостей: ${list.length} · Источников: ${counts.size}`;
+  profileSources.innerHTML = `Новостей: ${list.length}<br>Источников: ${counts.size}`;
 }
 
 function renderDiscussions() {

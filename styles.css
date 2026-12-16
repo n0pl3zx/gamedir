@@ -3428,3 +3428,65 @@ html[data-event="gta6"] .event-badge {
   padding: 6px 12px;
   font-size: 10px;
 }
+
+/* Masthead calm pass: quieter photo under text, pill fits descender, tidy controls row */
+
+#page-title span {
+  padding: 0.06em 0.22em 0.16em 0.1em;
+}
+
+html[data-event="gta6"] {
+  --glass-specular: rgb(255 122 196 / 0.22);
+  --glass-hot: rgb(255 190 120 / 0.3);
+}
+
+html[data-event="gta6"] body::before {
+  background:
+    linear-gradient(90deg, rgb(16 6 34 / 0.5), transparent 58%),
+    linear-gradient(180deg, rgb(23 11 46 / 0.62) 0%, rgb(23 11 46 / 0.66) 46%, rgb(23 11 46 / 0.88) 100%),
+    url("assets/gta6-bg.webp") 42% 18% / cover no-repeat;
+  background-color: var(--bg);
+}
+
+html[data-event="gta6"] .lead {
+  text-shadow: 0 1px 10px rgb(10 0 24 / 0.65);
+}
+
+html[data-event="gta6"] .box-label {
+  color: #ffd7ea;
+}
+
+html[data-event="gta6"] .sources-more summary {
+  background-color: rgb(26 10 54 / 0.65);
+}
+
+.feed-controls {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.news-filters {
+  justify-self: center;
+}
+
+.sort-row {
+  justify-self: end;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .feed-controls {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .news-filters,
+  .sort-row {
+    justify-self: start;
+  }
+
+  .feed-search {
+    max-width: none;
+  }
+}
