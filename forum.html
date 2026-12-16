@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=71">
+  <link rel="stylesheet" href="styles.css?v=72">
 </head>
 <body>
   <div class="aura" aria-hidden="true"></div>
@@ -105,9 +105,43 @@
       <div class="section-head rise" style="--delay:80ms">
         <div>
           <h2 id="forum-title">Обсуждения</h2>
-          <p class="section-note">Темы и ответы хранятся локально, в этом браузере</p>
+          <p class="section-note" id="forumModeNote">Темы и ответы хранятся локально, в этом браузере</p>
         </div>
         <button class="primary" id="newTopicBtn" type="button">Новая тема</button>
+      </div>
+
+      <div class="auth-panel" id="authPanel">
+        <p class="auth-status" id="authStatus">Общий форум не включён: пока темы хранятся только в этом браузере.</p>
+        <form class="auth-form" id="loginForm">
+          <label>
+            <span>Email</span>
+            <input id="loginEmail" name="email" type="email" required autocomplete="email" placeholder="you@mail.ru">
+          </label>
+          <label>
+            <span>Пароль</span>
+            <input id="loginPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов">
+          </label>
+          <button class="primary" type="submit">Войти</button>
+        </form>
+        <form class="auth-form" id="registerForm">
+          <label>
+            <span>Имя</span>
+            <input id="registerName" name="name" type="text" required maxlength="30" autocomplete="nickname" placeholder="Как вас зовут">
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="registerEmail" name="email" type="email" required autocomplete="email">
+          </label>
+          <label>
+            <span>Пароль</span>
+            <input id="registerPassword" name="password" type="password" required minlength="6" autocomplete="new-password">
+          </label>
+          <button class="primary" type="submit">Создать аккаунт</button>
+        </form>
+        <div class="auth-user" id="authUser" hidden>
+          <span id="authUserName"></span>
+          <button class="quiet" id="logoutBtn" type="button">Выйти</button>
+        </div>
       </div>
 
       <div class="forum-tools">
@@ -181,7 +215,8 @@
     <span>© <span id="year">2026</span></span>
   </footer>
 
+  <script src="firebase-config.js?v=1"></script>
   <script src="common.js?v=35"></script>
-  <script src="forum.js?v=12"></script>
+  <script src="forum.js?v=13"></script>
 </body>
 </html>

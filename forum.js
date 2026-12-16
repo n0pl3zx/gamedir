@@ -12,6 +12,14 @@ let activeCategory = "all";
 let activeThread = null;
 let query = "";
 let sortMode = "activity";
+let remoteDb = null;
+let remoteAuth = null;
+let currentUser = null;
+
+function threadLabel(id) {
+  const text = String(id);
+  return text.length > 6 ? text.slice(0, 6) : text.padStart(3, "0");
+}
 
 function renderStats(topics) {
   const replies = topics.reduce((sum, topic) => sum + topic.replies.length, 0);
@@ -54,7 +62,7 @@ function renderThreads() {
   const list = visibleTopics(topics);
   threadList.innerHTML = list.length ? list.map((topic, index) => `
     <li class="thread-row" data-category="${esc(topic.category)}" style="--i:${Math.min(index, 6)}">
-      <span class="thread-id">#${String(topic.id).padStart(3, "0")}</span>
+      <span class="thread-id">#${threadLabel(topic.id)}</span>
       <button class="thread-open" type="button" data-id="${topic.id}">
         <h3 class="thread-title">${clean(topic.title)}</h3>
         <p class="thread-meta">${clean(topic.author)} · ${esc(categoryName(topic.category))} · ${esc(formatDate(lastActivity(topic)))}</p>
@@ -68,13 +76,13 @@ function renderThreads() {
   activeThread = null;
 }
 
-function renderThread(id) {
-  const topic = getTopics().find((item) => item.id === id);
+function renderThread(id, opts = {}) {
+  const topic = getTopics().find((item) => String(item.id) === String(id));
   if (!topic) return renderThreads();
 
   const posts = [{ author: topic.author, body: topic.body, createdAt: topic.createdAt }, ...topic.replies];
   threadContent.innerHTML = `
-    <p class="meta">${esc(categoryName(topic.category))} · #${String(topic.id).padStart(3, "0")}</p>
+    <p class="meta">${esc(categoryName(topic.category))} · #${threadLabel(topic.id)}</p>
     <h3>${clean(topic.title)}</h3>
     ${posts.map((post, index) => `
       <div class="post" style="--i:${Math.min(index, 6)}">
@@ -85,14 +93,16 @@ function renderThread(id) {
         <p>${clean(post.body)}</p>
       </div>`).join("")}`;
 
-  activeThread = id;
+  activeThread = topic.id;
   threadList.hidden = true;
   threadView.hidden = false;
   threadView.classList.remove("is-open");
   void threadView.offsetWidth;
   threadView.classList.add("is-open");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  threadView.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  if (!opts.keepScroll) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    threadView.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
 }
 
 categoriesEl.addEventListener("click", (event) => {
@@ -104,7 +114,7 @@ categoriesEl.addEventListener("click", (event) => {
 
 threadList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-id]");
-  if (button) renderThread(Number(button.dataset.id));
+  if (button) renderThread(button.dataset.id);
 });
 
 document.getElementById("backBtn").addEventListener("click", () => {
@@ -131,18 +141,43 @@ document.getElementById("cancelTopic").addEventListener("click", () => {
   newTopicForm.hidden = true;
 });
 
-newTopicForm.addEventListener("submit", (event) => {
+newTopicForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = document.getElementById("topicTitle").value.trim();
   const body = document.getElementById("topicBody").value.trim();
-  const author = document.getElementById("topicAuthor").value.trim();
+  const author = displayAuthor(document.getElementById("topicAuthor").value.trim());
   if (!title || !body || !author) return;
 
-  const topics = getTopics();
-  const id = topics.reduce((max, topic) => Math.max(max, topic.id), 0) + 1;
-  topics.push({ id, title, category: topicCategory.value, author, body, createdAt: Date.now(), replies: [] });
-  saveTopics(topics);
-  rememberAuthor(author);
+  if (remoteAuth) {
+    if (!currentUser) {
+      setAuthStatus("Войдите или создайте аккаунт, чтобы опубликовать тему.");
+      return;
+    }
+    try {
+      await remoteDb.collection("threads").add({
+        title,
+        body,
+        category: topicCategory.value,
+        author,
+        authorId: currentUser.uid,
+        createdAt: Date.now(),
+        replies: []
+      });
+    } catch (error) {
+      setAuthStatus(authErrorText(error));
+      return;
+    }
+    rememberAuthor(author);
+  } else {
+    const topics = getTopics();
+    const id = topics.reduce((max, topic) => {
+      const numeric = Number(topic.id);
+      return Number.isFinite(numeric) ? Math.max(max, numeric) : max;
+    }, 0) + 1;
+    topics.push({ id, title, category: topicCategory.value, author, body, createdAt: Date.now(), replies: [] });
+    saveTopics(topics);
+    rememberAuthor(author);
+  }
   newTopicForm.reset();
   newTopicForm.hidden = true;
   activeCategory = "all";
@@ -151,21 +186,44 @@ newTopicForm.addEventListener("submit", (event) => {
   renderThreads();
 });
 
-document.getElementById("replyForm").addEventListener("submit", (event) => {
+document.getElementById("replyForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (activeThread === null) return;
-  const author = document.getElementById("replyAuthor").value.trim();
+  const author = displayAuthor(document.getElementById("replyAuthor").value.trim());
   const body = document.getElementById("replyBody").value.trim();
   if (!author || !body) return;
 
+  if (remoteAuth) {
+    if (!currentUser) {
+      setAuthStatus("Войдите или создайте аккаунт, чтобы ответить.");
+      return;
+    }
+    try {
+      await remoteDb.collection("threads").doc(String(activeThread)).update({
+        replies: firebase.firestore.FieldValue.arrayUnion({
+          author,
+          authorId: currentUser.uid,
+          body,
+          createdAt: Date.now()
+        })
+      });
+    } catch (error) {
+      setAuthStatus(authErrorText(error));
+      return;
+    }
+    rememberAuthor(author);
+    document.getElementById("replyBody").value = "";
+    return;
+  }
+
   const topics = getTopics();
-  const topic = topics.find((item) => item.id === activeThread);
+  const topic = topics.find((item) => String(item.id) === String(activeThread));
   if (!topic) return;
   topic.replies.push({ author, body, createdAt: Date.now() });
   saveTopics(topics);
   rememberAuthor(author);
   document.getElementById("replyBody").value = "";
-  renderThread(activeThread);
+  renderThread(activeThread, { keepScroll: true });
 });
 
 let debounce;
@@ -187,8 +245,143 @@ topicCategory.innerHTML = CATEGORIES.filter((item) => item.id !== "all")
 fillAuthor(document.getElementById("topicAuthor"));
 fillAuthor(document.getElementById("replyAuthor"));
 
+const authStatusEl = document.getElementById("authStatus");
+const forumModeNote = document.getElementById("forumModeNote");
+
+function setAuthStatus(text) {
+  if (authStatusEl) authStatusEl.textContent = text;
+}
+
+function displayAuthor(fallback) {
+  return currentUser?.displayName || fallback || "";
+}
+
+function authErrorText(error) {
+  const messages = {
+    "auth/invalid-email": "Проверьте email",
+    "auth/user-not-found": "Такого аккаунта нет. Создайте новый",
+    "auth/wrong-password": "Неверный пароль",
+    "auth/invalid-credential": "Неверный email или пароль",
+    "auth/email-already-in-use": "Аккаунт с таким email уже есть. Войдите",
+    "auth/weak-password": "Пароль должен быть от 6 символов",
+    "auth/too-many-requests": "Слишком много попыток. Подождите и попробуйте ещё"
+  };
+  return messages[error?.code] || "Не получилось выполнить действие. Попробуйте ещё раз";
+}
+
+function loadFirebaseScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(src));
+    document.head.appendChild(script);
+  });
+}
+
+function firebaseConfigured() {
+  const cfg = window.GAMEDIR_FIREBASE_CONFIG;
+  return Boolean(cfg?.apiKey && cfg?.projectId && cfg?.appId);
+}
+
+async function initRemoteForum() {
+  if (!firebaseConfigured()) {
+    document.getElementById("loginForm").hidden = true;
+    document.getElementById("registerForm").hidden = true;
+    setAuthStatus("Общий форум не включён: пока темы хранятся только в этом браузере.");
+    return;
+  }
+  try {
+    const base = "https://www.gstatic.com/firebasejs/10.12.5/";
+    await loadFirebaseScript(base + "firebase-app-compat.js");
+    await loadFirebaseScript(base + "firebase-auth-compat.js");
+    await loadFirebaseScript(base + "firebase-firestore-compat.js");
+    if (!firebase.apps.length) firebase.initializeApp(window.GAMEDIR_FIREBASE_CONFIG);
+    remoteAuth = firebase.auth();
+    remoteDb = firebase.firestore();
+  } catch {
+    remoteAuth = null;
+    remoteDb = null;
+    document.getElementById("loginForm").hidden = true;
+    document.getElementById("registerForm").hidden = true;
+    setAuthStatus("Не удалось подключиться к общему форуму. Пока работает локальный режим.");
+    return;
+  }
+
+  if (forumModeNote) forumModeNote.textContent = "Темы видят все посетители. Публикация — после входа";
+
+  remoteAuth.onAuthStateChanged((user) => {
+    currentUser = user;
+    const logged = Boolean(user);
+    document.getElementById("loginForm").hidden = logged;
+    document.getElementById("registerForm").hidden = logged;
+    document.getElementById("authUser").hidden = !logged;
+    if (logged) {
+      const name = user.displayName || user.email || "";
+      document.getElementById("authUserName").textContent = `Вы вошли как ${name}`;
+      setAuthStatus("Можно публиковать темы и отвечать.");
+      if (user.displayName) {
+        rememberAuthor(user.displayName);
+        const topicAuthor = document.getElementById("topicAuthor");
+        if (topicAuthor) topicAuthor.value = user.displayName;
+        const replyAuthor = document.getElementById("replyAuthor");
+        if (replyAuthor) replyAuthor.value = user.displayName;
+      }
+    } else {
+      setAuthStatus("Войдите или создайте аккаунт, чтобы публиковать. Просмотр тем — без входа.");
+    }
+  });
+
+  remoteDb.collection("threads").onSnapshot((snapshot) => {
+    const topics = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    const remoteIds = new Set(topics.map((topic) => String(topic.id)));
+    const localOnly = getTopics().filter((topic) => !remoteIds.has(String(topic.id)));
+    saveTopics([...topics, ...localOnly]);
+    if (activeThread === null) renderThreads();
+    else renderThread(activeThread, { keepScroll: true });
+  }, () => {
+    setAuthStatus("Не удалось загрузить общие темы. Показан локальный кэш.");
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    try {
+      await remoteAuth.signInWithEmailAndPassword(
+        document.getElementById("loginEmail").value.trim(),
+        document.getElementById("loginPassword").value
+      );
+      event.target.reset();
+    } catch (error) {
+      setAuthStatus(authErrorText(error));
+    }
+  });
+
+  document.getElementById("registerForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = document.getElementById("registerName").value.trim();
+    if (!name) return;
+    try {
+      const credential = await remoteAuth.createUserWithEmailAndPassword(
+        document.getElementById("registerEmail").value.trim(),
+        document.getElementById("registerPassword").value
+      );
+      await credential.user.updateProfile({ displayName: name });
+      rememberAuthor(name);
+      setAuthStatus(`Аккаунт создан: ${name}`);
+      event.target.reset();
+    } catch (error) {
+      setAuthStatus(authErrorText(error));
+    }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await remoteAuth.signOut();
+  });
+}
+
 setupCommon();
 renderThreads();
+initRemoteForum();
 
-const fromUrl = Number(new URLSearchParams(location.search).get("thread"));
+const fromUrl = new URLSearchParams(location.search).get("thread");
 if (fromUrl) renderThread(fromUrl);

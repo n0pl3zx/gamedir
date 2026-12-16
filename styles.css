@@ -3269,6 +3269,77 @@ html[data-event="gta6"] .gta-scenery {
   }
 }
 
+/* Forum accounts */
+
+.auth-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.auth-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.auth-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.auth-form label {
+  display: block;
+}
+
+.auth-form label span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.auth-panel input {
+  width: 180px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.auth-panel input:focus {
+  border-color: var(--accent-text);
+  outline: none;
+}
+
+.auth-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+html[data-event="gta6"] .auth-panel {
+  border-color: var(--line-strong);
+  background: rgb(26 10 54 / 0.66);
+}
+
 /* Polish pass: legibility over artwork, finished empty states, visible placeholders */
 
 input::placeholder,
