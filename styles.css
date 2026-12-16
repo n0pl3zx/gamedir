@@ -3481,6 +3481,7 @@ html[data-event="gta6"] .sources-more summary {
     justify-items: stretch;
   }
 
+
   .news-filters,
   .sort-row {
     justify-self: start;
@@ -3488,5 +3489,41 @@ html[data-event="gta6"] .sources-more summary {
 
   .feed-search {
     max-width: none;
+  }
+}
+
+/* Ambient backdrop: whole artwork, edges dissolved into blurred fill */
+
+html[data-event="gta6"] body::before {
+  background:
+    linear-gradient(90deg, rgb(16 6 34 / 0.42), transparent 58%),
+    linear-gradient(180deg, rgb(23 11 46 / 0.5) 0%, rgb(23 11 46 / 0.58) 46%, rgb(23 11 46 / 0.82) 100%),
+    url("assets/gta6-bg.webp") center / cover no-repeat;
+  background-color: var(--bg);
+  filter: blur(36px) saturate(165%);
+  transform: scale(1.18);
+}
+
+html[data-event="gta6"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(23 11 46 / 0.3) 0%, rgb(23 11 46 / 0.44) 52%, rgb(23 11 46 / 0.7) 100%),
+    url("assets/gta6-bg.webp") 50% 38% / contain no-repeat;
+  -webkit-mask-image: radial-gradient(78% 82% at 50% 42%, #000 58%, transparent 98%);
+  mask-image: radial-gradient(78% 82% at 50% 42%, #000 58%, transparent 98%);
+}
+
+@media (max-width: 640px) {
+  html[data-event="gta6"] body::before {
+    filter: blur(24px) saturate(155%);
+    transform: scale(1.12);
+  }
+
+  html[data-event="gta6"] body::after {
+    background-position: 50% 30%;
   }
 }
